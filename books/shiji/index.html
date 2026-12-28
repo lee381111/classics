@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>사기 · 사마천의 인간과 역사의 지혜</title>
+<link rel="stylesheet" href="style.css">
+<style id="shelf-back-style">
+/* 독립 웹판 전용: 어느 책에서든 서재 책장으로 돌아가는 작은 플로팅 버튼 */
+.back-shelf-btn{position:fixed;z-index:45;top:calc(10px + env(safe-area-inset-top));right:max(10px,calc((100vw - 880px)/2 + 10px));display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 10px 0 9px;border-radius:999px;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;color:var(--gold-deep);background:var(--gold-bg);border:1px solid var(--gold-bd);box-shadow:0 3px 10px rgba(40,28,8,.22);opacity:.96;transition:transform .12s ease,opacity .15s ease;-webkit-tap-highlight-color:transparent}
+.back-shelf-btn:hover{opacity:1}
+.back-shelf-btn:active{transform:scale(.96)}
+.back-shelf-btn:focus-visible{outline:3px solid var(--gold-bd);outline-offset:2px}
+.back-shelf-btn .bsb-ico{font-size:13px;line-height:1}
+@media (max-width:420px){.back-shelf-btn{height:28px;padding:0 9px 0 8px;font-size:12px}}
+@media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
+/* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
+body:has(#play:not([hidden])) .phead{padding-right:96px}
+</style>
+</head>
+<body>
+<a href="../../index.html" class="back-shelf-btn" aria-label="동양 고전 서재 책장으로 돌아가기" title="동양 고전 서재 책장으로"><span class="bsb-ico" aria-hidden="true">📚</span>서재로</a>
+<div id="app">
+
+  <!-- ══════════ 사기 · 사마천의 인간과 역사의 지혜 (허브) ══════════ -->
+  <section id="view-hub" class="view">
+    <div class="hero">
+      <div class="hero-art"><img class="hero-img" src="img/hero.jpg" width="800" height="533" alt="기름 등잔 아래 죽간에 붓을 대고 조용히 역사를 쓰는 사마천 — 안개 낀 높은 산 절벽과 두루마리, 수묵담채 일러스트" decoding="async"></div>
+      <div class="hero-txt">
+        <span class="hero-kicker"><span class="hjw"><span class="hju"><span class="hjc">史</span><span class="hjr">사</span></span><span class="hju"><span class="hjc">記</span><span class="hjr">기</span></span></span> · 사마천의 인간과 역사의 지혜</span>
+        <h1>사기<br>사마천의 인간과 역사의 지혜</h1>
+        <p>《사기》 5체 130권 가운데 15편 완판 · 15개 이야기 · 45★ · 27장 백과 · 30문항 퀴즈 — 내가 주인공이 되어 선택하며 배우는 인간과 역사의 지혜</p>
+      </div>
+    </div>
+    <div class="stats" id="hubStats"></div>
+    <div class="hub-util">
+      <button class="snd-pill" id="btnSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기"><span class="si" aria-hidden="true">🔊</span> <span class="sl">소리 켜짐</span></button>
+      <button class="toc-pill" id="btnToc" type="button" aria-label="사기 5체 130권 구조와 대표 목차 열기" aria-haspopup="dialog" aria-controls="tocOv"><span aria-hidden="true">📚</span> 사기 5체 130권 목차</button>
+      <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
+      <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
+    </div>
+    <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
+      <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🟢 제왕과 흥망의 기로</b><small>제1부 · 5편</small></button>
+      <button type="button" data-part="P2" role="tab" aria-selected="false"><b>🔵 재상과 전략가</b><small>제2부 · 5편</small></button>
+      <button type="button" data-part="P3" role="tab" aria-selected="false"><b>🟠 인간 군상과 처세</b><small>제3부 · 5편</small></button>
+    </div>
+    <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
+    <p class="camp-one" id="partOne"></p>
+    <div id="missionList" class="mlist"></div>
+    <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
+  </section>
+
+  <!-- ══════════ 사기 백과 ══════════ -->
+  <section id="view-sci" class="view" hidden>
+    <div class="camp-head"><h2>📜 사기 백과</h2><span id="sciProg"></span></div>
+    <div class="chips" id="sciChips" role="tablist" aria-label="백과 분류">
+      <button type="button" class="chip on" data-filter="all" role="tab" aria-selected="true">전체 27</button>
+      <button type="button" class="chip" data-filter="P1" role="tab" aria-selected="false">🟢 제왕과 흥망의 기로 5</button>
+      <button type="button" class="chip" data-filter="P2" role="tab" aria-selected="false">🔵 재상과 전략가 5</button>
+      <button type="button" class="chip" data-filter="P3" role="tab" aria-selected="false">🟠 인간 군상과 처세 5</button>
+      <button type="button" class="chip" data-filter="I" role="tab" aria-selected="false">🧭 핵심 개념 12</button>
+    </div>
+    <div id="sciList" class="mlist"></div>
+  </section>
+
+  <!-- ══════════ 퀴즈 · 배지 ══════════ -->
+  <section id="view-quiz" class="view" hidden>
+    <div id="quizHome" class="tile">
+      <h2>🏆 사기 퀴즈</h2>
+      <p id="quizSummary">아직 퀴즈를 풀지 않았어요. 전 15편과 사기 백과에서 배운 내용을 30문항으로 확인해 보세요.</p>
+      <button class="bigbtn" id="btnQuizStart" type="button">퀴즈 시작 (30문항)</button>
+      <button class="bigbtn retry" id="btnQuizWrong" type="button" hidden>🔁 오답만 다시 풀기</button>
+    </div>
+    <div id="quizPlay"></div>
+    <div class="camp-head"><h2>배지 모음</h2><span id="badgeProg"></span></div>
+    <div class="bgrid" id="badgeGrid"></div>
+  </section>
+</div>
+
+<nav class="tabbar" aria-label="탭">
+  <button type="button" data-tab="hub" class="on"><span>🖋️</span>사기</button>
+  <button type="button" data-tab="sci"><span>📚</span>사기 백과</button>
+  <button type="button" data-tab="quiz"><span>🏆</span>퀴즈·배지</button>
+</nav>
+
+<!-- 기록 초기화 확인 (2단계) -->
+<div class="rov" id="resetOv" hidden>
+  <div class="ovcard" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="ovstep" id="resetStep1">
+      <span class="tag">기록 초기화</span>
+      <h2 id="resetTitle">기록을 0으로 초기화할까요?</h2>
+      <div class="why"><b>초기화하면 이렇게 돼요</b>
+        <ul>
+          <li>모은 별과 완료한 편(0/15)</li>
+          <li>읽은 사기 백과 27장과 퀴즈 정답</li>
+          <li>모은 배지와 완주 수료증</li>
+        </ul>
+      </div>
+      <div class="ovbtns">
+        <button class="bigbtn acc" id="resetNext" type="button">다음 단계로</button>
+        <button class="bigbtn ghost" id="resetCancel" type="button">취소</button>
+      </div>
+    </div>
+    <div class="ovstep" id="resetStep2" hidden>
+      <span class="tag">마지막 확인</span>
+      <h2>정말 모두 지울까요?</h2>
+      <div class="why"><b>되돌릴 수 없어요</b>별·편·백과·퀴즈·배지·수료증 이름이 모두 0으로 돌아가고 처음부터 다시 시작해요.</div>
+      <div class="ovbtns">
+        <button class="bigbtn acc" id="resetYes" type="button">네, 모두 지웁니다</button>
+        <button class="bigbtn ghost" id="resetNo" type="button">취소</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 사용설명서 -->
+<div class="rov" id="helpOv" hidden>
+  <div class="ovcard helpcard" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="ovscroll">
+      <span class="tag">사용설명서</span>
+      <h2 id="helpTitle">📖 처음 쓰는 분을 위한 사용설명서</h2>
+      <p class="helplead">《사기》 5체 130권 가운데 15편의 대표 이야기를 빠짐없이 담은 완판이에요. 본기·표·서·세가·열전 다섯 체재에서 15편을 골라, 편마다 전용 수묵화와 음성으로 내가 주인공이 되어 두 단계씩 선택하며 인간과 역사의 지혜를 체험할 수 있어요.</p>
+      <section class="hsec">
+        <h3>🖋️ 3개 부 · 15편 · 45★ <small>15개 이야기</small></h3>
+        <ul>
+          <li><b>🟢 제1부 · 제왕과 흥망의 기로 (5편 · 본기·표·서)</b> S01 항우본기 · S02 고조본기 · S03 진시황본기 · S04 육국연표 · S05 평준서</li>
+          <li><b>🔵 제2부 · 재상과 전략가 (5편 · 세가)</b> S06 월왕구천세가 · S07 유후세가 · S08 회음후열전 · S09 공자세가 · S10 소상국세가</li>
+          <li><b>🟠 제3부 · 인간 군상과 처세 (5편 · 열전)</b> S11 관안열전 · S12 염파인상여열전 · S13 손자오기열전 · S14 화식열전 · S15 태사공자서</li>
+        </ul>
+        <p class="hnote">편마다 2번의 선택이 있고 별은 1~3개예요. 15편을 모두 3★로 받으면 <b>45★ 만점!</b> 《사기》 오체(五體 — 본기 12권 · 표 10권 · 서 8권 · 세가 30권 · 열전 70권 = 130권) 가운데 다섯 체재를 모두 아우르는 15편을 담아, 사마천의 기록을 오늘의 말로 풀어 소개했어요.</p>
+      </section>
+      <section class="hsec">
+        <h3>🎮 선택하며 배우는 방법</h3>
+        <ul>
+          <li><b>1단계 장면</b> 이야기와 사마천의 한마디를 읽고, “나라면 어떻게 할까?” 세 가지 선택지 가운데 하나를 눌러요.</li>
+          <li><b>바로 결과</b> 선택하면 그 선택의 결과를 한 줄로 보여 줘요. 이어서 더 깊은 2단계 선택이 열려요.</li>
+          <li><b>결과 카드</b> 📜 사기가 전하는 실제 이야기, 🖋️ 역사가 남긴 한 줄, 🌿 오늘의 삶에 적용, ⭐ 3★ 만점까지 아쉬운 점(또는 ✨ 만점 달성)을 보여 줘요. 네 가지 지표(안목 · 포용 · 절제 · 불굴)도 함께 살펴보세요.</li>
+          <li><b>📚 관련 편 카드</b> 결과 카드의 버튼을 누르면 그 편의 백과 카드로 바로 이동해요. 마음에 들면 “다시 도전”으로 별을 올려 보세요.</li>
+          <li><b>🖼 그림 · 🔊 명대사 듣기</b> 편마다 전용 수묵담채 그림과 <b>🔊 명대사 듣기</b>가 있어요(누르면 1단계·2단계 각각의 명대사를 차분한 목소리로 들려줘요). 허브와 장면 화면의 <b>🔊</b> 버튼으로, 장면에 들어갈 때 자동으로 들리는 소리를 켜고 끌 수 있어요. 한문이 있는 글에는 모든 한자 밑에 한글 한자음을 함께 달았어요.</li>
+          <li><b>🎵 선택별 효과음</b> 선택에 따라 <b>✨ 지혜로운 선택</b>은 맑은 청동 종과 목탁 소리, <b>👌 괜찮은 선택</b>은 가벼운 대나무 소리, <b>⚠️ 아쉬운 선택</b>은 낮은 북소리로 다르게 들려요. 결과 카드(1~2★ / 3★ 만점)·퀴즈 정답·오답·45★ 만점 수료증에도 각각 다른 효과음이 나며, <b>🔊</b> 버튼으로 명대사 소리와 효과음을 함께 끌 수 있어요.</li>
+        </ul>
+      </section>
+      <section class="hsec">
+        <h3>📜 사기 백과 · 퀴즈 · 배지</h3>
+        <p>사기 백과 <b>27장</b>(15편 깊이 읽기 15 + 핵심 개념·고사성어 12)을 <b>전체 27 · 🟢 제왕과 흥망의 기로 5 · 🔵 재상과 전략가 5 · 🟠 인간 군상과 처세 5 · 🧭 개념 12</b> 분류로 골라 읽을 수 있어요. 핵심 개념 12장에는 와신상담 · 관포지교 · 문경지교 · 토사구팽 · 사면초가 · 공성신퇴 · 배수지진 · 운주유악 · 지기 · 신의 · 사기 오체 · 발분저서가 담겨 있어요. 퀴즈는 <b>30문항</b>이며, 틀린 문제만 골라 다시 풀 수 있어요. 배지 <b>16개</b>가 편·백과·퀴즈를 하며 하나씩 모여요. 5편·5편·5편을 모두 완료하면 부별 배지가, 15편을 모두 완료하면 <b>사기 15편 완판</b> 배지가 열리고, 별 21개를 모으면 <b>스물한 별</b>, 별 45개를 모두 모으면 <b>45★ 완벽</b> 배지가 열려요.</p>
+      </section>
+      <section class="hsec">
+        <h3>📚 사기 5체 130권 구조 &amp; 대표 목차</h3>
+        <p>허브 위쪽 <b>📚 사기 5체 130권 목차</b>를 누르면 《사기》 <b>5체 130권</b>의 짜임(①본기 12권 ②표 10권 ③서 8권 ④세가 30권 ⑤열전 70권 = 합계 130권)을 먼저 보여 주고, 이어서 제1부 5편 · 제2부 5편 · 제3부 5편을 한눈에 볼 수 있어요. 모든 편에 초록색 <b>✓ 수록</b> 표시와 <b>S01 항우본기 ▶ ~ S15 태사공자서 ▶</b> 바로가기 버튼이 붙어 있어, 목차 어디서든 그 편이 곧바로 열려요. 편마다 제목의 뜻을 푼 <b>뜻:</b> 줄이 있고, <b>삼걸(三傑)</b>·<b>진시황의 통일 조치</b>·<b>화식열전 세 원리</b>·<b>사기 오체 ①~⑤</b>처럼 번호로 꼽힌 가르침은 ① ② ③ 번호 상자로 정리했어요.</p>
+      </section>
+      <section class="hsec">
+        <h3>🔄 기록 초기화 &amp; 안심 안내</h3>
+        <p>편 목록 맨 아래 <b>↻ 기록 초기화</b>를 누르면 별·완료한 편·읽은 백과·퀴즈·배지·수료증이 모두 <b>0</b>으로 돌아가요. 되돌릴 수 없어요.</p>
+        <p><b>100% 오프라인 작동</b> — 인터넷 없이도 언제나 OK! 외부로 보내는 것도, 개인정보를 모으는 것도 없어요.</p>
+      </section>
+    </div>
+    <div class="ovbtns"><button class="bigbtn acc" id="helpClose" type="button">확인</button></div>
+  </div>
+</div>
+
+<!-- 《사기》 5체 130권 구조 & 대표 목차 -->
+<div class="rov" id="tocOv" hidden>
+  <div class="ovcard helpcard toccard" role="dialog" aria-modal="true" aria-labelledby="tocTitle">
+    <div class="ovscroll">
+      <span class="tag">《사기》 5체 130권</span>
+      <h2 id="tocTitle">📚 사기 5체 130권 구조 &amp; 대표 목차</h2>
+      <p class="tocsum" id="tocSummary"></p>
+      <div id="tocList"></div>
+      <p class="tocnote">맨 위 <b>사기 오체(五體)</b> 상자에서 ①본기 12권 ②표 10권 ③서 8권 ④세가 30권 ⑤열전 70권 = <b>합계 130권</b>의 짜임을 먼저 볼 수 있어요. 모든 편에 초록색 <b>✓ 수록</b> 표시와 <b>S01 항우본기 ▶ ~ S15 태사공자서 ▶</b> 버튼이 있어, 버튼을 누르면 목차가 닫히고 바로 그 편이 열려요. 편마다 <b>뜻:</b> 줄에 제목의 속뜻을 풀어 두었고, 번호로 꼽힌 가르침은 ① ② ③ 상자에 담았어요.</p>
+    </div>
+    <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
+  </div>
+</div>
+
+<!-- 완주 수료증 -->
+<div class="rov" id="certOv" role="dialog" aria-modal="true" aria-labelledby="certTitle" hidden>
+  <canvas id="certFx" aria-hidden="true"></canvas>
+  <div class="ovcard certcard">
+    <div class="cert-head">
+      <div class="cert-emblem" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#F0C24E" stroke-width="2.2"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#F0C24E" stroke-width="1" stroke-dasharray="1 3.2"/><text x="24" y="31" text-anchor="middle" font-family="Hahmlet, serif" font-weight="800" font-size="21" fill="#F0C24E">史</text></svg>
+      </div>
+      <h2 id="certTitle">사기 15편 45★ 완판 수료증</h2>
+      <p class="cert-sub">사기 · 사마천의 인간과 역사의 지혜</p>
+    </div>
+    <div class="cert-body">
+      <p class="cert-give">이 수료증은 아래 지혜인에게 드립니다</p>
+      <div class="cert-who" id="certWho">역사를 읽는 지혜인</div>
+      <p class="cert-sentence" id="certSentence"></p>
+      <div class="cert-stats" id="certStats"></div>
+      <div class="cert-foot">
+        <div class="cert-date"><span>달성 날짜</span><b id="certDate"></b></div>
+        <div class="cert-seal" aria-hidden="true">史記<i>지혜</i></div>
+      </div>
+    </div>
+    <div class="cert-edit">
+      <label for="certName">수료자 이름</label>
+      <input id="certName" type="text" maxlength="20" placeholder="이름이나 별명을 입력하세요" autocomplete="off" enterkeyhint="done">
+      <span class="cert-hint">입력한 이름은 이 미니앱에만 저장돼요.</span>
+    </div>
+    <p class="cert-note" id="certNote"></p>
+    <div class="ovbtns certbtns"><button class="bigbtn acc" id="certClose" type="button">닫기</button></div>
+  </div>
+</div>
+
+<!-- 장면 플레이 (전체 화면) -->
+<section id="play" hidden aria-label="사기 장면 선택">
+  <header class="phead">
+    <button class="back" id="pBack" type="button">← 편 목록</button>
+    <div class="ttl" id="pTitle"></div>
+    <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
+  </header>
+  <div class="pbody" id="pBody"></div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

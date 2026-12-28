@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>손자병법 13편 · 이기는 지혜</title>
+<link rel="stylesheet" href="style.css">
+<style id="shelf-back-style">
+/* 독립 웹판 전용: 어느 책에서든 서재 책장으로 돌아가는 작은 플로팅 버튼 */
+.back-shelf-btn{position:fixed;z-index:45;top:calc(10px + env(safe-area-inset-top));right:max(10px,calc((100vw - 880px)/2 + 10px));display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 10px 0 9px;border-radius:999px;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;color:var(--gold-deep);background:var(--gold-bg);border:1px solid var(--gold-bd);box-shadow:0 3px 10px rgba(40,28,8,.22);opacity:.96;transition:transform .12s ease,opacity .15s ease;-webkit-tap-highlight-color:transparent}
+.back-shelf-btn:hover{opacity:1}
+.back-shelf-btn:active{transform:scale(.96)}
+.back-shelf-btn:focus-visible{outline:3px solid var(--gold-bd);outline-offset:2px}
+.back-shelf-btn .bsb-ico{font-size:13px;line-height:1}
+@media (max-width:420px){.back-shelf-btn{height:28px;padding:0 9px 0 8px;font-size:12px}}
+@media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
+/* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
+body:has(#play:not([hidden])) .phead{padding-right:96px}
+</style>
+</head>
+<body>
+<a href="../../index.html" class="back-shelf-btn" aria-label="동양 고전 서재 책장으로 돌아가기" title="동양 고전 서재 책장으로"><span class="bsb-ico" aria-hidden="true">📚</span>서재로</a>
+<div id="app">
+
+  <!-- ══════════ 이기는 지혜 (허브) ══════════ -->
+  <section id="view-hub" class="view">
+    <div class="hero">
+      <div class="hero-art"><img class="hero-img" src="img/hero.jpg" width="800" height="533" alt="안개 낀 산과 강가에서 죽간을 든 손자와 세 개의 깃발 — 수묵담채 일러스트" decoding="async"></div>
+      <div class="hero-txt">
+        <span class="hero-kicker"><span class="hjw"><span class="hju"><span class="hjc">孫</span><span class="hjr">손</span></span><span class="hju"><span class="hjc">子</span><span class="hjr">자</span></span><span class="hju"><span class="hjc">兵</span><span class="hjr">병</span></span><span class="hju"><span class="hjc">法</span><span class="hjr">법</span></span></span> · 이기는 지혜</span>
+        <h1>손자병법 13편<br>이기는 지혜</h1>
+        <p>13편 26개의 결정적 장면에서 내가 장수가 되어 선택하며 배우는 삶의 전략</p>
+      </div>
+    </div>
+    <div class="stats" id="hubStats"></div>
+    <div class="hub-util">
+      <button class="snd-pill" id="btnSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기"><span class="si" aria-hidden="true">🔊</span> <span class="sl">소리 켜짐</span></button>
+      <button class="toc-pill" id="btnToc" type="button" aria-label="손자병법 13편 목차 열기" aria-haspopup="dialog" aria-controls="tocOv"><span aria-hidden="true">📚</span> 13편 목차</button>
+      <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
+      <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
+    </div>
+    <div class="seg" role="tablist" aria-label="장 선택" id="partSeg">
+      <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🟢 판을 짜다</b><small>사전 준비</small></button>
+      <button type="button" data-part="P2" role="tab" aria-selected="false"><b>🔵 흐름을 읽다</b><small>전략·실행</small></button>
+      <button type="button" data-part="P3" role="tab" aria-selected="false"><b>🟠 사람을 움직이다</b><small>리더십·정보</small></button>
+    </div>
+    <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
+    <p class="camp-one" id="partOne"></p>
+    <div id="missionList" class="mlist"></div>
+    <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
+  </section>
+
+  <!-- ══════════ 원문·전략 백과 ══════════ -->
+  <section id="view-sci" class="view" hidden>
+    <div class="camp-head"><h2>📜 원문 · 전략 백과</h2><span id="sciProg"></span></div>
+    <div class="chips" id="sciChips" role="tablist" aria-label="백과 분류">
+      <button type="button" class="chip on" data-filter="all" role="tab" aria-selected="true">전체 26</button>
+      <button type="button" class="chip" data-filter="P1" role="tab" aria-selected="false">🟢 판을 짜다 4</button>
+      <button type="button" class="chip" data-filter="P2" role="tab" aria-selected="false">🔵 흐름을 읽다 5</button>
+      <button type="button" class="chip" data-filter="P3" role="tab" aria-selected="false">🟠 사람을 움직이다 4</button>
+      <button type="button" class="chip" data-filter="I" role="tab" aria-selected="false">📜 핵심 명구 13</button>
+    </div>
+    <div id="sciList" class="mlist"></div>
+  </section>
+
+  <!-- ══════════ 퀴즈 · 배지 ══════════ -->
+  <section id="view-quiz" class="view" hidden>
+    <div id="quizHome" class="tile">
+      <h2>🏆 손자병법 퀴즈</h2>
+      <p id="quizSummary">아직 퀴즈를 풀지 않았어요. 13편과 백과에서 배운 내용을 26문항으로 확인해 보세요.</p>
+      <button class="bigbtn" id="btnQuizStart" type="button">퀴즈 시작 (26문항)</button>
+      <button class="bigbtn retry" id="btnQuizWrong" type="button" hidden>🔁 오답만 다시 풀기</button>
+    </div>
+    <div id="quizPlay"></div>
+    <div class="camp-head"><h2>배지 모음</h2><span id="badgeProg"></span></div>
+    <div class="bgrid" id="badgeGrid"></div>
+  </section>
+</div>
+
+<nav class="tabbar" aria-label="탭">
+  <button type="button" data-tab="hub" class="on"><span>📜</span>손자병법</button>
+  <button type="button" data-tab="sci"><span>📚</span>원문 백과</button>
+  <button type="button" data-tab="quiz"><span>🏆</span>퀴즈·배지</button>
+</nav>
+
+<!-- 기록 초기화 확인 (2단계) -->
+<div class="rov" id="resetOv" hidden>
+  <div class="ovcard" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="ovstep" id="resetStep1">
+      <span class="tag">기록 초기화</span>
+      <h2 id="resetTitle">기록을 0으로 초기화할까요?</h2>
+      <div class="why"><b>초기화하면 이렇게 돼요</b>
+        <ul>
+          <li>모은 별과 완료한 편(0/13)</li>
+          <li>읽은 원문·전략 백과와 퀴즈 정답</li>
+          <li>모은 배지와 완주 수료증</li>
+        </ul>
+      </div>
+      <div class="ovbtns">
+        <button class="bigbtn acc" id="resetNext" type="button">다음 단계로</button>
+        <button class="bigbtn ghost" id="resetCancel" type="button">취소</button>
+      </div>
+    </div>
+    <div class="ovstep" id="resetStep2" hidden>
+      <span class="tag">마지막 확인</span>
+      <h2>정말 모두 지울까요?</h2>
+      <div class="why"><b>되돌릴 수 없어요</b>별·편·백과·퀴즈·배지·수료증 이름이 모두 0으로 돌아가고 처음부터 다시 시작해요.</div>
+      <div class="ovbtns">
+        <button class="bigbtn acc" id="resetYes" type="button">네, 모두 지웁니다</button>
+        <button class="bigbtn ghost" id="resetNo" type="button">취소</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 사용설명서 -->
+<div class="rov" id="helpOv" hidden>
+  <div class="ovcard helpcard" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="ovscroll">
+      <span class="tag">사용설명서</span>
+      <h2 id="helpTitle">📖 처음 쓰는 분을 위한 사용설명서</h2>
+      <p class="helplead">손자병법 13편의 장면에서 장수의 선택을 직접 해 보고, 손자의 지혜를 삶에 가져갈 수 있게 4가지만 담았어요.</p>
+      <section class="hsec">
+        <h3>📜 3개 장 · 13편 <small>39★</small></h3>
+        <ul>
+          <li><b>🟢 판을 짜다 (1~4편 · 사전 준비)</b> 시계편 · 작전편 · 모공편 · 군형편</li>
+          <li><b>🔵 흐름을 읽다 (5~9편 · 전략·실행)</b> 병세편 · 허실편 · 군쟁편 · 구변편 · 행군편</li>
+          <li><b>🟠 사람을 움직이다 (10~13편 · 리더십·정보)</b> 지형편 · 구지편 · 화공편 · 용간편</li>
+        </ul>
+        <p class="hnote">편마다 2번의 선택이 있고 별은 1~3개예요. 13편을 모두 3★로 받으면 39★ 만점! 손자의 원문을 오늘의 말로 풀어 소개했어요.</p>
+      </section>
+      <section class="hsec">
+        <h3>🎮 지혜의 선택 방법</h3>
+        <ul>
+          <li><b>1단계 장면</b> 이야기와 손자의 한마디를 읽고, “나라면 어떻게 할까?” 세 가지 선택지 가운데 하나를 눌러요.</li>
+          <li><b>바로 결과</b> 선택하면 그 선택의 결과를 한 줄로 보여 줘요. 이어서 더 깊은 2단계 선택이 열려요.</li>
+          <li><b>결과 카드</b> 📜 손자의 실제 가르침, 📜 인생 교훈 한 줄, 💼 오늘의 삶에 적용, ⭐ 3★ 만점까지 아쉬운 점(또는 ✨ 만점 달성)을 보여 줘요.</li>
+          <li><b>📚 관련 병법 카드</b> 결과 카드의 버튼을 누르면 그 편의 백과 카드로 바로 이동해요. 마음에 들면 “다시 도전”으로 별을 올려 보세요.</li>
+          <li><b>🖼 그림 · 🔊 명대사 듣기</b> 편마다 수묵담채 그림이 함께 있고, 그림 아래 <b>🔊 명대사 듣기</b>를 누르면 <b>1단계·2단계 각각의 손자 명대사</b>를 소리로 들려줘요. 허브와 장면 화면의 <b>🔊</b> 버튼으로, 장면에 들어갈 때 자동으로 들리는 소리를 켜고 끌 수 있어요.</li>
+          <li><b>🎵 선택별 효과음</b> 선택에 따라 <b>✨ 지혜로운 선택</b>은 밝은 팡파르, <b>👌 괜찮은 선택</b>은 잔잔한 두 음 차임, <b>⚠️ 아쉬운 선택</b>은 낮은 북소리로 다르게 들려요. 결과 카드(1~2★ / 3★ 만점)·퀴즈 정답·오답·39★ 만점 수료증에도 각각 다른 효과음이 나며, <b>🔊</b> 버튼으로 명대사 소리와 효과음을 함께 끌 수 있어요.</li>
+        </ul>
+      </section>
+      <section class="hsec">
+        <h3>📜 원문·전략 백과 · 퀴즈 · 배지</h3>
+        <p>원문·전략 백과 <b>26장</b>(13편 깊이 읽기 13 + 핵심 명구 13)을 분류별로 골라 읽을 수 있어요. 퀴즈는 <b>26문항</b>이며, 틀린 문제만 골라 다시 풀 수 있어요. 배지 <b>14개</b>가 편·백과·퀴즈를 하며 하나씩 모여요.</p>
+        <p>허브 위쪽 <b>📚 13편 목차</b>를 누르면 손자병법 전 <b>13편</b>(제1부 4 · 제2부 5 · 제3부 4)을 한눈에 볼 수 있어요. <b>13편 모두에 ✓ 수록</b> 표시와 바로가기 버튼이 붙어 있어, 목차에서 편을 누르면 그 편의 장면이 곧바로 열려요. 편마다 제목의 <b>뜻</b>과 <b>오사(五事)·풍림화산(風林火山)·오화(五火)·오간(五間)</b> 같은 핵심 목록도 함께 볼 수 있어요.</p>
+      </section>
+      <section class="hsec">
+        <h3>🔄 기록 초기화 &amp; 안심 안내</h3>
+        <p>병법 목록 맨 아래 <b>↻ 기록 초기화</b>를 누르면 별·완료한 편·읽은 백과·퀴즈·배지·수료증이 모두 <b>0</b>으로 돌아가요. 되돌릴 수 없어요.</p>
+        <p><b>100% 오프라인 작동</b> — 인터넷 없이도 언제나 OK! 외부로 보내는 것도, 개인정보를 모으는 것도 없어요.</p>
+      </section>
+    </div>
+    <div class="ovbtns"><button class="bigbtn acc" id="helpClose" type="button">확인</button></div>
+  </div>
+</div>
+
+<!-- 손자병법 13편 목차 -->
+<div class="rov" id="tocOv" hidden>
+  <div class="ovcard helpcard toccard" role="dialog" aria-modal="true" aria-labelledby="tocTitle">
+    <div class="ovscroll">
+      <span class="tag">손자병법 13편</span>
+      <h2 id="tocTitle">📚 손자병법 13편 목차</h2>
+      <p class="tocsum" id="tocSummary"></p>
+      <div id="tocList"></div>
+      <p class="tocnote">편 이름 아래에 제목의 <b>뜻</b>을 풀어 쓰고, 오사(五事)·풍림화산(風林火山)·오화(五火)·오간(五間) 같은 핵심 목록을 함께 정리했어요. 6가지가 넘는 목록(여섯 지형·아홉 가지 싸움터)은 눌러서 펼쳐 봐요. 초록색 <b>✓ 수록</b> 표시가 있는 편은 이 앱에서 장면으로 직접 체험할 수 있어요. 편 버튼을 누르면 목차가 닫히고 바로 그 편이 열려요.</p>
+    </div>
+    <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
+  </div>
+</div>
+
+<!-- 완주 수료증 -->
+<div class="rov" id="certOv" role="dialog" aria-modal="true" aria-labelledby="certTitle" hidden>
+  <canvas id="certFx" aria-hidden="true"></canvas>
+  <div class="ovcard certcard">
+    <div class="cert-head">
+      <div class="cert-emblem" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#F0C24E" stroke-width="2.2"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#F0C24E" stroke-width="1" stroke-dasharray="1 3.2"/><text x="24" y="31" text-anchor="middle" font-family="Hahmlet, serif" font-weight="800" font-size="21" fill="#F0C24E">兵</text></svg>
+      </div>
+      <h2 id="certTitle">손자병법 완주 수료증</h2>
+      <p class="cert-sub">손자병법 13편 · 이기는 지혜</p>
+    </div>
+    <div class="cert-body">
+      <p class="cert-give">이 수료증은 아래 장수에게 드립니다</p>
+      <div class="cert-who" id="certWho">병법 통달자</div>
+      <p class="cert-sentence" id="certSentence"></p>
+      <div class="cert-stats" id="certStats"></div>
+      <div class="cert-foot">
+        <div class="cert-date"><span>달성 날짜</span><b id="certDate"></b></div>
+        <div class="cert-seal" aria-hidden="true">孫子<i>兵法</i></div>
+      </div>
+    </div>
+    <div class="cert-edit">
+      <label for="certName">수료자 이름</label>
+      <input id="certName" type="text" maxlength="20" placeholder="이름이나 별명을 입력하세요" autocomplete="off" enterkeyhint="done">
+      <span class="cert-hint">입력한 이름은 이 미니앱에만 저장돼요.</span>
+    </div>
+    <p class="cert-note" id="certNote"></p>
+    <div class="ovbtns certbtns"><button class="bigbtn acc" id="certClose" type="button">닫기</button></div>
+  </div>
+</div>
+
+<!-- 장면 플레이 (전체 화면) -->
+<section id="play" hidden aria-label="손자병법 장면 선택">
+  <header class="phead">
+    <button class="back" id="pBack" type="button">← 병법 목록</button>
+    <div class="ttl" id="pTitle"></div>
+    <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
+  </header>
+  <div class="pbody" id="pBody"></div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
