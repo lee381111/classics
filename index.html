@@ -23,6 +23,18 @@
     <button class="hero-help" id="btnHelp" type="button" aria-haspopup="dialog" aria-controls="helpOv"><span aria-hidden="true">?</span> 사용설명서</button>
   </header>
 
+  <!-- ══════════ 서재 이동 바: 1관 ↔ 2관 ══════════ -->
+  <nav class="hall-nav" aria-label="서재 이동 — 1관 · 2관">
+    <span class="hall-btn is-cur" aria-current="page">
+      <span class="hn-ico" aria-hidden="true">📚</span>
+      <span class="hn-txt"><b>1관 동양 고전</b><small>21권 · 지금 이 서재</small></span>
+    </span>
+    <a class="hall-btn is-link" href="./korean/index.html" aria-label="2관 한국 고전 서재 13권으로 이동">
+      <span class="hn-ico" aria-hidden="true">🇰🇷</span>
+      <span class="hn-txt"><b>2관 한국 고전</b><small>13권 서재로 →</small></span>
+    </a>
+  </nav>
+
   <!-- ══════════ 컬렉션 요약 배너 ══════════ -->
   <section class="stats-banner" aria-label="서재 컬렉션: 21권 · 총 1791★ 분량 · 100% 오프라인">
     <div class="stat"><b>21권</b><span>고전 전체</span></div>
@@ -838,7 +850,14 @@
       <h2 id="helpTitle">📖 동양 고전 서재 사용설명서 <small>독립 웹판</small></h2>
       <section class="hsec">
         <h3>🌐 독립 웹판 — 100% 오프라인</h3>
-        <p>이 책장은 <b>독립 웹판</b>이에요. 인터넷 연결 없이 로컬 브라우저에서 <b>100% 오프라인</b>으로 열리고, 이 폴더를 그대로 GitHub Pages·Netlify·Vercel에 올리면 웹 주소로도 21권을 모두 펼쳐 볼 수 있어요. 외부 요청이나 추적은 전혀 없어요.</p>
+        <p>이 책장은 <b>독립 웹판</b>이에요. 인터넷 연결 없이 로컬 브라우저에서 <b>100% 오프라인</b>으로 열리고, 이 폴더를 그대로 GitHub Pages·Netlify·Vercel에 올리면 웹 주소로도 1관 21권과 2관 13권을 모두 펼쳐 볼 수 있어요. 외부 요청이나 추적은 전혀 없어요.</p>
+      </section>
+      <section class="hsec">
+        <h3>🚪 서재 이동 — 1관 ↔ 2관</h3>
+        <ul>
+          <li>히어로 아래의 <b>서재 이동 바</b>에서 <b>🇰🇷 2관 한국 고전 · 13권 서재로 →</b>를 누르면 같은 탭에서 2관 한국 고전 서재(<b>korean/index.html</b>)로 바로 넘어가요.</li>
+          <li>2관 서재 위쪽의 <b>📚 1관 동양 고전 · 21권 서재로 →</b>를 누르면 이 책장(<b>index.html</b>)으로 돌아와요. 두 서재의 독서 기록은 서로 따로 저장돼요.</li>
+        </ul>
       </section>
       <section class="hsec">
         <h3>📚 책장 보기 ↔ 📋 목록 보기</h3>
@@ -859,7 +878,7 @@
         <h3>🌐 웹에 올려 가족·지인과 나누기</h3>
         <ul>
           <li>이 책장은 <b>독립 웹판</b>이에요. 이 폴더의 파일을 <b>Netlify Drop</b>(app.netlify.com/drop)에 끌어다 놓거나, <b>GitHub Pages</b> 저장소에 올린 뒤 Settings → Pages → Deploy from a branch에서 <b>main</b>을 고르면 주소가 생겨요.</li>
-          <li>주소 하나만 보내면 받는 분이 인터넷 브라우저에서 책장을 열고 21권을 전부 눌러 펼쳐 볼 수 있어요. (Vercel에 폴더를 끌어다 놓아도 그대로 돼요.)</li>
+          <li>주소 하나만 보내면 받는 분이 인터넷 브라우저에서 책장을 열고 1관 21권과 2관 13권을 전부 눌러 펼쳐 볼 수 있어요. (Vercel에 폴더를 끌어다 놓아도 그대로 돼요.)</li>
           <li>인터넷에 올리지 않고 내 컴퓨터에서만 보려면 폴더 안의 <b>index.html</b>을 브라우저로 열면 돼요. 인터넷 연결 없이 100% 오프라인으로 작동해요.</li>
           <li>자세한 안내는 압축 파일 안의 <b>README.md</b>에 있어요.</li>
         </ul>

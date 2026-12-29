@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>택리지 · 살기 좋은 땅과 사람을 고르는 지혜</title>
+<link rel="stylesheet" href="style.css">
+<style id="shelf-back-style">
+/* 독립 웹판 전용: 어느 책에서든 서재 책장으로 돌아가는 작은 플로팅 버튼 */
+.back-shelf-btn{position:fixed;z-index:45;top:calc(10px + env(safe-area-inset-top));right:max(10px,calc((100vw - 880px)/2 + 10px));display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 10px 0 9px;border-radius:999px;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;color:var(--gold-deep);background:var(--gold-bg);border:1px solid var(--gold-bd);box-shadow:0 3px 10px rgba(40,28,8,.22);opacity:.96;transition:transform .12s ease,opacity .15s ease;-webkit-tap-highlight-color:transparent}
+.back-shelf-btn:hover{opacity:1}
+.back-shelf-btn:active{transform:scale(.96)}
+.back-shelf-btn:focus-visible{outline:3px solid var(--gold-bd);outline-offset:2px}
+.back-shelf-btn .bsb-ico{font-size:13px;line-height:1}
+@media (max-width:420px){.back-shelf-btn{height:28px;padding:0 9px 0 8px;font-size:12px}}
+@media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
+/* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
+body:has(#play:not([hidden])) .phead{padding-right:96px}
+</style>
+</head>
+<body>
+<a href="../../index.html" class="back-shelf-btn" aria-label="2관 한국 고전 서재 책장으로 돌아가기" title="2관 한국 고전 서재 책장으로"><span class="bsb-ico" aria-hidden="true">📚</span>2관 서재로</a>
+<div id="app">
+
+  <!-- ══════════ 🗺️ 택리지 · 살기 좋은 땅과 사람을 고르는 지혜 (허브) ══════════ -->
+  <section id="view-hub" class="view">
+    <div class="hero">
+      <div class="hero-art"><img class="hero-img" src="img/hero.jpg" width="800" height="533" alt="한지 두루마리 위에 펼쳐진 낡은 지도와 붓과 벼루, 멀리 팔도의 산줄기와 강줄기, 강마을과 기와집, 금강산과 들판과 바다가 한눈에 펼쳐진 조선의 산천 — 수묵담채 일러스트" decoding="async"></div>
+      <div class="hero-txt">
+        <span class="hero-kicker"><span class="hjw"><span class="hju"><span class="hjc">擇</span><span class="hjr">택</span></span><span class="hju"><span class="hjc">里</span><span class="hjr">리</span></span><span class="hju"><span class="hjc">志</span><span class="hjr">지</span></span></span> · 살기 좋은 땅</span>
+        <h1>택리지<br>살기 좋은 땅과 사람을 고르는 지혜</h1>
+        <p>《택리지》 4편 14항목 전체 구조 목차 · 4편 14항목 전편 완판 · 14편(T01~T14) · 42★ · 26장 백과 · 28문항 퀴즈 — 사민총론부터 총론까지</p>
+      </div>
+    </div>
+    <div class="stats" id="hubStats"></div>
+    <div class="hub-util">
+      <button class="snd-pill" id="btnSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기"><span class="si" aria-hidden="true">🔊</span> <span class="sl">소리 켜짐</span></button>
+      <button class="toc-pill" id="btnToc" type="button" aria-label="택리지 4편 14항목 구조와 목차 열기" aria-haspopup="dialog" aria-controls="tocOv"><span aria-hidden="true">📚</span> 4편 14항목 목차</button>
+      <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
+      <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
+    </div>
+    <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
+      <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🟢 사민총론과 팔도</b><small>북쪽·동쪽 · 제1부 5편</small></button>
+      <button type="button" data-part="P2" role="tab" aria-selected="false"><b>🔵 팔도</b><small>남쪽·가운데 · 제2부 4편</small></button>
+      <button type="button" data-part="P3" role="tab" aria-selected="false"><b>🟠 복거 네 기준과 총론</b><small>제3부 · 5편</small></button>
+    </div>
+    <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
+    <p class="camp-one" id="partOne"></p>
+    <div id="missionList" class="mlist"></div>
+    <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
+  </section>
+
+  <!-- ══════════ 택리지 백과 ══════════ -->
+  <section id="view-sci" class="view" hidden>
+    <div class="camp-head"><h2>📜 택리지 백과</h2><span id="sciProg"></span></div>
+    <div class="chips" id="sciChips" role="tablist" aria-label="백과 분류">
+      <button type="button" class="chip on" data-filter="all" role="tab" aria-selected="true">전체 26</button>
+      <button type="button" class="chip" data-filter="P1" role="tab" aria-selected="false">🟢 북쪽·동쪽 5</button>
+      <button type="button" class="chip" data-filter="P2" role="tab" aria-selected="false">🔵 남쪽·가운데 4</button>
+      <button type="button" class="chip" data-filter="P3" role="tab" aria-selected="false">🟠 복거와 총론 5</button>
+      <button type="button" class="chip" data-filter="I" role="tab" aria-selected="false">🧭 핵심 개념 12</button>
+    </div>
+    <div id="sciList" class="mlist"></div>
+  </section>
+
+  <!-- ══════════ 퀴즈 · 배지 ══════════ -->
+  <section id="view-quiz" class="view" hidden>
+    <div id="quizHome" class="tile">
+      <h2>🏆 택리지 퀴즈</h2>
+      <p id="quizSummary">아직 퀴즈를 풀지 않았어요. 전 14편과 택리지 백과에서 배운 내용을 28문항으로 확인해 보세요.</p>
+      <button class="bigbtn" id="btnQuizStart" type="button">퀴즈 시작 (28문항)</button>
+      <button class="bigbtn retry" id="btnQuizWrong" type="button" hidden>🔁 오답만 다시 풀기</button>
+    </div>
+    <div id="quizPlay"></div>
+    <div class="camp-head"><h2>배지 모음</h2><span id="badgeProg"></span></div>
+    <div class="bgrid" id="badgeGrid"></div>
+  </section>
+</div>
+
+<nav class="tabbar" aria-label="탭">
+  <button type="button" data-tab="hub" class="on"><span>🗺️</span>택리지</button>
+  <button type="button" data-tab="sci"><span>📚</span>택리지 백과</button>
+  <button type="button" data-tab="quiz"><span>🏆</span>퀴즈·배지</button>
+</nav>
+
+<!-- 기록 초기화 확인 (2단계) -->
+<div class="rov" id="resetOv" hidden>
+  <div class="ovcard" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="ovstep" id="resetStep1">
+      <span class="tag">기록 초기화</span>
+      <h2 id="resetTitle">기록을 0으로 초기화할까요?</h2>
+      <div class="why"><b>초기화하면 이렇게 돼요</b>
+        <ul>
+          <li>모은 별과 완료한 편(0/14)</li>
+          <li>읽은 택리지 백과 26장과 퀴즈 정답</li>
+          <li>모은 배지와 완주 수료증</li>
+        </ul>
+      </div>
+      <div class="ovbtns">
+        <button class="bigbtn acc" id="resetNext" type="button">다음 단계로</button>
+        <button class="bigbtn ghost" id="resetCancel" type="button">취소</button>
+      </div>
+    </div>
+    <div class="ovstep" id="resetStep2" hidden>
+      <span class="tag">마지막 확인</span>
+      <h2>정말 모두 지울까요?</h2>
+      <div class="why"><b>되돌릴 수 없어요</b>별·편·백과·퀴즈·배지·수료증 이름이 모두 0으로 돌아가고 처음부터 다시 시작해요.</div>
+      <div class="ovbtns">
+        <button class="bigbtn acc" id="resetYes" type="button">네, 모두 지웁니다</button>
+        <button class="bigbtn ghost" id="resetNo" type="button">취소</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 사용설명서 -->
+<div class="rov" id="helpOv" hidden>
+  <div class="ovcard helpcard" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="ovscroll">
+      <span class="tag">사용설명서</span>
+      <h2 id="helpTitle">📖 처음 쓰는 분을 위한 사용설명서</h2>
+      <p class="helplead">청담 이중환이 지은 《택리지》 4편 14항목을 하나도 빠뜨리지 않고 담은 완판이에요. 제1편 사민총론에서 시작해 평안·함경·황해·강원·경상·전라·충청·경기 여덟 도의 산천과 사람, 살 터를 고르는 네 기준(지리·생리·인심·산수), 그리고 "땅 아닌 땅"을 한탄하는 총론까지 세 부로 나누어, 편마다 수묵담채 그림과 두 단계 선택으로 살기 좋은 땅과 사람을 고르는 지혜를 배워요.</p>
+      <section class="hsec">
+        <h3>🗺️ 3개 부 · 14편 · 42★ <small>4편 14항목 전편</small></h3>
+        <ul>
+          <li><b>🟢 제1부 · 사민총론과 팔도 — 북쪽·동쪽 (5편)</b> T01 사민총론 · T02 평안도 · T03 함경도 · T04 황해도 · T05 강원도</li>
+          <li><b>🔵 제2부 · 팔도 — 남쪽과 가운데 (4편)</b> T06 경상도 · T07 전라도 · T08 충청도 · T09 경기도</li>
+          <li><b>🟠 제3부 · 복거 네 기준과 총론 (5편)</b> T10 지리 · T11 생리 · T12 인심 · T13 산수 · T14 총론</li>
+        </ul>
+        <p class="hnote">편마다 2번의 선택이 있고 별은 1~3개예요. 14편을 모두 3★로 받으면 <b>42★ 만점!</b> 《택리지》 4편의 목차 14항목을 모두 채워, 모든 항목에 원문 구절과 함께 수록했어요.</p>
+      </section>
+      <section class="hsec">
+        <h3>🎮 선택하며 배우는 방법</h3>
+        <ul>
+          <li><b>1단계 장면</b> 이야기와 명대사를 읽고, “나라면 어떻게 할까?” 세 가지 선택지 가운데 하나를 눌러요.</li>
+          <li><b>바로 결과</b> 선택하면 그 선택의 결과를 한 줄로 보여 줘요. 이어서 더 깊은 2단계 선택이 열려요.</li>
+          <li><b>결과 카드</b> 📜 택리지가 전하는 원문과 이야기, 🖋️ 택리지가 남긴 한 줄, 🌿 오늘의 삶에 적용, ⭐ 3★ 만점까지 아쉬운 점(또는 ✨ 만점 달성)을 보여 줘요. 네 가지 지표(안목 · 살림 · 인심 · 풍류)도 함께 살펴보세요.</li>
+          <li><b>📚 관련 편 카드</b> 결과 카드의 버튼을 누르면 그 편의 백과 카드로 바로 이동해요. 마음에 들면 “다시 도전”으로 별을 올려 보세요.</li>
+          <li><b>🖼 그림 · 🔊 명대사 듣기</b> 14편 모두에 전용 수묵담채 그림과 <b>🔊 명대사 듣기</b>가 있어요(누르면 1단계·2단계 각각의 명대사를 차분한 목소리로 들려줘요). 허브와 장면 화면의 <b>🔊</b> 버튼으로 장면에 들어갈 때 자동으로 들리는 소리를 켜고 끌 수 있어요. 한문이 있는 글에는 모든 한자 밑에 한글 한자음을 함께 달았어요.</li>
+          <li><b>🎵 선택별 효과음</b> 선택에 따라 <b>✨ 지혜로운 선택</b>은 맑은 청동 종과 목탁 소리, <b>👌 괜찮은 선택</b>은 가벼운 대나무 소리, <b>⚠️ 아쉬운 선택</b>은 낮은 북소리로 다르게 들려요. 결과 카드(1~2★ / 3★ 만점)·퀴즈 정답·오답·42★ 만점 수료증에도 각각 다른 효과음이 나며, <b>🔊</b> 버튼으로 명대사 소리와 효과음을 함께 끌 수 있어요.</li>
+        </ul>
+      </section>
+      <section class="hsec">
+        <h3>📜 택리지 백과 · 퀴즈 · 배지</h3>
+        <p>택리지 백과 <b>26장</b>(14편 깊이 읽기 14 + 핵심 개념 12)을 <b>전체 26 · 🟢 북쪽·동쪽 5 · 🔵 남쪽·가운데 4 · 🟠 복거와 총론 5 · 🧭 개념 12</b> 분류로 골라 읽을 수 있어요. 핵심 개념 12장에는 이중환 · 택리지 · 인문지리 · 사민총론 · 팔도총론 · 복거총론 · 지리 · 생리 · 인심 · 산수 · 가거지 · 한양이 담겨 있어요. 퀴즈는 <b>28문항</b>이며, 틀린 문제만 골라 다시 풀 수 있어요. 배지 <b>16개</b>가 편·백과·퀴즈를 하며 하나씩 모여요. 5편·4편·5편을 모두 완료하면 부별 배지가, 14편을 모두 완료하면 <b>4편 14항목 완판</b> 배지가 열리고, 별 7개를 모으면 <b>일곱 편 만점</b>, 별 21개를 모으면 <b>스물한 별</b>, 별 42개를 모두 모으면 <b>42★ 완벽</b> 배지가 열려요.</p>
+      </section>
+      <section class="hsec">
+        <h3>📚 4편 14항목 구조 &amp; 목차</h3>
+        <p>허브 위쪽 <b>📚 4편 14항목 목차</b>를 누르면 맨 위 <b>4편 구조 상자</b>에서 제1편 사민총론(1항목) · 제2편 팔도총론(8항목) · 제3편 복거총론(4항목) · 제4편 총론(1항목)을 먼저 보여 주고, 이어서 4편의 목차 14항목을 한눈에 볼 수 있어요. 모든 행에 한자·독음·편 칩·<b>뜻:</b> 줄이 있고, 14항목 모두에 초록색 <b>✓ 수록</b> 표시와 <b>T01 사민총론 ▶ ~ T14 총론 ▶</b> 바로가기 버튼이 붙어 있어 목차 어디서든 그 편이 곧바로 열려요.</p>
+      </section>
+      <section class="hsec">
+        <h3>🔄 기록 초기화 &amp; 안심 안내</h3>
+        <p>편 목록 맨 아래 <b>↻ 기록 초기화</b>를 누르면 별·완료한 편·읽은 백과·퀴즈·배지·수료증이 모두 <b>0</b>으로 돌아가요. 되돌릴 수 없어요.</p>
+        <p>완주하면 <b>🏆 택리지 4편 14항목 42★ 완판 수료증</b>이 열려요. 수료자 이름은 처음에 <b>터와 이웃을 살피는 지리자</b>로 적혀 있고, 원하는 이름으로 바꿀 수 있어요.</p>
+        <p><b>100% 오프라인 작동</b> — 인터넷 없이도 언제나 OK! 외부로 보내는 것도, 개인정보를 모으는 것도 없어요.</p>
+      </section>
+    </div>
+    <div class="ovbtns"><button class="bigbtn acc" id="helpClose" type="button">확인</button></div>
+  </div>
+</div>
+
+<!-- 《택리지》 4편 14항목 구조 & 목차 -->
+<div class="rov" id="tocOv" hidden>
+  <div class="ovcard helpcard toccard" role="dialog" aria-modal="true" aria-labelledby="tocTitle">
+    <div class="ovscroll">
+      <span class="tag">《택리지》 4편 14항목</span>
+      <h2 id="tocTitle">📚 택리지 4편 14항목 구조 &amp; 목차</h2>
+      <p class="tocsum" id="tocSummary"></p>
+      <div id="tocList"></div>
+      <p class="tocnote">맨 위 <b>4편 구조 상자</b>에서 <b>제1편 사민총론 · 제2편 팔도총론 · 제3편 복거총론 · 제4편 총론</b>을 먼저 볼 수 있어요. 이어 4편의 목차 14항목 전부를 한자·독음·편 칩·<b>뜻:</b> 줄과 함께 실었고, 14항목 모두에 초록색 <b>✓ 수록</b> 표시와 <b>T01 사민총론 ▶ ~ T14 총론 ▶</b> 버튼이 있어 누르면 목차가 닫히고 바로 그 편이 열려요.</p>
+    </div>
+    <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
+  </div>
+</div>
+
+<!-- 완주 수료증 -->
+<div class="rov" id="certOv" role="dialog" aria-modal="true" aria-labelledby="certTitle" hidden>
+  <canvas id="certFx" aria-hidden="true"></canvas>
+  <div class="ovcard certcard">
+    <div class="cert-head">
+      <div class="cert-emblem" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#F0C24E" stroke-width="2.2"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#F0C24E" stroke-width="1" stroke-dasharray="1 3.2"/><text x="24" y="31" text-anchor="middle" font-family="Hahmlet, serif" font-weight="800" font-size="21" fill="#F0C24E">擇</text></svg>
+      </div>
+      <h2 id="certTitle">택리지 4편 14항목 42★ 완판 수료증</h2>
+      <p class="cert-sub">택리지 · 살기 좋은 땅과 사람을 고르는 지혜</p>
+    </div>
+    <div class="cert-body">
+      <p class="cert-give">이 수료증은 아래 지리자에게 드립니다</p>
+      <div class="cert-who" id="certWho">터와 이웃을 살피는 지리자</div>
+      <p class="cert-sentence" id="certSentence"></p>
+      <div class="cert-stats" id="certStats"></div>
+      <div class="cert-foot">
+        <div class="cert-date"><span>달성 날짜</span><b id="certDate"></b></div>
+        <div class="cert-seal" aria-hidden="true">擇里志<i>터와 이웃</i></div>
+      </div>
+    </div>
+    <div class="cert-edit">
+      <label for="certName">수료자 이름</label>
+      <input id="certName" type="text" maxlength="20" placeholder="이름이나 별명을 입력하세요" autocomplete="off" enterkeyhint="done">
+      <span class="cert-hint">입력한 이름은 이 미니앱에만 저장돼요.</span>
+    </div>
+    <p class="cert-note" id="certNote"></p>
+    <div class="ovbtns certbtns"><button class="bigbtn acc" id="certClose" type="button">닫기</button></div>
+  </div>
+</div>
+
+<!-- 장면 플레이 (전체 화면) -->
+<section id="play" hidden aria-label="택리지 편 선택">
+  <header class="phead">
+    <button class="back" id="pBack" type="button">← 편 목록</button>
+    <div class="ttl" id="pTitle"></div>
+    <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
+  </header>
+  <div class="pbody" id="pBody"></div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -185,6 +185,46 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .hero-help:active { transform: scale(0.96); }
 
+/* ==== 서재 이동 바 (1관 ↔ 2관) ==== */
+.hall-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.hall-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: var(--sh);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease;
+}
+.hall-btn .hn-ico { flex: none; font-size: 20px; line-height: 1; }
+.hall-btn .hn-txt { min-width: 0; display: flex; flex-direction: column; gap: 1px; line-height: 1.25; text-align: left; }
+.hall-btn .hn-txt b { font-family: Hahmlet, serif; font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hall-btn .hn-txt small { font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hall-btn.is-link .hn-txt small { color: var(--gold-deep); }
+.hall-btn.is-cur {
+  background: linear-gradient(180deg, var(--plaque-1), var(--plaque-2));
+  border-color: transparent;
+  color: var(--plaque-ink);
+  box-shadow: 0 2px 0 rgba(20, 10, 4, 0.35), 0 6px 14px rgba(50, 30, 10, 0.22);
+}
+.hall-btn.is-cur .hn-txt small { color: var(--plaque-gold); }
+a.hall-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(20, 10, 4, 0.35); }
+@media (hover: hover) {
+  a.hall-btn:hover { transform: translateY(-2px); }
+}
+
 /* ==== 컬렉션 요약 배너 ==== */
 .stats-banner {
   display: grid;
