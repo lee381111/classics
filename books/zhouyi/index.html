@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>주역 · 변화의 이치와 처세의 지혜</title>
+<link rel="stylesheet" href="style.css">
+<style id="shelf-back-style">
+/* 독립 웹판 전용: 어느 책에서든 서재 책장으로 돌아가는 작은 플로팅 버튼 */
+.back-shelf-btn{position:fixed;z-index:45;top:calc(10px + env(safe-area-inset-top));right:max(10px,calc((100vw - 880px)/2 + 10px));display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 10px 0 9px;border-radius:999px;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;color:var(--gold-deep);background:var(--gold-bg);border:1px solid var(--gold-bd);box-shadow:0 3px 10px rgba(40,28,8,.22);opacity:.96;transition:transform .12s ease,opacity .15s ease;-webkit-tap-highlight-color:transparent}
+.back-shelf-btn:hover{opacity:1}
+.back-shelf-btn:active{transform:scale(.96)}
+.back-shelf-btn:focus-visible{outline:3px solid var(--gold-bd);outline-offset:2px}
+.back-shelf-btn .bsb-ico{font-size:13px;line-height:1}
+@media (max-width:420px){.back-shelf-btn{height:28px;padding:0 9px 0 8px;font-size:12px}}
+@media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
+/* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
+body:has(#play:not([hidden])) .phead{padding-right:96px}
+</style>
+</head>
+<body>
+<a href="../../index.html" class="back-shelf-btn" aria-label="동양 고전 서재 책장으로 돌아가기" title="동양 고전 서재 책장으로"><span class="bsb-ico" aria-hidden="true">📚</span>서재로</a>
+<div id="app">
+
+  <!-- ══════════ ☯️ 주역 · 변화의 이치와 처세의 지혜 (허브) ══════════ -->
+  <section id="view-hub" class="view">
+    <div class="hero">
+      <div class="hero-art"><img class="hero-img" src="img/hero.jpg" width="800" height="533" alt="동양의 고전을 손에 든 노학자 곁에 놓인 태극과 팔괘 나침반, 촛불 아래 펼쳐진 주역 점대와 두루마리 — 안개 낀 산과 수묵담채 일러스트" decoding="async"></div>
+      <div class="hero-txt">
+        <span class="hero-kicker"><span class="hjw"><span class="hju"><span class="hjc">周</span><span class="hjr">주</span></span><span class="hju"><span class="hjc">易</span><span class="hjr">역</span></span></span> · 변화의 이치</span>
+        <h1>주역<br>변화의 이치와 처세의 지혜</h1>
+        <p>《주역》 64괘 전편 완판 · 상경 30괘 · 하경 34괘 = 64/64괘 완판 · 192★ · 76장 백과 · 48문항 퀴즈 — 변화를 읽고 때에 맞게 선택하며 배우는 처세의 지혜</p>
+      </div>
+    </div>
+    <div class="stats" id="hubStats"></div>
+    <div class="hub-util">
+      <button class="snd-pill" id="btnSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기"><span class="si" aria-hidden="true">🔊</span> <span class="sl">소리 켜짐</span></button>
+      <button class="toc-pill" id="btnToc" type="button" aria-label="주역 팔괘 구조와 64괘 전체 목차 열기" aria-haspopup="dialog" aria-controls="tocOv"><span aria-hidden="true">☯️</span> 주역 64괘 목차</button>
+      <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
+      <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
+    </div>
+    <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
+      <button type="button" data-part="C" class="on" role="tab" aria-selected="true"><b>★ 대표 18괘</b><small>음성·전용화 · 54★</small></button>
+      <button type="button" data-part="S1" role="tab" aria-selected="false"><b>🟢 상경 30괘</b><small>제1~30괘</small></button>
+      <button type="button" data-part="S2" role="tab" aria-selected="false"><b>🔵 하경 34괘</b><small>제31~64괘</small></button>
+    </div>
+    <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
+    <p class="camp-one" id="partOne"></p>
+    <div id="missionList" class="mlist"></div>
+    <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
+  </section>
+
+  <!-- ══════════ 주역 백과 ══════════ -->
+  <section id="view-sci" class="view" hidden>
+    <div class="camp-head"><h2>📜 주역 백과</h2><span id="sciProg"></span></div>
+    <div class="chips" id="sciChips" role="tablist" aria-label="백과 분류">
+      <button type="button" class="chip on" data-filter="all" role="tab" aria-selected="true">전체 76</button>
+      <button type="button" class="chip" data-filter="C" role="tab" aria-selected="false">★ 대표 18</button>
+      <button type="button" class="chip" data-filter="S1" role="tab" aria-selected="false">🟢 상경 30</button>
+      <button type="button" class="chip" data-filter="S2" role="tab" aria-selected="false">🔵 하경 34</button>
+      <button type="button" class="chip" data-filter="I" role="tab" aria-selected="false">🧭 개념 12</button>
+    </div>
+    <div id="sciList" class="mlist"></div>
+  </section>
+
+  <!-- ══════════ 퀴즈 · 배지 ══════════ -->
+  <section id="view-quiz" class="view" hidden>
+    <div id="quizHome" class="tile">
+      <h2>🏆 주역 퀴즈</h2>
+      <p id="quizSummary">아직 퀴즈를 풀지 않았어요. 전 64괘와 주역 백과에서 배운 내용을 48문항으로 확인해 보세요.</p>
+      <button class="bigbtn" id="btnQuizStart" type="button">퀴즈 시작 (48문항)</button>
+      <button class="bigbtn retry" id="btnQuizWrong" type="button" hidden>🔁 오답만 다시 풀기</button>
+    </div>
+    <div id="quizPlay"></div>
+    <div class="camp-head"><h2>배지 모음</h2><span id="badgeProg"></span></div>
+    <div class="bgrid" id="badgeGrid"></div>
+  </section>
+</div>
+
+<nav class="tabbar" aria-label="탭">
+  <button type="button" data-tab="hub" class="on"><span>☯️</span>주역</button>
+  <button type="button" data-tab="sci"><span>📚</span>주역 백과</button>
+  <button type="button" data-tab="quiz"><span>🏆</span>퀴즈·배지</button>
+</nav>
+
+<!-- 기록 초기화 확인 (2단계) -->
+<div class="rov" id="resetOv" hidden>
+  <div class="ovcard" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="ovstep" id="resetStep1">
+      <span class="tag">기록 초기화</span>
+      <h2 id="resetTitle">기록을 0으로 초기화할까요?</h2>
+      <div class="why"><b>초기화하면 이렇게 돼요</b>
+        <ul>
+          <li>모은 별과 완료한 괘(0/64)</li>
+          <li>읽은 주역 백과 76장과 퀴즈 정답</li>
+          <li>모은 배지와 완주 수료증</li>
+        </ul>
+      </div>
+      <div class="ovbtns">
+        <button class="bigbtn acc" id="resetNext" type="button">다음 단계로</button>
+        <button class="bigbtn ghost" id="resetCancel" type="button">취소</button>
+      </div>
+    </div>
+    <div class="ovstep" id="resetStep2" hidden>
+      <span class="tag">마지막 확인</span>
+      <h2>정말 모두 지울까요?</h2>
+      <div class="why"><b>되돌릴 수 없어요</b>별·괘·백과·퀴즈·배지·수료증 이름이 모두 0으로 돌아가고 처음부터 다시 시작해요.</div>
+      <div class="ovbtns">
+        <button class="bigbtn acc" id="resetYes" type="button">네, 모두 지웁니다</button>
+        <button class="bigbtn ghost" id="resetNo" type="button">취소</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 사용설명서 -->
+<div class="rov" id="helpOv" hidden>
+  <div class="ovcard helpcard" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="ovscroll">
+      <span class="tag">사용설명서</span>
+      <h2 id="helpTitle">📖 처음 쓰는 분을 위한 사용설명서</h2>
+      <p class="helplead">《주역》 64괘 전편 완판이에요. 상경 30괘와 하경 34괘를 빠짐없이 담아 <b>64/64괘 완판 · 192★</b>으로 완성했어요. 하늘과 땅의 건·곤에서 시작해 다툼(송)·사람의 모임(사·비)·겸손(겸)·바꿈(혁)·그릇(정)을 지나, 사람 사이의 만남(함·항)과 어긋남(규·건·해), 덜고 더함(손·익), 넘침과 절도(풍·절)를 거쳐 끝나지 않은 시작(미제)까지 — 예순네 괘마다 두 단계씩 선택하며 변화의 이치와 처세의 지혜를 배워요.</p>
+      <section class="hsec">
+        <h3>☯️ 세 갈래 · 64괘 · 192★ <small>64개 이야기</small></h3>
+        <ul>
+          <li><b>★ 대표 18괘 (K01~K18 · 음성·전용화 · 54★)</b> 전용 수묵담채 그림과 36개 한국어 명대사 음성을 갖춘 핵심 18괘예요. 🟢 하늘과 땅, 시작의 도 — K01 건위천 · K02 곤위지 · K03 수뢰준 · K04 산수몽 · K05 수천수 · K06 지산겸 / 🔵 멈추고 나아가고 바꾸다 — K07 화천대유 · K08 지천태 · K09 천지비 · K10 중산간 · K11 택화혁 · K12 화풍정 / 🟠 기다리고 건너고 이루다 — K13 중수감 · K14 중화리 · K15 화수미제 · K16 수화기제 · K17 지뢰복 · K18 뇌지예</li>
+          <li><b>🟢 상경 30괘 (제1괘 건위천~제30괘 중화리)</b> 대표 13괘에 나머지 17괘(G06 천수송 · G07 지수사 · G08 수지비 · G09 풍천소축 · G10 천택리 · G13 천화동인 · G17 택뢰수 · G18 산풍고 · G19 지택림 · G20 풍지관 · G21 화뢰서합 · G22 산화비 · G23 산지박 · G25 천뢰무망 · G26 산천대축 · G27 산뢰이 · G28 택풍대과)를 더해 상경 서른 괘를 모두 담았어요.</li>
+          <li><b>🔵 하경 34괘 (제31괘 택산함~제64괘 화수미제)</b> 대표 5괘에 나머지 29괘(G31 택산함 · G32 뇌풍항 · G33 천산돈 · G34 뇌천대장 · G35 화지진 · G36 지화명이 · G37 풍화가인 · G38 화택규 · G39 수산건 · G40 뇌수해 · G41 산택손 · G42 풍뢰익 · G43 택천쾌 · G44 천풍구 · G45 택지췌 · G46 지풍승 · G47 택수곤 · G48 수풍정 · G51 진위뢰 · G53 풍산점 · G54 뇌택귀매 · G55 뇌화풍 · G56 화산려 · G57 손위풍 · G58 태위택 · G59 풍수환 · G60 수택절 · G61 풍택중부 · G62 뇌산소과)를 더해 하경 서른네 괘를 모두 담았어요.</li>
+        </ul>
+        <p class="hnote">괘마다 2번의 선택이 있고 별은 1~3개예요. 64괘를 모두 3★로 받으면 <b>192★ 만점!</b> 새로 더한 46괘(G06~G62)는 실제 원전의 괘명·번호·상하괘 기호·괘사와 대상전의 핵심 원문을 실었고, 그림은 주제에 맞는 기존 대표 수묵화(K01~K18)를 재사용해 <b>대표 수묵화</b> 태그를 붙였어요. 대표 18괘는 <b>★ 음성·전용화</b> 표시와 함께 <b>🔊 명대사 듣기</b>가 있고, 새 46괘에는 음성 버튼 대신 대표 수묵화 안내가 나와요.</p>
+      </section>
+      <section class="hsec">
+        <h3>🎮 선택하며 배우는 방법</h3>
+        <ul>
+          <li><b>1단계 장면</b> 이야기와 명대사를 읽고, “나라면 어떻게 할까?” 세 가지 선택지 가운데 하나를 눌러요.</li>
+          <li><b>바로 결과</b> 선택하면 그 선택의 결과를 한 줄로 보여 줘요. 이어서 더 깊은 2단계 선택이 열려요.</li>
+          <li><b>결과 카드</b> 📜 주역이 전하는 실제 이야기, 🖋️ 주역이 남긴 한 줄, 🌿 오늘의 삶에 적용, ⭐ 3★ 만점까지 아쉬운 점(또는 ✨ 만점 달성)을 보여 줘요. 네 가지 지표(변통 · 시중 · 성실 · 겸손)도 함께 살펴보세요.</li>
+          <li><b>📚 관련 괘 카드</b> 결과 카드의 버튼을 누르면 그 괘의 백과 카드로 바로 이동해요. 마음에 들면 “다시 도전”으로 별을 올려 보세요.</li>
+          <li><b>🖼 그림 · 🔊 명대사 듣기</b> 대표 18괘에는 전용 수묵담채 그림과 <b>🔊 명대사 듣기</b>가 있어요(누르면 1단계·2단계 각각의 명대사를 차분한 목소리로 들려줘요). 허브와 장면 화면의 <b>🔊</b> 버튼으로 장면에 들어갈 때 자동으로 들리는 소리를 켜고 끌 수 있어요. 한문이 있는 글에는 모든 한자 밑에 한글 한자음을 함께 달았어요.</li>
+          <li><b>🎵 선택별 효과음</b> 선택에 따라 <b>✨ 지혜로운 선택</b>은 맑은 청동 종과 목탁 소리, <b>👌 괜찮은 선택</b>은 가벼운 대나무 소리, <b>⚠️ 아쉬운 선택</b>은 낮은 북소리로 다르게 들려요. 결과 카드(1~2★ / 3★ 만점)·퀴즈 정답·오답·192★ 만점 수료증에도 각각 다른 효과음이 나며, <b>🔊</b> 버튼으로 명대사 소리와 효과음을 함께 끌 수 있어요.</li>
+        </ul>
+      </section>
+      <section class="hsec">
+        <h3>📜 주역 백과 · 퀴즈 · 배지</h3>
+        <p>주역 백과 <b>76장</b>(64괘 깊이 읽기 64 + 핵심 개념 12)을 <b>전체 76 · ★ 대표 18 · 🟢 상경 30 · 🔵 하경 34 · 🧭 개념 12</b> 분류로 골라 읽을 수 있어요. 핵심 개념 12장에는 태극 · 사상과 팔괘 · 예순네 괘의 짜임 · 십익 · 원형이정 · 궁즉변 변즉통 · 자강불식 · 후덕재물 · 시중 · 중정 · 효사 읽기 · 역의 세 뜻이 담겨 있어요. 퀴즈는 <b>48문항</b>이며, 틀린 문제만 골라 다시 풀 수 있어요. 배지 <b>19개</b>가 괘·백과·퀴즈를 하며 하나씩 모여요. 대표 6괘씩 모두 완료하면 부별 배지가, 대표 18괘를 모두 완료하면 <b>대표 18괘 완주</b>, 상경 서른 괘를 모두 완료하면 <b>상경 30괘 완주</b>, 하경 서른네 괘를 모두 완료하면 <b>하경 34괘 완주</b> 배지가 열리고, 64괘를 모두 완료하면 <b>주역 64괘 완판</b> 배지가 열려요. 별 30개를 모으면 <b>서른 별</b>, 별 192개를 모두 모으면 <b>192★ 완벽</b> 배지가 열려요.</p>
+      </section>
+      <section class="hsec">
+        <h3>☯️ 팔괘 구조 &amp; 64괘 전체 목차</h3>
+        <p>허브 위쪽 <b>☯️ 주역 64괘 목차</b>를 누르면 맨 위 <b>팔괘(八卦) 상자</b>에서 건☰ · 태☱ · 이☲ · 진☳ · 손☴ · 감☵ · 간☶ · 곤☷ 여덟 상(하늘·연못·불·우레·바람·물·산·땅)을 먼저 보여 주고, 이어서 <b>상경 30괘(제1괘 건위천~제30괘 중화리) · 하경 34괘(제31괘 택산함~제64괘 화수미제) = 64괘 전부</b>를 한눈에 볼 수 있어요. 모든 괘에 한자·독음·괘상(☰☰)·<b>뜻:</b> 줄이 있고, <b>64괘 모두</b>에 초록색 <b>✓ 수록</b> 표시와 <b>K01 건위천 ▶ ~ G62 뇌산소과 ▶</b> 바로가기 버튼이 붙어 있어 목차 어디서든 그 괘가 곧바로 열려요. 대표 18괘의 버튼에는 <b>★ 음성·전용화</b> 표시가 붙어 있어요.</p>
+      </section>
+      <section class="hsec">
+        <h3>🔄 기록 초기화 &amp; 안심 안내</h3>
+        <p>괘 목록 맨 아래 <b>↻ 기록 초기화</b>를 누르면 별·완료한 괘·읽은 백과·퀴즈·배지·수료증이 모두 <b>0</b>으로 돌아가요. 되돌릴 수 없어요.</p>
+        <p><b>100% 오프라인 작동</b> — 인터넷 없이도 언제나 OK! 외부로 보내는 것도, 개인정보를 모으는 것도 없어요.</p>
+      </section>
+    </div>
+    <div class="ovbtns"><button class="bigbtn acc" id="helpClose" type="button">확인</button></div>
+  </div>
+</div>
+
+<!-- 《주역》 팔괘 구조 & 64괘 전체 목차 -->
+<div class="rov" id="tocOv" hidden>
+  <div class="ovcard helpcard toccard" role="dialog" aria-modal="true" aria-labelledby="tocTitle">
+    <div class="ovscroll">
+      <span class="tag">《주역》 64괘 전체</span>
+      <h2 id="tocTitle">☯️ 주역 팔괘 구조 &amp; 64괘 전체 목차</h2>
+      <p class="tocsum" id="tocSummary"></p>
+      <div id="tocList"></div>
+      <p class="tocnote">맨 위 <b>팔괘(八卦) 상자</b>에서 건☰·태☱·이☲·진☳·손☴·감☵·간☶·곤☷ 여덟 상을 먼저 볼 수 있어요. 이어 <b>상경 30괘 · 하경 34괘 = 64괘 전부</b>를 한자·독음·괘상·<b>뜻:</b> 줄과 함께 실었고, <b>64괘 모두</b>에 초록색 <b>✓ 수록</b> 표시와 <b>K01 건위천 ▶ ~ G62 뇌산소과 ▶</b> 바로가기 버튼이 있어 누르면 목차가 닫히고 바로 그 괘가 열려요. <b>★ 음성·전용화</b> 표시가 붙은 대표 18괘는 전용 수묵화와 음성을 갖추었고, 나머지 46괘는 대표 수묵화로 함께해요.</p>
+    </div>
+    <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
+  </div>
+</div>
+
+<!-- 완주 수료증 -->
+<div class="rov" id="certOv" role="dialog" aria-modal="true" aria-labelledby="certTitle" hidden>
+  <canvas id="certFx" aria-hidden="true"></canvas>
+  <div class="ovcard certcard">
+    <div class="cert-head">
+      <div class="cert-emblem" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#F0C24E" stroke-width="2.2"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#F0C24E" stroke-width="1" stroke-dasharray="1 3.2"/><text x="24" y="31" text-anchor="middle" font-family="Hahmlet, serif" font-weight="800" font-size="21" fill="#F0C24E">易</text></svg>
+      </div>
+      <h2 id="certTitle">주역 64괘 192★ 완판 수료증</h2>
+      <p class="cert-sub">주역 · 변화의 이치와 처세의 지혜</p>
+    </div>
+    <div class="cert-body">
+      <p class="cert-give">이 수료증은 아래 지혜인에게 드립니다</p>
+      <div class="cert-who" id="certWho">변화를 읽는 군자</div>
+      <p class="cert-sentence" id="certSentence"></p>
+      <div class="cert-stats" id="certStats"></div>
+      <div class="cert-foot">
+        <div class="cert-date"><span>달성 날짜</span><b id="certDate"></b></div>
+        <div class="cert-seal" aria-hidden="true">周易<i>변화</i></div>
+      </div>
+    </div>
+    <div class="cert-edit">
+      <label for="certName">수료자 이름</label>
+      <input id="certName" type="text" maxlength="20" placeholder="이름이나 별명을 입력하세요" autocomplete="off" enterkeyhint="done">
+      <span class="cert-hint">입력한 이름은 이 미니앱에만 저장돼요.</span>
+    </div>
+    <p class="cert-note" id="certNote"></p>
+    <div class="ovbtns certbtns"><button class="bigbtn acc" id="certClose" type="button">닫기</button></div>
+  </div>
+</div>
+
+<!-- 장면 플레이 (전체 화면) -->
+<section id="play" hidden aria-label="주역 장면 선택">
+  <header class="phead">
+    <button class="back" id="pBack" type="button">← 괘 목록</button>
+    <div class="ttl" id="pTitle"></div>
+    <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
+  </header>
+  <div class="pbody" id="pBody"></div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

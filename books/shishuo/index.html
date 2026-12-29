@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>세설신어 · 위진 명사의 품격과 기지</title>
+<link rel="stylesheet" href="style.css">
+<style id="shelf-back-style">
+/* 독립 웹판 전용: 어느 책에서든 서재 책장으로 돌아가는 작은 플로팅 버튼 */
+.back-shelf-btn{position:fixed;z-index:45;top:calc(10px + env(safe-area-inset-top));right:max(10px,calc((100vw - 880px)/2 + 10px));display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 10px 0 9px;border-radius:999px;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;color:var(--gold-deep);background:var(--gold-bg);border:1px solid var(--gold-bd);box-shadow:0 3px 10px rgba(40,28,8,.22);opacity:.96;transition:transform .12s ease,opacity .15s ease;-webkit-tap-highlight-color:transparent}
+.back-shelf-btn:hover{opacity:1}
+.back-shelf-btn:active{transform:scale(.96)}
+.back-shelf-btn:focus-visible{outline:3px solid var(--gold-bd);outline-offset:2px}
+.back-shelf-btn .bsb-ico{font-size:13px;line-height:1}
+@media (max-width:420px){.back-shelf-btn{height:28px;padding:0 9px 0 8px;font-size:12px}}
+@media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
+/* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
+body:has(#play:not([hidden])) .phead{padding-right:96px}
+</style>
+</head>
+<body>
+<a href="../../index.html" class="back-shelf-btn" aria-label="동양 고전 서재 책장으로 돌아가기" title="동양 고전 서재 책장으로"><span class="bsb-ico" aria-hidden="true">📚</span>서재로</a>
+<div id="app">
+
+  <!-- ══════════ 세설신어 · 위진 명사의 품격과 기지 (허브) ══════════ -->
+  <section id="view-hub" class="view">
+    <div class="hero">
+      <div class="hero-art"><img class="hero-img" src="img/hero.jpg" width="800" height="533" alt="눈 내리는 한옥 마당의 등불 아래 두루마리를 펴고 술잔을 든 위진 시대 선비와 거문고 — 수묵담채 일러스트" decoding="async"></div>
+      <div class="hero-txt">
+        <span class="hero-kicker"><span class="hjw"><span class="hju"><span class="hjc">世</span><span class="hjr">세</span></span><span class="hju"><span class="hjc">說</span><span class="hjr">설</span></span><span class="hju"><span class="hjc">新</span><span class="hjr">신</span></span><span class="hju"><span class="hjc">語</span><span class="hjr">어</span></span></span> · 위진 명사의 품격과 기지</span>
+        <h1>세설신어<br>위진 명사의 품격과 기지</h1>
+        <p>《세설신어》 전 36문 완판 · 36개 이야기 · 108★ · 48장 백과 · 42문항 퀴즈 — 내가 주인공이 되어 선택하며 배우는 위진 명사의 품격과 기지</p>
+      </div>
+    </div>
+    <div class="stats" id="hubStats"></div>
+    <div class="hub-util">
+      <button class="snd-pill" id="btnSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기"><span class="si" aria-hidden="true">🔊</span> <span class="sl">소리 켜짐</span></button>
+      <button class="toc-pill" id="btnToc" type="button" aria-label="세설신어 전 36문 목차 열기" aria-haspopup="dialog" aria-controls="tocOv"><span aria-hidden="true">📚</span> 36문 목차</button>
+      <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
+      <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
+    </div>
+    <div class="seg" role="tablist" aria-label="권 선택" id="partSeg">
+      <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🟢 품격과 식견</b><small>상권 · 4문</small></button>
+      <button type="button" data-part="P2" role="tab" aria-selected="false"><b>🔵 기지와 인간미</b><small>중권 · 9문</small></button>
+      <button type="button" data-part="P3" role="tab" aria-selected="false"><b>🟠 감정과 풍류</b><small>하권 · 23문</small></button>
+    </div>
+    <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
+    <p class="camp-one" id="partOne"></p>
+    <div class="chapview" id="chapView" role="tablist" aria-label="편 보기 범위">
+      <button type="button" data-chapmode="all" class="on" role="tab" aria-selected="true">전체 4편</button>
+      <button type="button" data-chapmode="core" role="tab" aria-selected="false">대표 4편</button>
+    </div>
+    <div id="missionList" class="mlist"></div>
+    <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
+  </section>
+
+  <!-- ══════════ 세설 백과 ══════════ -->
+  <section id="view-sci" class="view" hidden>
+    <div class="camp-head"><h2>🎭 세설 백과</h2><span id="sciProg"></span></div>
+    <div class="chips" id="sciChips" role="tablist" aria-label="백과 분류">
+      <button type="button" class="chip on" data-filter="all" role="tab" aria-selected="true">전체 48</button>
+      <button type="button" class="chip" data-filter="core" role="tab" aria-selected="false">★ 대표 18</button>
+      <button type="button" class="chip" data-filter="A" role="tab" aria-selected="false">📜 상·중권 13</button>
+      <button type="button" class="chip" data-filter="C" role="tab" aria-selected="false">📖 하권 23</button>
+      <button type="button" class="chip" data-filter="I" role="tab" aria-selected="false">🧭 개념 12</button>
+    </div>
+    <div id="sciList" class="mlist"></div>
+  </section>
+
+  <!-- ══════════ 퀴즈 · 배지 ══════════ -->
+  <section id="view-quiz" class="view" hidden>
+    <div id="quizHome" class="tile">
+      <h2>🏆 세설신어 퀴즈</h2>
+      <p id="quizSummary">아직 퀴즈를 풀지 않았어요. 전 36문 36편과 세설 백과에서 배운 내용을 42문항으로 확인해 보세요.</p>
+      <button class="bigbtn" id="btnQuizStart" type="button">퀴즈 시작 (42문항)</button>
+      <button class="bigbtn retry" id="btnQuizWrong" type="button" hidden>🔁 오답만 다시 풀기</button>
+    </div>
+    <div id="quizPlay"></div>
+    <div class="camp-head"><h2>배지 모음</h2><span id="badgeProg"></span></div>
+    <div class="bgrid" id="badgeGrid"></div>
+  </section>
+</div>
+
+<nav class="tabbar" aria-label="탭">
+  <button type="button" data-tab="hub" class="on"><span>🎭</span>세설신어</button>
+  <button type="button" data-tab="sci"><span>📚</span>세설 백과</button>
+  <button type="button" data-tab="quiz"><span>🏆</span>퀴즈·배지</button>
+</nav>
+
+<!-- 기록 초기화 확인 (2단계) -->
+<div class="rov" id="resetOv" hidden>
+  <div class="ovcard" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="ovstep" id="resetStep1">
+      <span class="tag">기록 초기화</span>
+      <h2 id="resetTitle">기록을 0으로 초기화할까요?</h2>
+      <div class="why"><b>초기화하면 이렇게 돼요</b>
+        <ul>
+          <li>모은 별과 완료한 편(0/36)</li>
+          <li>읽은 세설 백과 48장과 퀴즈 정답</li>
+          <li>모은 배지와 완주 수료증</li>
+        </ul>
+      </div>
+      <div class="ovbtns">
+        <button class="bigbtn acc" id="resetNext" type="button">다음 단계로</button>
+        <button class="bigbtn ghost" id="resetCancel" type="button">취소</button>
+      </div>
+    </div>
+    <div class="ovstep" id="resetStep2" hidden>
+      <span class="tag">마지막 확인</span>
+      <h2>정말 모두 지울까요?</h2>
+      <div class="why"><b>되돌릴 수 없어요</b>별·편·백과·퀴즈·배지·수료증 이름이 모두 0으로 돌아가고 처음부터 다시 시작해요.</div>
+      <div class="ovbtns">
+        <button class="bigbtn acc" id="resetYes" type="button">네, 모두 지웁니다</button>
+        <button class="bigbtn ghost" id="resetNo" type="button">취소</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 사용설명서 -->
+<div class="rov" id="helpOv" hidden>
+  <div class="ovcard helpcard" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="ovscroll">
+      <span class="tag">사용설명서</span>
+      <h2 id="helpTitle">📖 처음 쓰는 분을 위한 사용설명서</h2>
+      <p class="helplead">유의경의 《세설신어》 전 36문을 빠짐없이 담은 완판이에요. 대표 18편은 전용 수묵담채 그림과 음성으로, 나머지 18문은 대표 수묵화와 함께 두 단계 선택형 이야기로 36문을 모두 직접 체험할 수 있어요.</p>
+      <section class="hsec">
+        <h3>🎭 3권 36문 · 36편 · 108★ <small>36개 이야기</small></h3>
+        <ul>
+          <li><b>🟢 상권 · 품격과 식견 (4편)</b> S01 덕행(관녕과 화흠의 돗자리) · S02 언어(열 살 공융) · S03 정사(도간의 톱밥) · S04 문학(일곱 걸음의 시)</li>
+          <li><b>🔵 중권 · 기지와 인간미 (9편)</b> S05 방정(일곱 살 원방) · S06 아량(형장의 광릉산) · S07 식감(치초의 천거) · S08 상예(다듬지 않은 옥) · S09 품조(완유의 겸한 아름다움) · S10 호상(북을 잡은 왕돈) · S19 규잠(동방삭의 꾀) · S20 첩오(조아비 여덟 글자) · S21 숙혜(해와 장안)</li>
+          <li><b>🟠 하권 · 감정과 풍류 (23편)</b> S11 용지(낙양 길의 두 사람) · S12 자신(주처와 세 가지 해) · S13 상서(사람과 거문고) · S14 서일(소문산의 휘파람) · S15 임탄(눈 속의 배) · S16 간오(쇠를 두드린 혜강) · S17 배조(웃기만 한 사안) · S18 검색(자두 씨앗) · S22 기선(눈 속의 신선) · S23 현원(도간의 어머니) · S24 술해(말의 겹옷) · S25 교예(눈동자를 남겨 둔 그림) · S26 총례(어좌 앞의 사양) · S27 경저(부채로 털어 낸 먼지) · S28 가휼(장막 속의 꾀) · S29 출면(허공의 네 글자) · S30 태치(산호수와 쇠 여의) · S31 분견(계란 하나의 화) · S32 참험(참소를 돌리는 꾀) · S33 우회(화정의 학 울음) · S34 비루(화장실의 마른 대추) · S35 혹익(향기로 드러난 사랑) · S36 구극(녹주와 백수동소귀)</li>
+        </ul>
+        <p class="hnote">편마다 2번의 선택이 있고 별은 1~3개예요. 36편을 모두 3★로 받으면 <b>108★ 만점!</b> 허브의 <b>전체 · 대표</b> 토글로 권마다 모든 문을 한눈에 보거나 대표 편만 골라 볼 수 있어요. 대표 18편은 전용 수묵화와 음성(<b>★ 음성·전용화</b>), 나머지 18문은 주제가 닮은 대표 수묵화를 빌려 함께 보여요. 각 편은 《세설신어》의 한 문(門)을 대표하는 실제 일화이며, 결과 카드의 ‘원문’에 한문 원문을 그대로 실었어요.</p>
+      </section>
+      <section class="hsec">
+        <h3>🎮 선택하며 배우는 방법</h3>
+        <ul>
+          <li><b>1단계 장면</b> 이야기와 명대사를 읽고, “나라면 어떻게 할까?” 세 가지 선택지 가운데 하나를 눌러요.</li>
+          <li><b>바로 결과</b> 선택하면 그 선택의 결과를 한 줄로 보여 줘요. 이어서 더 깊은 2단계 선택이 열려요.</li>
+          <li><b>결과 카드</b> 📜 세설신어가 전하는 실제 이야기, 🎭 풍류가 남긴 한 줄, 🌿 오늘의 삶에 적용, ⭐ 3★ 만점까지 아쉬운 점(또는 ✨ 만점 달성)을 보여 줘요. 네 가지 지표(<b>안목 · 아량 · 기지 · 풍류</b>)도 함께 살펴보세요.</li>
+          <li><b>📚 관련 편 카드</b> 결과 카드의 버튼을 누르면 그 편의 백과 카드로 바로 이동해요.</li>
+          <li><b>🖼 그림 · 🔊 명대사 듣기</b> 대표 18편은 이야기마다 전용 수묵담채 그림과 <b>🔊 명대사 듣기</b>가 있어요(1단계·2단계 각각의 명대사를 차분한 목소리로 들려줘요). 나머지 18문은 주제가 닮은 대표 수묵화를 빌려 쓰며(<b>대표 수묵화</b> 표시), 음성 버튼 대신 차분한 글 읽기로 배워요. 허브와 장면 화면의 <b>🔊</b> 버튼으로 자동 재생을 켜고 끌 수 있어요. 한문이 있는 글에는 모든 한자 밑에 한글 한자음을 함께 달았어요.</li>
+          <li><b>🎵 선택별 효과음</b> <b>✨ 지혜로운 선택</b>은 맑은 청동 종과 목탁 소리, <b>👌 괜찮은 선택</b>은 가벼운 대나무 소리, <b>⚠️ 아쉬운 선택</b>은 낮은 북소리로 다르게 들려요.</li>
+        </ul>
+      </section>
+      <section class="hsec">
+        <h3>📜 세설 백과 · 퀴즈 · 배지</h3>
+        <p>세설 백과 <b>48장</b>(36문 깊이 읽기 36 + 핵심 개념·고사성어 12)을 <b>전체 48 · ★ 대표 18 · 📜 상·중권 13 · 📖 하권 23 · 🧭 개념 12</b> 분류로 골라 읽을 수 있어요. 핵심 개념 12장에는 <b>위진풍류 · 청담현학 · 죽림칠현 · 삼십육문 · 망매지갈 · 절극치 · 동상탄복 · 복소완란 · 목유차차 · 일구일학 · 옥산장붕 · 상두착도</b>가 담겨 있어요. 퀴즈는 <b>42문항</b>이며, 틀린 문제만 골라 다시 풀 수 있어요. 배지 <b>18개</b>가 편·백과·퀴즈를 하며 하나씩 모여요. 대표 18편을 모두 완료하면 <b>대표 18편 완주</b>, 상권 4문을 모두 완료하면 <b>상권 4문 완주</b>, 중권 9문을 모두 완료하면 <b>중권 9문 완주</b>, 상·중권 13문을 모두 완료하면 <b>상·중권 완주</b>, 하권 23문을 모두 완료하면 <b>하권 23문 완주</b>, 36문 36편을 모두 완료하면 <b>세설신어 36문 완판</b> 배지가 열리고, 별 27개를 모으면 <b>스물일곱 별</b>, 별 108개를 모두 모으면 <b>108★ 완벽</b> 배지가 열려요.</p>
+      </section>
+      <section class="hsec">
+        <h3>📚 《세설신어》 전 36문 목차</h3>
+        <p>허브 위쪽 <b>📚 36문 목차</b>를 누르면 원전의 <b>3권 36문</b> 체계(상권 4문 — 덕행·언어·정사·문학 / 중권 9문 — 방정~호상 / 하권 23문 — 용지~구극)를 먼저 보여 주고, 36문을 원전 차례대로 모두 담았어요. 이제 <b>36문 모두</b>에 초록색 <b>✓ 수록</b> 표시와 <b>S01 덕행 ▶ ~ S36 구극 ▶</b> 같은 바로가기 버튼이 붙어 있어 목차 어디서든 그 편이 곧바로 열려요. 전용 그림과 음성이 있는 대표 18편에는 <b>★ 음성·전용화</b> 표시가 붙어요. 맨 위에는 상권 4/4 · 중권 9/9 · 하권 23/23 수록 현황이 함께 보여요.</p>
+      </section>
+      <section class="hsec">
+        <h3>🔄 기록 초기화 &amp; 안심 안내</h3>
+        <p>편 목록 맨 아래 <b>↻ 기록 초기화</b>를 누르면 별·완료한 편·읽은 백과·퀴즈·배지·수료증이 모두 <b>0</b>으로 돌아가요. 되돌릴 수 없어요.</p>
+        <p><b>100% 오프라인 작동</b> — 인터넷 없이도 언제나 OK! 외부로 보내는 것도, 개인정보를 모으는 것도 없어요.</p>
+      </section>
+    </div>
+    <div class="ovbtns"><button class="bigbtn acc" id="helpClose" type="button">확인</button></div>
+  </div>
+</div>
+
+<!-- 《세설신어》 전 36문 목차 -->
+<div class="rov" id="tocOv" hidden>
+  <div class="ovcard helpcard toccard" role="dialog" aria-modal="true" aria-labelledby="tocTitle">
+    <div class="ovscroll">
+      <span class="tag">《세설신어》 3권 36문 완판</span>
+      <h2 id="tocTitle">📚 세설신어 전 36문 목차</h2>
+      <p class="tocsum" id="tocSummary"></p>
+      <div id="tocList"></div>
+      <p class="tocnote">맨 위 상자에서 <b>상권 4문 · 중권 9문 · 하권 23문 = 36문</b>의 짜임을 먼저 볼 수 있어요. 이제 <b>36문 모두</b>에 초록색 <b>✓ 수록</b> 표시와 <b>S01 덕행 ▶ ~ S36 구극 ▶</b> 버튼이 있어 누르면 목차가 닫히고 그 편이 바로 열려요. <b>★ 음성·전용화</b> 표시가 있는 대표 18편은 전용 수묵화와 음성을 갖추었고, 나머지 18문은 주제가 닮은 <b>대표 수묵화</b>와 함께 열려요.</p>
+    </div>
+    <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
+  </div>
+</div>
+
+<!-- 완주 수료증 -->
+<div class="rov" id="certOv" role="dialog" aria-modal="true" aria-labelledby="certTitle" hidden>
+  <canvas id="certFx" aria-hidden="true"></canvas>
+  <div class="ovcard certcard">
+    <div class="cert-head">
+      <div class="cert-emblem" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#F0C24E" stroke-width="2.2"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#F0C24E" stroke-width="1" stroke-dasharray="1 3.2"/><text x="24" y="31" text-anchor="middle" font-family="Hahmlet, serif" font-weight="800" font-size="21" fill="#F0C24E">世</text></svg>
+      </div>
+      <h2 id="certTitle">세설신어 36문 108★ 완판 수료증</h2>
+      <p class="cert-sub">세설신어 · 위진 명사의 품격과 기지</p>
+    </div>
+    <div class="cert-body">
+      <p class="cert-give">이 수료증은 아래 지혜인에게 드립니다</p>
+      <div class="cert-who" id="certWho">풍류를 아는 명사</div>
+      <p class="cert-sentence" id="certSentence"></p>
+      <div class="cert-stats" id="certStats"></div>
+      <div class="cert-foot">
+        <div class="cert-date"><span>달성 날짜</span><b id="certDate"></b></div>
+        <div class="cert-seal" aria-hidden="true">世說<i>지혜</i></div>
+      </div>
+    </div>
+    <div class="cert-edit">
+      <label for="certName">수료자 이름</label>
+      <input id="certName" type="text" maxlength="20" placeholder="이름이나 별명을 입력하세요" autocomplete="off" enterkeyhint="done">
+      <span class="cert-hint">입력한 이름은 이 미니앱에만 저장돼요.</span>
+    </div>
+    <p class="cert-note" id="certNote"></p>
+    <div class="ovbtns certbtns"><button class="bigbtn acc" id="certClose" type="button">닫기</button></div>
+  </div>
+</div>
+
+<!-- 장면 플레이 (전체 화면) -->
+<section id="play" hidden aria-label="세설신어 장면 선택">
+  <header class="phead">
+    <button class="back" id="pBack" type="button">← 편 목록</button>
+    <div class="ttl" id="pTitle"></div>
+    <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
+  </header>
+  <div class="pbody" id="pBody"></div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

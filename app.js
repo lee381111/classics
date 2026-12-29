@@ -1,10 +1,13 @@
-/* 동양 고전 서재 · 11권 책장 — app.js (100% 오프라인, 외부 요청 없음) */
+/* 동양 고전 서재 · 21권 책장 — app.js (100% 오프라인, 외부 요청 없음) */
 (function () {
   'use strict';
 
-  var CB = window.CB || { BOOKS: [], SHELVES: [], QUOTES: [], TOTAL_STARS: 0 };
+  var CB = window.CB || { BOOKS: [], SHELVES: [], CATS: [], QUOTES: [], TOTAL_STARS: 0 };
   var BOOKS = CB.BOOKS || [];
   var QUOTES = CB.QUOTES || [];
+  var CATS = CB.CATS || [];
+  var CAT_KEYS = {};
+  CATS.forEach(function (c) { CAT_KEYS[c.key] = true; });
 
   var bySlug = {};
   BOOKS.forEach(function (b) { bySlug[b.slug] = b; });
@@ -179,7 +182,8 @@
   /* ---------- 검색 · 필터 ---------- */
   function matchesFilter(b) {
     var f = state.filter;
-    if (f === 'sasi' || f === 'do' || f === 'history') return b.cat === f;
+    if (CAT_KEYS[f]) return b.cat === f;
+    if (f === 'reading') return state.status[b.slug] === 'reading';
     if (f === 'fav') return !!state.fav[b.slug];
     if (f === 'done') return state.status[b.slug] === 'done';
     return true;
@@ -295,7 +299,7 @@
     $('bmCover').className = 'bm-cover cov-' + slug;
     $('bmEmoji').textContent = b.emoji;
     $('bmHanja').textContent = b.hanja;
-    $('bmCat').textContent = b.catLabel + ' · 제' + b.shelf + '칸';
+    $('bmCat').textContent = b.catLabel + ' · 제' + b.shelf + '단';
     $('bmTitle').textContent = b.title;
     $('bmHanjaRead').textContent = b.hanja + ' · ' + b.hanjaRead;
     $('bmMeta').textContent = b.author + ' · ' + b.era + ' · ' + b.scope;
@@ -307,6 +311,8 @@
       s.hidden = s.getAttribute('data-book') !== slug;
     });
     $('linkBox').hidden = true;
+    $('linkLabel').textContent = '이 책의 웹 주소 · 길게 눌러 복사하세요';
+    $('linkNote').textContent = '이 책장 폴더 안에서 이 책이 놓인 상대 주소예요. 웹(GitHub Pages·Netlify·Vercel)에 올렸다면 책장 주소 뒤에 이 경로를 붙여 바로 열 수 있고, 내 컴퓨터에서는 책장의 📖 이 책 펼치기 버튼을 누르면 바로 열려요.';
     $('linkText').textContent = b.share || '';
 
     syncTracker(slug);

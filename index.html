@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#EFE2C6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15100A" media="(prefers-color-scheme: dark)">
-<title>동양 고전 서재 · 11권 책장</title>
+<title>동양 고전 서재 · 21권 책장</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,30 +16,30 @@
   <header class="hero">
     <img class="hero-img" src="img/hero.jpg" width="800" height="533" alt="해 질 무렵 한옥 사랑방 서재 — 창호지 창으로 드는 따뜻한 빛, 원목 책장에 꽂힌 고전 책들, 찻잔과 등잔, 소나무 화분" decoding="async">
     <div class="hero-txt">
-      <span class="hero-kicker">사서 · 도가 · 법가 · 역사 · 병법</span>
+      <span class="hero-kicker">사서 · 삼경 · 도가 · 제자백가 · 역사 · 처세</span>
       <h1>동양 고전 서재</h1>
-      <p>책장에 꽂힌 11권의 고전 — 책등을 눌러 펼치고, 읽은 책을 기록하세요</p>
+      <p>책장에 꽂힌 21권의 고전 — 책등을 눌러 펼치고, 읽은 책을 기록하세요</p>
     </div>
     <button class="hero-help" id="btnHelp" type="button" aria-haspopup="dialog" aria-controls="helpOv"><span aria-hidden="true">?</span> 사용설명서</button>
   </header>
 
   <!-- ══════════ 컬렉션 요약 배너 ══════════ -->
-  <section class="stats-banner" aria-label="서재 컬렉션: 11권 · 총 939★ 분량 · 100% 오프라인">
-    <div class="stat"><b>11권</b><span>고전 전체</span></div>
-    <div class="stat"><b>939★</b><span>총 분량</span></div>
+  <section class="stats-banner" aria-label="서재 컬렉션: 21권 · 총 1791★ 분량 · 100% 오프라인">
+    <div class="stat"><b>21권</b><span>고전 전체</span></div>
+    <div class="stat"><b>1791★</b><span>총 분량</span></div>
     <div class="stat"><b>100%</b><span>오프라인</span></div>
   </section>
 
   <!-- ══════════ 나의 독서 현황 ══════════ -->
   <section class="progress-card" aria-label="나의 독서 현황">
-    <p class="prog-text" id="progText">총 11권 · 완독 0권 · 읽는 중 0권 · 즐겨찾기 0권</p>
-    <div class="prog-track" id="progTrack" role="progressbar" aria-label="완독 진행률" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0"><i id="progFill"></i></div>
+    <p class="prog-text" id="progText">총 21권 · 완독 0권 · 읽는 중 0권 · 즐겨찾기 0권</p>
+    <div class="prog-track" id="progTrack" role="progressbar" aria-label="완독 진행률" aria-valuemin="0" aria-valuemax="21" aria-valuenow="0"><i id="progFill"></i></div>
   </section>
 
   <!-- ══════════ 오늘의 한 문장 ══════════ -->
   <section class="quote-card" aria-labelledby="quoteTag">
     <span class="quote-mark" aria-hidden="true">“</span>
-    <div class="quote-top"><span class="quote-tag" id="quoteTag">오늘의 한 문장</span><span class="quote-count" id="quoteCount" aria-label="110개 명구 중 현재 순번">1 / 110</span></div>
+    <div class="quote-top"><span class="quote-tag" id="quoteTag">오늘의 한 문장</span><span class="quote-count" id="quoteCount" aria-label="210개 명구 중 현재 순번">1 / 210</span></div>
     <p class="quote-hanja" id="quoteHanja" lang="zh-Hant"></p>
     <blockquote class="quote-text" id="quoteText"></blockquote>
     <p class="quote-src" id="quoteSrc"></p>
@@ -62,22 +62,26 @@
       <button id="searchClear" type="button" class="search-clear" aria-label="검색어 지우기" hidden>✕</button>
     </div>
     <div class="pills" id="filterPills" role="tablist" aria-label="책 갈래 필터">
-      <button type="button" role="tab" data-filter="all" class="on" aria-selected="true">전체 11</button>
+      <button type="button" role="tab" data-filter="all" class="on" aria-selected="true">전체 21</button>
       <button type="button" role="tab" data-filter="sasi" aria-selected="false">사서 4</button>
-      <button type="button" role="tab" data-filter="do" aria-selected="false">도가·법가·처세 4</button>
-      <button type="button" role="tab" data-filter="history" aria-selected="false">역사·병법 3</button>
-      <button type="button" role="tab" data-filter="fav" aria-selected="false">★ 즐겨찾기</button>
+      <button type="button" role="tab" data-filter="samgyeong" aria-selected="false">삼경 3</button>
+      <button type="button" role="tab" data-filter="do" aria-selected="false">도가 3</button>
+      <button type="button" role="tab" data-filter="jaeja" aria-selected="false">제자백가 4</button>
+      <button type="button" role="tab" data-filter="history" aria-selected="false">역사·병법 4</button>
+      <button type="button" role="tab" data-filter="chese" aria-selected="false">처세·인물 3</button>
+      <button type="button" role="tab" data-filter="reading" aria-selected="false">읽는 중</button>
       <button type="button" role="tab" data-filter="done" aria-selected="false">완독</button>
+      <button type="button" role="tab" data-filter="fav" aria-selected="false">★ 즐겨찾기</button>
     </div>
   </section>
 
   <p class="result-note" id="resultNote" aria-live="polite" hidden></p>
 
-  <!-- ══════════ 책장 보기: 3단 원목 책장 ══════════ -->
+  <!-- ══════════ 책장 보기: 6단 호두나무 책장 ══════════ -->
   <section id="shelfView" class="shelf-view" aria-label="서재 책장">
     <section class="tier" data-shelf="1" aria-labelledby="tier1Title">
       <div class="tier-plaque">
-        <span class="tier-no">제1칸</span>
+        <span class="tier-no">제1단</span>
         <h2 id="tier1Title">사서(四書) · 나를 닦고 사람을 품다</h2>
         <span class="tier-count">4권</span>
       </div>
@@ -125,12 +129,51 @@
     </section>
     <section class="tier" data-shelf="2" aria-labelledby="tier2Title">
       <div class="tier-plaque">
-        <span class="tier-no">제2칸</span>
-        <h2 id="tier2Title">도가·법가·처세 · 비우고 통찰하고 쉬다</h2>
-        <span class="tier-count">4권</span>
+        <span class="tier-no">제2단</span>
+        <h2 id="tier2Title">삼경(三經) · 하늘과 땅, 노래와 옛 글</h2>
+        <span class="tier-count">3권</span>
       </div>
       <div class="shelf-wood">
-        <div class="spines" role="group" aria-label="도가·법가·처세 · 비우고 통찰하고 쉬다">
+        <div class="spines" role="group" aria-label="삼경(三經) · 하늘과 땅, 노래와 옛 글">
+        <button type="button" class="spine sp-zhouyi" data-book="zhouyi" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="주역 · 변화의 이치와 처세의 지혜 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">☯️</span>
+          <span class="sp-name">주역</span>
+          <span class="sp-hanja" lang="zh-Hant">周易</span>
+          <span class="sp-star" aria-hidden="true">192★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">完</span>
+        </button>
+        <button type="button" class="spine sp-shijing" data-book="shijing" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="시경 · 삼천 년 전 노래로 읽는 사람 마음 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🎵</span>
+          <span class="sp-name">시경</span>
+          <span class="sp-hanja" lang="zh-Hant">詩經</span>
+          <span class="sp-star" aria-hidden="true">54★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">完</span>
+        </button>
+        <button type="button" class="spine sp-shujing" data-book="shujing" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="서경 · 옛 임금들에게 배우는 리더십 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">👑</span>
+          <span class="sp-name">서경</span>
+          <span class="sp-hanja" lang="zh-Hant">書經</span>
+          <span class="sp-star" aria-hidden="true">48★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">完</span>
+        </button>
+        </div>
+        <div class="plank" aria-hidden="true"></div>
+      </div>
+    </section>
+    <section class="tier" data-shelf="3" aria-labelledby="tier3Title">
+      <div class="tier-plaque">
+        <span class="tier-no">제3단</span>
+        <h2 id="tier3Title">도가 3대 경전 · 노자 · 장자 · 열자</h2>
+        <span class="tier-count">3권</span>
+      </div>
+      <div class="shelf-wood">
+        <div class="spines" role="group" aria-label="도가 3대 경전 · 노자 · 장자 · 열자">
         <button type="button" class="spine sp-laozi sp-long" data-book="laozi" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="노자 도덕경 · 비움과 물의 지혜 — 책 정보 열기">
           <span class="sp-emoji" aria-hidden="true">🌊</span>
           <span class="sp-name">노자 도덕경</span>
@@ -149,6 +192,45 @@
           <span class="sp-ribbon" aria-hidden="true"></span>
           <span class="sp-seal" aria-hidden="true">完</span>
         </button>
+        <button type="button" class="spine sp-liezi" data-book="liezi" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="열자 · 바람을 타고 노니는 지혜 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🍃</span>
+          <span class="sp-name">열자</span>
+          <span class="sp-hanja" lang="zh-Hant">列子</span>
+          <span class="sp-star" aria-hidden="true">48★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">完</span>
+        </button>
+        </div>
+        <div class="plank" aria-hidden="true"></div>
+      </div>
+    </section>
+    <section class="tier" data-shelf="4" aria-labelledby="tier4Title">
+      <div class="tier-plaque">
+        <span class="tier-no">제4단</span>
+        <h2 id="tier4Title">제자백가 · 유가·묵가·법가·종횡가</h2>
+        <span class="tier-count">4권</span>
+      </div>
+      <div class="shelf-wood">
+        <div class="spines" role="group" aria-label="제자백가 · 유가·묵가·법가·종횡가">
+        <button type="button" class="spine sp-xunzi" data-book="xunzi" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="순자 · 배움과 예의로 사람을 세우다 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">📘</span>
+          <span class="sp-name">순자</span>
+          <span class="sp-hanja" lang="zh-Hant">荀子</span>
+          <span class="sp-star" aria-hidden="true">96★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">完</span>
+        </button>
+        <button type="button" class="spine sp-mozi" data-book="mozi" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="묵자 · 겸애와 실용의 지혜 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">⚫</span>
+          <span class="sp-name">묵자</span>
+          <span class="sp-hanja" lang="zh-Hant">墨子</span>
+          <span class="sp-star" aria-hidden="true">159★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">完</span>
+        </button>
         <button type="button" class="spine sp-hanfeizi" data-book="hanfeizi" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="한비자 · 법과 인간 심리의 지혜 — 책 정보 열기">
           <span class="sp-emoji" aria-hidden="true">⚖️</span>
           <span class="sp-name">한비자</span>
@@ -158,11 +240,11 @@
           <span class="sp-ribbon" aria-hidden="true"></span>
           <span class="sp-seal" aria-hidden="true">完</span>
         </button>
-        <button type="button" class="spine sp-caigentan" data-book="caigentan" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="채근담 · 홍자성의 처세와 마음의 지혜 — 책 정보 열기">
-          <span class="sp-emoji" aria-hidden="true">🍵</span>
-          <span class="sp-name">채근담</span>
-          <span class="sp-hanja" lang="zh-Hant">菜根譚</span>
-          <span class="sp-star" aria-hidden="true">45★</span>
+        <button type="button" class="spine sp-guiguzi" data-book="guiguzi" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="귀곡자 · 말과 심리를 꿰뚫는 지혜 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🔮</span>
+          <span class="sp-name">귀곡자</span>
+          <span class="sp-hanja" lang="zh-Hant">鬼谷子</span>
+          <span class="sp-star" aria-hidden="true">36★</span>
           <span class="sp-fav" aria-hidden="true">★</span>
           <span class="sp-ribbon" aria-hidden="true"></span>
           <span class="sp-seal" aria-hidden="true">完</span>
@@ -171,11 +253,11 @@
         <div class="plank" aria-hidden="true"></div>
       </div>
     </section>
-    <section class="tier" data-shelf="3" aria-labelledby="tier3Title">
+    <section class="tier" data-shelf="5" aria-labelledby="tier5Title">
       <div class="tier-plaque">
-        <span class="tier-no">제3칸</span>
-        <h2 id="tier3Title">역사·병법 · 천하와 인간을 읽다</h2>
-        <span class="tier-count">3권</span>
+        <span class="tier-no">제5단</span>
+        <h2 id="tier5Title">역사·병법 · 천하와 인간을 읽다</h2>
+        <span class="tier-count">4권</span>
       </div>
       <div class="shelf-wood">
         <div class="spines" role="group" aria-label="역사·병법 · 천하와 인간을 읽다">
@@ -184,15 +266,6 @@
           <span class="sp-name">삼국지</span>
           <span class="sp-hanja" lang="zh-Hant">三國志</span>
           <span class="sp-star" aria-hidden="true">111★</span>
-          <span class="sp-fav" aria-hidden="true">★</span>
-          <span class="sp-ribbon" aria-hidden="true"></span>
-          <span class="sp-seal" aria-hidden="true">完</span>
-        </button>
-        <button type="button" class="spine sp-sunzi sp-long" data-book="sunzi" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="손자병법 · 이기는 지혜 — 책 정보 열기">
-          <span class="sp-emoji" aria-hidden="true">📜</span>
-          <span class="sp-name">손자병법</span>
-          <span class="sp-hanja" lang="zh-Hant">孫子兵法</span>
-          <span class="sp-star" aria-hidden="true">39★</span>
           <span class="sp-fav" aria-hidden="true">★</span>
           <span class="sp-ribbon" aria-hidden="true"></span>
           <span class="sp-seal" aria-hidden="true">完</span>
@@ -206,14 +279,71 @@
           <span class="sp-ribbon" aria-hidden="true"></span>
           <span class="sp-seal" aria-hidden="true">完</span>
         </button>
+        <button type="button" class="spine sp-zizhitongjian sp-long" data-book="zizhitongjian" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="자치통감 · 역사의 거울에서 읽는 리더십 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">⏳</span>
+          <span class="sp-name">자치통감</span>
+          <span class="sp-hanja" lang="zh-Hant">資治通鑑</span>
+          <span class="sp-star" aria-hidden="true">54★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">完</span>
+        </button>
+        <button type="button" class="spine sp-sunzi sp-long" data-book="sunzi" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="손자병법 · 이기는 지혜 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">📜</span>
+          <span class="sp-name">손자병법</span>
+          <span class="sp-hanja" lang="zh-Hant">孫子兵法</span>
+          <span class="sp-star" aria-hidden="true">39★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">完</span>
+        </button>
+        </div>
+        <div class="plank" aria-hidden="true"></div>
+      </div>
+    </section>
+    <section class="tier" data-shelf="6" aria-labelledby="tier6Title">
+      <div class="tier-plaque">
+        <span class="tier-no">제6단</span>
+        <h2 id="tier6Title">처세·인물 · 마음을 닦고 사람을 읽다</h2>
+        <span class="tier-count">3권</span>
+      </div>
+      <div class="shelf-wood">
+        <div class="spines" role="group" aria-label="처세·인물 · 마음을 닦고 사람을 읽다">
+        <button type="button" class="spine sp-caigentan" data-book="caigentan" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="채근담 · 홍자성의 처세와 마음의 지혜 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🍵</span>
+          <span class="sp-name">채근담</span>
+          <span class="sp-hanja" lang="zh-Hant">菜根譚</span>
+          <span class="sp-star" aria-hidden="true">45★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">完</span>
+        </button>
+        <button type="button" class="spine sp-myeongsimbogam sp-long" data-book="myeongsimbogam" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="명심보감 · 마음을 밝히는 거울 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🪞</span>
+          <span class="sp-name">명심보감</span>
+          <span class="sp-hanja" lang="zh-Hant">明心寶鑑</span>
+          <span class="sp-star" aria-hidden="true">57★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">完</span>
+        </button>
+        <button type="button" class="spine sp-shishuo sp-long" data-book="shishuo" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="세설신어 · 위진 명사의 품격과 기지 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🎭</span>
+          <span class="sp-name">세설신어</span>
+          <span class="sp-hanja" lang="zh-Hant">世說新語</span>
+          <span class="sp-star" aria-hidden="true">108★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">完</span>
+        </button>
         </div>
         <div class="plank" aria-hidden="true"></div>
       </div>
     </section>
   </section>
 
-  <!-- ══════════ 목록 보기: 11권 카드 ══════════ -->
-  <section id="listView" class="list-view" aria-label="고전 11권 목록" hidden>
+  <!-- ══════════ 목록 보기: 21권 카드 ══════════ -->
+  <section id="listView" class="list-view" aria-label="고전 21권 목록" hidden>
       <article class="book-card" data-book="analects" data-cat="sasi">
         <div class="bc-cover cov-analects" aria-hidden="true"><span class="bc-em">🎋</span><span class="bc-hj" lang="zh-Hant">論語</span></div>
         <div class="bc-main">
@@ -270,6 +400,48 @@
           <a class="bc-open" href="./books/daxue/index.html">📖 펼치기</a>
         </div>
       </article>
+      <article class="book-card" data-book="zhouyi" data-cat="samgyeong">
+        <div class="bc-cover cov-zhouyi" aria-hidden="true"><span class="bc-em">☯️</span><span class="bc-hj" lang="zh-Hant">周易</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">주역 <span>· 변화의 이치와 처세의 지혜</span></h3>
+          <p class="bc-meta">복희·문왕·공자 (전통) · 서주~춘추시대 · 기원전 11~6세기</p>
+          <p class="bc-quote">“하늘의 운행은 굳세니, 군자는 스스로 힘쓰기를 쉬지 않는다.”</p>
+          <p class="bc-scope">상경 30괘 · 하경 34괘 · 64괘 완판 · 192★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="zhouyi">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/zhouyi/index.html">📖 펼치기</a>
+        </div>
+      </article>
+      <article class="book-card" data-book="shijing" data-cat="samgyeong">
+        <div class="bc-cover cov-shijing" aria-hidden="true"><span class="bc-em">🎵</span><span class="bc-hj" lang="zh-Hant">詩經</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">시경 <span>· 삼천 년 전 노래로 읽는 사람 마음</span></h3>
+          <p class="bc-meta">민간 노래 · 윤길보 등 채집 · 서주 초~춘추 중기 · 기원전 11~6세기</p>
+          <p class="bc-quote">“물수리 새는 맑은 냇가 모래톱에 짝지어 노니네 — 고운 아가씨는 군자의 짝이로다.”</p>
+          <p class="bc-scope">전 305편 목차 · 명편 18수 · 54★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="shijing">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/shijing/index.html">📖 펼치기</a>
+        </div>
+      </article>
+      <article class="book-card" data-book="shujing" data-cat="samgyeong">
+        <div class="bc-cover cov-shujing" aria-hidden="true"><span class="bc-em">👑</span><span class="bc-hj" lang="zh-Hant">書經</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">서경 <span>· 옛 임금들에게 배우는 리더십</span></h3>
+          <p class="bc-meta">역대 사관의 기록 · 상고~춘추시대</p>
+          <p class="bc-quote">“인심은 위태롭고 도심은 은미하니, 오직 정밀하고 한결같이 하여 그 가운데를 잡으라.”</p>
+          <p class="bc-scope">전 58편 목차 · 16편 완판 · 48★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="shujing">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/shujing/index.html">📖 펼치기</a>
+        </div>
+      </article>
       <article class="book-card" data-book="laozi" data-cat="do">
         <div class="bc-cover cov-laozi" aria-hidden="true"><span class="bc-em">🌊</span><span class="bc-hj" lang="zh-Hant">道德經</span></div>
         <div class="bc-main">
@@ -298,7 +470,49 @@
           <a class="bc-open" href="./books/zhuangzi/index.html">📖 펼치기</a>
         </div>
       </article>
-      <article class="book-card" data-book="hanfeizi" data-cat="do">
+      <article class="book-card" data-book="liezi" data-cat="do">
+        <div class="bc-cover cov-liezi" aria-hidden="true"><span class="bc-em">🍃</span><span class="bc-hj" lang="zh-Hant">列子</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">열자 <span>· 바람을 타고 노니는 지혜</span></h3>
+          <p class="bc-meta">열어구 (열자) · 전국시대 · 기원전 4~3세기</p>
+          <p class="bc-quote">“하늘이 무너진다고 말하는 것도 그르고, 무너지지 않는다고 말하는 것도 그르다.”</p>
+          <p class="bc-scope">전 8편 · 16개 우화 완판 · 48★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="liezi">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/liezi/index.html">📖 펼치기</a>
+        </div>
+      </article>
+      <article class="book-card" data-book="xunzi" data-cat="jaeja">
+        <div class="bc-cover cov-xunzi" aria-hidden="true"><span class="bc-em">📘</span><span class="bc-hj" lang="zh-Hant">荀子</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">순자 <span>· 배움과 예의로 사람을 세우다</span></h3>
+          <p class="bc-meta">순황 (순자) · 전국시대 말 · 기원전 3세기</p>
+          <p class="bc-quote">“배움은 그칠 수 없다.”</p>
+          <p class="bc-scope">전 32편 완판 · 96★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="xunzi">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/xunzi/index.html">📖 펼치기</a>
+        </div>
+      </article>
+      <article class="book-card" data-book="mozi" data-cat="jaeja">
+        <div class="bc-cover cov-mozi" aria-hidden="true"><span class="bc-em">⚫</span><span class="bc-hj" lang="zh-Hant">墨子</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">묵자 <span>· 겸애와 실용의 지혜</span></h3>
+          <p class="bc-meta">묵적 (묵자) · 전국시대 초기 · 기원전 5세기</p>
+          <p class="bc-quote">“천하의 어지러움은 어디에서 일어나는가? 서로 사랑하지 않는 데서 일어난다.”</p>
+          <p class="bc-scope">현존 53편 완판 · 159★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="mozi">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/mozi/index.html">📖 펼치기</a>
+        </div>
+      </article>
+      <article class="book-card" data-book="hanfeizi" data-cat="jaeja">
         <div class="bc-cover cov-hanfeizi" aria-hidden="true"><span class="bc-em">⚖️</span><span class="bc-hj" lang="zh-Hant">韓非子</span></div>
         <div class="bc-main">
           <h3 class="bc-title">한비자 <span>· 법과 인간 심리의 지혜</span></h3>
@@ -312,18 +526,18 @@
           <a class="bc-open" href="./books/hanfeizi/index.html">📖 펼치기</a>
         </div>
       </article>
-      <article class="book-card" data-book="caigentan" data-cat="do">
-        <div class="bc-cover cov-caigentan" aria-hidden="true"><span class="bc-em">🍵</span><span class="bc-hj" lang="zh-Hant">菜根譚</span></div>
+      <article class="book-card" data-book="guiguzi" data-cat="jaeja">
+        <div class="bc-cover cov-guiguzi" aria-hidden="true"><span class="bc-em">🔮</span><span class="bc-hj" lang="zh-Hant">鬼谷子</span></div>
         <div class="bc-main">
-          <h3 class="bc-title">채근담 <span>· 홍자성의 처세와 마음의 지혜</span></h3>
-          <p class="bc-meta">홍자성 (홍응명) · 명나라 말기</p>
-          <p class="bc-quote">“물이 너무 맑으면 고기가 살지 않고, 사람이 너무 깐깐하면 벗이 곁에 남지 않는다.”</p>
-          <p class="bc-scope">전집·후집 359칙 · 15편 · 45★</p>
+          <h3 class="bc-title">귀곡자 <span>· 말과 심리를 꿰뚫는 지혜</span></h3>
+          <p class="bc-meta">귀곡자 (왕후) · 전국시대 · 추정</p>
+          <p class="bc-quote">“입은 마음의 문호요, 마음은 정신의 주인이다.”</p>
+          <p class="bc-scope">전 12편 완판 · 36★</p>
           <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
         </div>
         <div class="bc-actions">
-          <button type="button" class="bc-detail" data-act="detail" data-book="caigentan">책 정보 · 감상</button>
-          <a class="bc-open" href="./books/caigentan/index.html">📖 펼치기</a>
+          <button type="button" class="bc-detail" data-act="detail" data-book="guiguzi">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/guiguzi/index.html">📖 펼치기</a>
         </div>
       </article>
       <article class="book-card" data-book="threekingdoms" data-cat="history">
@@ -340,6 +554,34 @@
           <a class="bc-open" href="./books/threekingdoms/index.html">📖 펼치기</a>
         </div>
       </article>
+      <article class="book-card" data-book="shiji" data-cat="history">
+        <div class="bc-cover cov-shiji" aria-hidden="true"><span class="bc-em">🖋️</span><span class="bc-hj" lang="zh-Hant">史記</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">사기 <span>· 사마천의 인간과 역사의 지혜</span></h3>
+          <p class="bc-meta">사마천 · 전한 무제 때 · 기원전 1세기</p>
+          <p class="bc-quote">“내 힘은 산을 뽑을 만하고 기세는 세상을 덮을 만한데, 때가 불리하니 준마가 달리지 않는구나.”</p>
+          <p class="bc-scope">5체 130권 · 15편 수록 · 45★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="shiji">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/shiji/index.html">📖 펼치기</a>
+        </div>
+      </article>
+      <article class="book-card" data-book="zizhitongjian" data-cat="history">
+        <div class="bc-cover cov-zizhitongjian" aria-hidden="true"><span class="bc-em">⏳</span><span class="bc-hj" lang="zh-Hant">資治通鑑</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">자치통감 <span>· 역사의 거울에서 읽는 리더십</span></h3>
+          <p class="bc-meta">사마광 · 북송 · 1084년 완성</p>
+          <p class="bc-quote">“겸하여 들으면 밝고, 치우쳐 믿으면 어둡습니다.”</p>
+          <p class="bc-scope">16기 294권 중 18편 완판 · 54★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="zizhitongjian">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/zizhitongjian/index.html">📖 펼치기</a>
+        </div>
+      </article>
       <article class="book-card" data-book="sunzi" data-cat="history">
         <div class="bc-cover cov-sunzi" aria-hidden="true"><span class="bc-em">📜</span><span class="bc-hj" lang="zh-Hant">孫子兵法</span></div>
         <div class="bc-main">
@@ -354,18 +596,46 @@
           <a class="bc-open" href="./books/sunzi/index.html">📖 펼치기</a>
         </div>
       </article>
-      <article class="book-card" data-book="shiji" data-cat="history">
-        <div class="bc-cover cov-shiji" aria-hidden="true"><span class="bc-em">🖋️</span><span class="bc-hj" lang="zh-Hant">史記</span></div>
+      <article class="book-card" data-book="caigentan" data-cat="chese">
+        <div class="bc-cover cov-caigentan" aria-hidden="true"><span class="bc-em">🍵</span><span class="bc-hj" lang="zh-Hant">菜根譚</span></div>
         <div class="bc-main">
-          <h3 class="bc-title">사기 <span>· 사마천의 인간과 역사의 지혜</span></h3>
-          <p class="bc-meta">사마천 · 전한 무제 때 · 기원전 1세기</p>
-          <p class="bc-quote">“내 힘은 산을 뽑을 만하고 기세는 세상을 덮을 만한데, 때가 불리하니 준마가 달리지 않는구나.”</p>
-          <p class="bc-scope">5체 130권 · 15편 수록 · 45★</p>
+          <h3 class="bc-title">채근담 <span>· 홍자성의 처세와 마음의 지혜</span></h3>
+          <p class="bc-meta">홍자성 (홍응명) · 명나라 말기</p>
+          <p class="bc-quote">“물이 너무 맑으면 고기가 살지 않고, 사람이 너무 깐깐하면 벗이 곁에 남지 않는다.”</p>
+          <p class="bc-scope">전집·후집 359칙 · 15편 · 45★</p>
           <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
         </div>
         <div class="bc-actions">
-          <button type="button" class="bc-detail" data-act="detail" data-book="shiji">책 정보 · 감상</button>
-          <a class="bc-open" href="./books/shiji/index.html">📖 펼치기</a>
+          <button type="button" class="bc-detail" data-act="detail" data-book="caigentan">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/caigentan/index.html">📖 펼치기</a>
+        </div>
+      </article>
+      <article class="book-card" data-book="myeongsimbogam" data-cat="chese">
+        <div class="bc-cover cov-myeongsimbogam" aria-hidden="true"><span class="bc-em">🪞</span><span class="bc-hj" lang="zh-Hant">明心寶鑑</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">명심보감 <span>· 마음을 밝히는 거울</span></h3>
+          <p class="bc-meta">추적 (노선비) · 고려 말 · 14세기</p>
+          <p class="bc-quote">“선을 쌓는 집안에는 반드시 남는 경사가 있다.”</p>
+          <p class="bc-scope">전 19편 완판 · 57★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="myeongsimbogam">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/myeongsimbogam/index.html">📖 펼치기</a>
+        </div>
+      </article>
+      <article class="book-card" data-book="shishuo" data-cat="chese">
+        <div class="bc-cover cov-shishuo" aria-hidden="true"><span class="bc-em">🎭</span><span class="bc-hj" lang="zh-Hant">世說新語</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">세설신어 <span>· 위진 명사의 품격과 기지</span></h3>
+          <p class="bc-meta">유의경 · 남조 송 · 5세기</p>
+          <p class="bc-quote">“관녕이 돗자리를 갈라 앉으며 말했다. “그대는 내 벗이 아니오.””</p>
+          <p class="bc-scope">전 36문 완판 · 108★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="shishuo">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/shishuo/index.html">📖 펼치기</a>
         </div>
       </article>
   </section>
@@ -401,7 +671,7 @@
       <p class="bm-src" id="bmQuoteSrc"></p>
       <p class="bm-desc" id="bmDesc"></p>
 
-      <!-- 열기 버튼: 11권 모두 HTML 원본에 정적으로 적어 둔 링크 (동적 링크는 앱 WebView에서 동작하지 않음) -->
+      <!-- 열기 버튼: 21권 모두 HTML 원본에 정적으로 적어 둔 링크 (동적 링크는 앱 WebView에서 동작하지 않음) -->
       <div class="open-slots">
         <div class="open-slot" data-book="analects" hidden>
           <a class="open-main" href="./books/analects/index.html">📖 이 책 펼치기</a>
@@ -427,6 +697,24 @@
             <button type="button" class="copy-btn" data-copy="./books/daxue/index.html">🔗 주소 보기</button>
           </div>
         </div>
+        <div class="open-slot" data-book="zhouyi" hidden>
+          <a class="open-main" href="./books/zhouyi/index.html">📖 이 책 펼치기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/zhouyi/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
+        <div class="open-slot" data-book="shijing" hidden>
+          <a class="open-main" href="./books/shijing/index.html">📖 이 책 펼치기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/shijing/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
+        <div class="open-slot" data-book="shujing" hidden>
+          <a class="open-main" href="./books/shujing/index.html">📖 이 책 펼치기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/shujing/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
         <div class="open-slot" data-book="laozi" hidden>
           <a class="open-main" href="./books/laozi/index.html">📖 이 책 펼치기</a>
           <div class="open-alt-row">
@@ -439,16 +727,34 @@
             <button type="button" class="copy-btn" data-copy="./books/zhuangzi/index.html">🔗 주소 보기</button>
           </div>
         </div>
+        <div class="open-slot" data-book="liezi" hidden>
+          <a class="open-main" href="./books/liezi/index.html">📖 이 책 펼치기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/liezi/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
+        <div class="open-slot" data-book="xunzi" hidden>
+          <a class="open-main" href="./books/xunzi/index.html">📖 이 책 펼치기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/xunzi/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
+        <div class="open-slot" data-book="mozi" hidden>
+          <a class="open-main" href="./books/mozi/index.html">📖 이 책 펼치기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/mozi/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
         <div class="open-slot" data-book="hanfeizi" hidden>
           <a class="open-main" href="./books/hanfeizi/index.html">📖 이 책 펼치기</a>
           <div class="open-alt-row">
             <button type="button" class="copy-btn" data-copy="./books/hanfeizi/index.html">🔗 주소 보기</button>
           </div>
         </div>
-        <div class="open-slot" data-book="caigentan" hidden>
-          <a class="open-main" href="./books/caigentan/index.html">📖 이 책 펼치기</a>
+        <div class="open-slot" data-book="guiguzi" hidden>
+          <a class="open-main" href="./books/guiguzi/index.html">📖 이 책 펼치기</a>
           <div class="open-alt-row">
-            <button type="button" class="copy-btn" data-copy="./books/caigentan/index.html">🔗 주소 보기</button>
+            <button type="button" class="copy-btn" data-copy="./books/guiguzi/index.html">🔗 주소 보기</button>
           </div>
         </div>
         <div class="open-slot" data-book="threekingdoms" hidden>
@@ -457,24 +763,48 @@
             <button type="button" class="copy-btn" data-copy="./books/threekingdoms/index.html">🔗 주소 보기</button>
           </div>
         </div>
-        <div class="open-slot" data-book="sunzi" hidden>
-          <a class="open-main" href="./books/sunzi/index.html">📖 이 책 펼치기</a>
-          <div class="open-alt-row">
-            <button type="button" class="copy-btn" data-copy="./books/sunzi/index.html">🔗 주소 보기</button>
-          </div>
-        </div>
         <div class="open-slot" data-book="shiji" hidden>
           <a class="open-main" href="./books/shiji/index.html">📖 이 책 펼치기</a>
           <div class="open-alt-row">
             <button type="button" class="copy-btn" data-copy="./books/shiji/index.html">🔗 주소 보기</button>
           </div>
         </div>
+        <div class="open-slot" data-book="zizhitongjian" hidden>
+          <a class="open-main" href="./books/zizhitongjian/index.html">📖 이 책 펼치기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/zizhitongjian/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
+        <div class="open-slot" data-book="sunzi" hidden>
+          <a class="open-main" href="./books/sunzi/index.html">📖 이 책 펼치기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/sunzi/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
+        <div class="open-slot" data-book="caigentan" hidden>
+          <a class="open-main" href="./books/caigentan/index.html">📖 이 책 펼치기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/caigentan/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
+        <div class="open-slot" data-book="myeongsimbogam" hidden>
+          <a class="open-main" href="./books/myeongsimbogam/index.html">📖 이 책 펼치기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/myeongsimbogam/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
+        <div class="open-slot" data-book="shishuo" hidden>
+          <a class="open-main" href="./books/shishuo/index.html">📖 이 책 펼치기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/shishuo/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
       </div>
 
       <div class="link-box" id="linkBox" hidden>
-        <span class="link-label">이 책의 웹 주소 · 길게 눌러 복사하세요</span>
+        <span class="link-label" id="linkLabel">이 책의 웹 주소 · 길게 눌러 복사하세요</span>
         <p class="link-text" id="linkText" role="textbox" aria-readonly="true" tabindex="0" lang="en"></p>
-        <p class="link-note">이 책장 폴더 안에서 이 책이 놓인 상대 주소예요. 웹(GitHub Pages·Netlify·Vercel)에 올렸다면 책장 주소 뒤에 이 경로를 붙여 바로 열 수 있고, 내 컴퓨터에서는 책장의 <b>📖 이 책 펼치기</b> 버튼을 누르면 바로 열려요.</p>
+        <p class="link-note" id="linkNote">이 책장 폴더 안에서 이 책이 놓인 상대 주소예요. 웹(GitHub Pages·Netlify·Vercel)에 올렸다면 책장 주소 뒤에 이 경로를 붙여 바로 열 수 있고, 내 컴퓨터에서는 책장의 <b>📖 이 책 펼치기</b> 버튼을 누르면 바로 열려요.</p>
       </div>
 
       <section class="tracker" aria-label="나의 독서 기록">
@@ -508,19 +838,19 @@
       <h2 id="helpTitle">📖 동양 고전 서재 사용설명서 <small>독립 웹판</small></h2>
       <section class="hsec">
         <h3>🌐 독립 웹판 — 100% 오프라인</h3>
-        <p>이 책장은 <b>독립 웹판</b>이에요. 인터넷 연결 없이 로컬 브라우저에서 <b>100% 오프라인</b>으로 열리고, 이 폴더를 그대로 GitHub Pages·Netlify·Vercel에 올리면 웹 주소로도 11권을 모두 펼쳐 볼 수 있어요. 외부 요청이나 추적은 전혀 없어요.</p>
+        <p>이 책장은 <b>독립 웹판</b>이에요. 인터넷 연결 없이 로컬 브라우저에서 <b>100% 오프라인</b>으로 열리고, 이 폴더를 그대로 GitHub Pages·Netlify·Vercel에 올리면 웹 주소로도 21권을 모두 펼쳐 볼 수 있어요. 외부 요청이나 추적은 전혀 없어요.</p>
       </section>
       <section class="hsec">
         <h3>📚 책장 보기 ↔ 📋 목록 보기</h3>
         <ul>
-          <li><b>책장 보기</b>: 3단 원목 책장에 꽂힌 11권의 책등을 눌러 책 정보를 열어요.</li>
+          <li><b>책장 보기</b>: 6단 원목 책장에 꽂힌 21권의 책등을 눌러 책 정보를 열어요. 사서 · 삼경 · 도가 3대 경전 · 제자백가 · 역사·병법 · 처세·인물 순으로 여섯 단에 나뉘어 있어요.</li>
           <li><b>목록 보기</b>: 책 표지와 한 줄 소개, <b>📖 펼치기</b> 버튼을 카드로 모아 봐요.</li>
         </ul>
       </section>
       <section class="hsec">
         <h3>📖 이 책 펼치기</h3>
         <ul>
-          <li>책 정보 창의 <b>📖 이 책 펼치기</b>와 목록 카드의 <b>📖 펼치기</b>는 11권 모두 이 폴더 안의 책 페이지(<b>books/책이름/index.html</b>)로 바로 이어져요. 같은 탭에서 열려서 휴대폰·컴퓨터 어디서든 매끄러워요.</li>
+          <li>책 정보 창의 <b>📖 이 책 펼치기</b>와 목록 카드의 <b>📖 펼치기</b>는 21권 모두 이 폴더 안의 책 페이지(<b>books/책이름/index.html</b>)로 바로 이어져요. 같은 탭에서 열려서 휴대폰·컴퓨터 어디서든 매끄러워요.</li>
           <li>책 안에서는 오른쪽 위의 <b>📚 서재로</b> 버튼을 누르면 언제든 이 책장으로 돌아올 수 있어요.</li>
           <li><b>🔗 주소 보기</b>를 누르면 그 책의 상대 주소(<b>books/책이름/index.html</b>)가 나와요. 길게 눌러 복사할 수 있어요.</li>
         </ul>
@@ -529,7 +859,7 @@
         <h3>🌐 웹에 올려 가족·지인과 나누기</h3>
         <ul>
           <li>이 책장은 <b>독립 웹판</b>이에요. 이 폴더의 파일을 <b>Netlify Drop</b>(app.netlify.com/drop)에 끌어다 놓거나, <b>GitHub Pages</b> 저장소에 올린 뒤 Settings → Pages → Deploy from a branch에서 <b>main</b>을 고르면 주소가 생겨요.</li>
-          <li>주소 하나만 보내면 받는 분이 인터넷 브라우저에서 책장을 열고 11권을 전부 눌러 펼쳐 볼 수 있어요. (Vercel에 폴더를 끌어다 놓아도 그대로 돼요.)</li>
+          <li>주소 하나만 보내면 받는 분이 인터넷 브라우저에서 책장을 열고 21권을 전부 눌러 펼쳐 볼 수 있어요. (Vercel에 폴더를 끌어다 놓아도 그대로 돼요.)</li>
           <li>인터넷에 올리지 않고 내 컴퓨터에서만 보려면 폴더 안의 <b>index.html</b>을 브라우저로 열면 돼요. 인터넷 연결 없이 100% 오프라인으로 작동해요.</li>
           <li>자세한 안내는 압축 파일 안의 <b>README.md</b>에 있어요.</li>
         </ul>
@@ -545,9 +875,9 @@
       <section class="hsec">
         <h3>🔍 검색 · 필터 · 오늘의 한 문장</h3>
         <ul>
-          <li>제목·지은이·한 구절로 검색하고, <b>사서 · 도가·법가·처세 · 역사·병법 · ★ 즐겨찾기 · 완독</b>으로 걸러 봐요.</li>
-          <li><b>오늘의 한 문장</b>은 11권 고전에서 고른 <b>명구 110개</b>(책마다 10개)를 날짜에 따라 매일 다른 문장으로 시작해요.</li>
-          <li><b>다음 문장 →</b>은 110개를 차례로 넘기고, <b>🎲 랜덤</b>은 아무 문장이나 새로 보여 주며, <b>📖 이 책 보기</b>는 그 문장이 나온 책의 정보를 열어요.</li>
+          <li>제목·지은이·한 구절로 검색하고, <b>사서 · 삼경 · 도가 · 제자백가 · 역사·병법 · 처세·인물 · 읽는 중 · 완독 · ★ 즐겨찾기</b>로 걸러 봐요.</li>
+          <li><b>오늘의 한 문장</b>은 21권 고전에서 고른 <b>명구 210개</b>(책마다 10개)를 날짜에 따라 매일 다른 문장으로 시작해요.</li>
+          <li><b>다음 문장 →</b>은 210개를 차례로 넘기고, <b>🎲 랜덤</b>은 아무 문장이나 새로 보여 주며, <b>📖 이 책 보기</b>는 그 문장이 나온 책의 정보를 열어요.</li>
         </ul>
       </section>
       <p class="hnote"><b>100% 오프라인</b> — 인터넷 없이 언제나 열려요. 개인정보를 모으거나 밖으로 보내지 않아요.</p>

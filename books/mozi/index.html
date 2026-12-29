@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>묵자 · 겸애와 실용의 지혜</title>
+<link rel="stylesheet" href="style.css">
+<style id="shelf-back-style">
+/* 독립 웹판 전용: 어느 책에서든 서재 책장으로 돌아가는 작은 플로팅 버튼 */
+.back-shelf-btn{position:fixed;z-index:45;top:calc(10px + env(safe-area-inset-top));right:max(10px,calc((100vw - 880px)/2 + 10px));display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 10px 0 9px;border-radius:999px;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;color:var(--gold-deep);background:var(--gold-bg);border:1px solid var(--gold-bd);box-shadow:0 3px 10px rgba(40,28,8,.22);opacity:.96;transition:transform .12s ease,opacity .15s ease;-webkit-tap-highlight-color:transparent}
+.back-shelf-btn:hover{opacity:1}
+.back-shelf-btn:active{transform:scale(.96)}
+.back-shelf-btn:focus-visible{outline:3px solid var(--gold-bd);outline-offset:2px}
+.back-shelf-btn .bsb-ico{font-size:13px;line-height:1}
+@media (max-width:420px){.back-shelf-btn{height:28px;padding:0 9px 0 8px;font-size:12px}}
+@media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
+/* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
+body:has(#play:not([hidden])) .phead{padding-right:96px}
+</style>
+</head>
+<body>
+<a href="../../index.html" class="back-shelf-btn" aria-label="동양 고전 서재 책장으로 돌아가기" title="동양 고전 서재 책장으로"><span class="bsb-ico" aria-hidden="true">📚</span>서재로</a>
+<div id="app">
+
+  <!-- ══════════ ⚫ 묵자 · 겸애와 실용의 지혜 (허브) ══════════ -->
+  <section id="view-hub" class="view">
+    <div class="hero">
+      <div class="hero-art"><img class="hero-img" src="img/hero.jpg" width="800" height="533" alt="한지 두루마리 위에 놓인 오래된 도끼와 자그마한 청동 등잔, 먹줄과 곱자, 누더기 도포를 입은 노철학자가 쥔 대나무 죽간, 그 너머로 안개 낀 성벽과 망루가 서 있는 전국시대 들판 — 수묵담채 일러스트" decoding="async"></div>
+      <div class="hero-txt">
+        <span class="hero-kicker"><span class="hjw"><span class="hju"><span class="hjc">墨</span><span class="hjr">묵</span></span><span class="hju"><span class="hjc">子</span><span class="hjr">자</span></span></span> · 겸애와 실천</span>
+        <h1>묵자<br>겸애와 실용의 지혜</h1>
+        <p>《묵자》 71편(현존 53편) 전체 목차 · 현존 53편 완판 · 159★ · 65장 백과 · 44문항 퀴즈 — 겸애와 비공, 절용과 실천으로 전국을 누빈 묵가의 지혜</p>
+      </div>
+    </div>
+    <div class="stats" id="hubStats"></div>
+    <div class="hub-util">
+      <button class="snd-pill" id="btnSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기"><span class="si" aria-hidden="true">🔊</span> <span class="sl">소리 켜짐</span></button>
+      <button class="toc-pill" id="btnToc" type="button" aria-label="묵자 15권 구조와 71편(현존 53편) 전체 목차 열기" aria-haspopup="dialog" aria-controls="tocOv"><span aria-hidden="true">📚</span> 71편(현존 53편) 목차</button>
+      <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
+      <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
+    </div>
+    <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
+      <button type="button" data-part="C" class="on" role="tab" aria-selected="true"><b>★ 대표 16편</b><small>음성·전용화 · 48★</small></button>
+      <button type="button" data-part="P1" role="tab" aria-selected="false"><b>🌱 잡론 7편</b><small>제1~7편</small></button>
+      <button type="button" data-part="P2" role="tab" aria-selected="false"><b>🤝 십론 23편</b><small>제8~37편</small></button>
+      <button type="button" data-part="P3" role="tab" aria-selected="false"><b>📐 묵경 7편</b><small>비유 1 + 묵경 6</small></button>
+      <button type="button" data-part="P4" role="tab" aria-selected="false"><b>🗣️ 대화 5편</b><small>제46~50편</small></button>
+      <button type="button" data-part="P5" role="tab" aria-selected="false"><b>🏯 성수 11편</b><small>제52~71편</small></button>
+    </div>
+    <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
+    <p class="camp-one" id="partOne"></p>
+    <div id="missionList" class="mlist"></div>
+    <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
+  </section>
+
+  <!-- ══════════ 묵자 백과 ══════════ -->
+  <section id="view-sci" class="view" hidden>
+    <div class="camp-head"><h2>📜 묵자 백과</h2><span id="sciProg"></span></div>
+    <div class="chips" id="sciChips" role="tablist" aria-label="백과 분류">
+      <button type="button" class="chip on" data-filter="all" role="tab" aria-selected="true">전체 65</button>
+      <button type="button" class="chip" data-filter="C" role="tab" aria-selected="false">★ 대표 16</button>
+      <button type="button" class="chip" data-filter="P1" role="tab" aria-selected="false">🌱 잡론 7</button>
+      <button type="button" class="chip" data-filter="P2" role="tab" aria-selected="false">🤝 십론 23</button>
+      <button type="button" class="chip" data-filter="P3" role="tab" aria-selected="false">📐 묵경 7</button>
+      <button type="button" class="chip" data-filter="P4" role="tab" aria-selected="false">🗣️ 대화 5</button>
+      <button type="button" class="chip" data-filter="P5" role="tab" aria-selected="false">🏯 성수 11</button>
+      <button type="button" class="chip" data-filter="I" role="tab" aria-selected="false">🧭 핵심 개념 12</button>
+    </div>
+    <div id="sciList" class="mlist"></div>
+  </section>
+
+  <!-- ══════════ 퀴즈 · 배지 ══════════ -->
+  <section id="view-quiz" class="view" hidden>
+    <div id="quizHome" class="tile">
+      <h2>🏆 묵자 퀴즈</h2>
+      <p id="quizSummary">아직 퀴즈를 풀지 않았어요. 현존 53편과 묵자 백과에서 배운 내용을 44문항으로 확인해 보세요.</p>
+      <button class="bigbtn" id="btnQuizStart" type="button">퀴즈 시작 (44문항)</button>
+      <button class="bigbtn retry" id="btnQuizWrong" type="button" hidden>🔁 오답만 다시 풀기</button>
+    </div>
+    <div id="quizPlay"></div>
+    <div class="camp-head"><h2>배지 모음</h2><span id="badgeProg"></span></div>
+    <div class="bgrid" id="badgeGrid"></div>
+  </section>
+</div>
+
+<nav class="tabbar" aria-label="탭">
+  <button type="button" data-tab="hub" class="on"><span>⚫</span>묵자</button>
+  <button type="button" data-tab="sci"><span>📚</span>묵자 백과</button>
+  <button type="button" data-tab="quiz"><span>🏆</span>퀴즈·배지</button>
+</nav>
+
+<!-- 기록 초기화 확인 (2단계) -->
+<div class="rov" id="resetOv" hidden>
+  <div class="ovcard" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="ovstep" id="resetStep1">
+      <span class="tag">기록 초기화</span>
+      <h2 id="resetTitle">기록을 0으로 초기화할까요?</h2>
+      <div class="why"><b>초기화하면 이렇게 돼요</b>
+        <ul>
+          <li>모은 별과 완료한 편(0/53)</li>
+          <li>읽은 묵자 백과 65장과 퀴즈 정답</li>
+          <li>모은 배지와 완주 수료증</li>
+        </ul>
+      </div>
+      <div class="ovbtns">
+        <button class="bigbtn acc" id="resetNext" type="button">다음 단계로</button>
+        <button class="bigbtn ghost" id="resetCancel" type="button">취소</button>
+      </div>
+    </div>
+    <div class="ovstep" id="resetStep2" hidden>
+      <span class="tag">마지막 확인</span>
+      <h2>정말 모두 지울까요?</h2>
+      <div class="why"><b>되돌릴 수 없어요</b>별·편·백과·퀴즈·배지·수료증 이름이 모두 0으로 돌아가고 처음부터 다시 시작해요.</div>
+      <div class="ovbtns">
+        <button class="bigbtn acc" id="resetYes" type="button">네, 모두 지웁니다</button>
+        <button class="bigbtn ghost" id="resetNo" type="button">취소</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 사용설명서 -->
+<div class="rov" id="helpOv" hidden>
+  <div class="ovcard helpcard" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="ovscroll">
+      <span class="tag">사용설명서</span>
+      <h2 id="helpTitle">📖 처음 쓰는 분을 위한 사용설명서</h2>
+      <p class="helplead">《묵자》 71편(현존 53편 · 일실 18편) 전체 목차와 현존 53편 전편을 빠짐없이 담은 완판이에요. 누더기 도포를 입고 전국을 걸어 다닌 묵자의 가르침을 다섯 묶음으로 나누어, 편마다 두 단계씩 선택하며 겸애와 실용의 지혜를 배워요. 대표 16편은 전용 수묵화와 음성으로, 나머지 37편은 대표 수묵화와 함께 이야기로 담았어요.</p>
+      <section class="hsec">
+        <h3>⚫ 다섯 묶음 · 현존 53편 · 159★ <small>대표 16편 + 신규 37편</small></h3>
+        <ul>
+          <li><b>🌱 잡론 7편 (제1~7편)</b> K01 친사 · K02 수신 · K03 소염 · K04 법의 · M01 칠환 · M02 사과 · M03 삼변</li>
+          <li><b>🤝 십론 23편 (제8~37편)</b> K05 상현 · M04 상현중 · M05 상현하 · K06 상동 · M06 상동중 · M07 상동하 · K07 겸애 · M08 겸애중 · M09 겸애하 · K08 비공 · M10 비공중 · M11 비공하 · K09 절용 · M12 절용중 · K10 절장 · K12 천지 · M13 천지중 · M14 천지하 · K13 명귀 · K11 비악 · K14 비명 · M15 비명중 · M16 비명하</li>
+          <li><b>📐 묵경 7편 (비유 1 + 묵경 6)</b> M17 비유하 · K15 경상 · M18 경하 · M19 경설상 · M20 경설하 · M21 대취 · M22 소취</li>
+          <li><b>🗣️ 대화 5편 (제46~50편)</b> M23 경주 · M24 귀의 · M25 공맹 · M26 노문 · K16 공수</li>
+          <li><b>🏯 성수 11편 (제52~71편 · 현존 11편)</b> M27 비성문 · M28 비고림 · M29 비제 · M30 비수 · M31 비돌 · M32 비혈 · M33 비아부 · M34 영적사 · M35 기치 · M36 호령 · M37 잡수</li>
+        </ul>
+        <p class="hnote">편마다 2번의 선택이 있고 별은 1~3개예요. 현존 53편을 모두 3★로 받으면 <b>159★ 만점!</b> 《묵자》 71편(현존 53편 · 일실 18편) 가운데 현존 53편 전편을 담았고, 15권 6묶음(잡론 7 · 십론 23 · 비유 1 · 묵경 6 · 대화 5 · 성수 11) 구조도 목차에 정직하게 밝혔어요.</p>
+      </section>
+      <section class="hsec">
+        <h3>🎮 선택하며 배우는 방법</h3>
+        <ul>
+          <li><b>1단계 장면</b> 이야기와 명대사를 읽고, “나라면 어떻게 할까?” 세 가지 선택지 가운데 하나를 눌러요.</li>
+          <li><b>바로 결과</b> 선택하면 그 선택의 결과를 한 줄로 보여 줘요. 이어서 더 깊은 2단계 선택이 열려요.</li>
+          <li><b>결과 카드</b> 📜 묵자가 전하는 실제 이야기, 🖋️ 묵자가 남긴 한 줄, 🌿 오늘의 삶에 적용, ⭐ 3★ 만점까지 아쉬운 점(또는 ✨ 만점 달성)을 보여 줘요. 네 가지 지표(겸애 · 정의 · 실용 · 실천)도 함께 살펴보세요.</li>
+          <li><b>📚 관련 편 카드</b> 결과 카드의 버튼을 누르면 그 편의 백과 카드로 바로 이동해요. 마음에 들면 “다시 도전”으로 별을 올려 보세요.</li>
+          <li><b>🖼 그림 · 🔊 명대사 듣기</b> 대표 16편(K01~K16)에는 전용 수묵담채 그림과 <b>🔊 명대사 듣기</b>가 있어요(누르면 1단계·2단계 각각의 명대사를 차분한 목소리로 들려줘요). 신규 37편(M01~M37)은 성격에 맞는 <b>대표 수묵화</b>를 재사용하며, 장면 그림 오른쪽 아래 <b>대표 수묵화</b> 표시가 붙고 음성 버튼은 없어요. 허브와 장면 화면의 <b>🔊</b> 버튼으로 장면에 들어갈 때 자동으로 들리는 소리를 켜고 끌 수 있어요. 한문이 있는 글에는 모든 한자 밑에 한글 한자음을 함께 달았어요.</li>
+          <li><b>🎵 선택별 효과음</b> 선택에 따라 <b>✨ 지혜로운 선택</b>은 맑은 청동 종과 목탁 소리, <b>👌 괜찮은 선택</b>은 가벼운 대나무 소리, <b>⚠️ 아쉬운 선택</b>은 낮은 북소리로 다르게 들려요. 결과 카드(1~2★ / 3★ 만점)·퀴즈 정답·오답·159★ 만점 수료증에도 각각 다른 효과음이 나며, <b>🔊</b> 버튼으로 명대사 소리와 효과음을 함께 끌 수 있어요.</li>
+        </ul>
+      </section>
+      <section class="hsec">
+        <h3>📜 묵자 백과 · 퀴즈 · 배지</h3>
+        <p>묵자 백과 <b>65장</b>(현존 53편 깊이 읽기 53 + 핵심 개념 12)을 <b>전체 65 · ★ 대표 16 · 🌱 잡론 7 · 🤝 십론 23 · 📐 묵경 7 · 🗣️ 대화 5 · 🏯 성수 11 · 🧭 개념 12</b> 분류로 골라 읽을 수 있어요. 핵심 개념 12장에는 겸애 · 교상리 · 비공 · 묵수 · 십론 · 삼표법 · 묵변 · 소염 · 절용 · 천지 · 비명 · 묵가의 광학과 역학이 담겨 있어요. 퀴즈는 <b>44문항</b>이며, 틀린 문제만 골라 다시 풀 수 있어요. 배지 <b>20개</b>가 편·백과·퀴즈를 하며 하나씩 모여요. 다섯 묶음을 모두 완료하면 묶음 배지가, 대표 16편을 모두 완료하면 <b>대표 16편 완주</b>, 다섯 묶음 53편을 모두 완료하면 <b>잡론·십론·묵경·대화·성수 완주</b>와 <b>묵자 현존 53편 완판</b> 배지가 열리고, 별 24개를 모으면 <b>스물네 별</b>, 별 159개를 모두 모으면 <b>159★ 완벽</b> 배지가 열려요.</p>
+      </section>
+      <section class="hsec">
+        <h3>📚 15권 6묶음 구조 &amp; 71편(현존 53편) 전체 목차</h3>
+        <p>허브 위쪽 <b>📚 71편(현존 53편) 목차</b>를 누르면 맨 위 <b>15권 71편 구조 상자</b>에서 잡론(<span class="hjw"><span class="hju"><span class="hjc">雜</span><span class="hjr">잡</span></span><span class="hju"><span class="hjc">論</span><span class="hjr">론</span></span></span>) 7편 · 십론(<span class="hjw"><span class="hju"><span class="hjc">十</span><span class="hjr">십</span></span><span class="hju"><span class="hjc">論</span><span class="hjr">론</span></span></span>) 23편 · 비유(<span class="hjw"><span class="hju"><span class="hjc">非</span><span class="hjr">비</span></span><span class="hju"><span class="hjc">儒</span><span class="hjr">유</span></span></span>) 1편 · 묵경(<span class="hjw"><span class="hju"><span class="hjc">墨</span><span class="hjr">묵</span></span><span class="hju"><span class="hjc">經</span><span class="hjr">경</span></span></span>) 6편 · 대화(<span class="hjw"><span class="hju"><span class="hjc">對</span><span class="hjr">대</span></span><span class="hju"><span class="hjc">話</span><span class="hjr">화</span></span></span>) 5편 · 성수(<span class="hjw"><span class="hju"><span class="hjc">城</span><span class="hjr">성</span></span><span class="hju"><span class="hjc">守</span><span class="hjr">수</span></span></span>) 11편 = <b>현존 53편</b>을 먼저 보여 주고(일실 18편 가운데 제명이 남은 14편과 제명조차 전하지 않는 4편의 안내 포함), 이어서 <b>71편 전부</b>를 한눈에 볼 수 있어요. 모든 편에 한자·독음·현존/일실 칩·<b>뜻:</b> 줄이 있고, 현존 53편 전부에 초록색 <b>✓ 수록</b> 표시와 <b>K01 친사 ▶ ~ M37 잡수 ▶</b> 바로가기 버튼이 붙어 있어 목차 어디서든 그 편이 곧바로 열려요.</p>
+      </section>
+      <section class="hsec">
+        <h3>🔄 기록 초기화 &amp; 안심 안내</h3>
+        <p>편 목록 맨 아래 <b>↻ 기록 초기화</b>를 누르면 별·완료한 편·읽은 백과·퀴즈·배지·수료증이 모두 <b>0</b>으로 돌아가요. 되돌릴 수 없어요.</p>
+        <p><b>100% 오프라인 작동</b> — 인터넷 없이도 언제나 OK! 외부로 보내는 것도, 개인정보를 모으는 것도 없어요.</p>
+      </section>
+    </div>
+    <div class="ovbtns"><button class="bigbtn acc" id="helpClose" type="button">확인</button></div>
+  </div>
+</div>
+
+<!-- 《묵자》 15권 구조 & 71편(현존 53편) 전체 목차 -->
+<div class="rov" id="tocOv" hidden>
+  <div class="ovcard helpcard toccard" role="dialog" aria-modal="true" aria-labelledby="tocTitle">
+    <div class="ovscroll">
+      <span class="tag">《묵자》 71편 전체</span>
+      <h2 id="tocTitle">📚 묵자 15권 구조 &amp; 71편(현존 53편) 목차</h2>
+      <p class="tocsum" id="tocSummary"></p>
+      <div id="tocList"></div>
+      <p class="tocnote">맨 위 <b>15권 71편 구조 상자</b>에서 <b>잡론 7 + 십론 23 + 비유 1 + 묵경 6 + 대화 5 + 성수 11 = 현존 53편</b>을 먼저 볼 수 있어요. 일실 18편은 제명이 남은 14편과 제명조차 전하지 않는 4편으로 나누어 안내해 두었습니다. 이어 <b>71편 전부</b>를 한자·독음·현존/일실 칩·<b>뜻:</b> 줄과 함께 실었고, 현존 53편 전편에 초록색 <b>✓ 수록</b> 표시와 <b>K01 친사 ▶ ~ M37 잡수 ▶</b> 버튼이 있어 누르면 목차가 닫히고 바로 그 편이 열려요. 초록 배지 <b>★ 음성·전용화</b>는 대표 16편, <b>대표 수묵화</b>는 신규 37편이에요. 일실 추정 편명(비구·비충·비인·비공·비분온·비헌차)은 손이양이 공성 기구 열두 가지를 보고 복원한 이름입니다.</p>
+    </div>
+    <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
+  </div>
+</div>
+
+<!-- 완주 수료증 -->
+<div class="rov" id="certOv" role="dialog" aria-modal="true" aria-labelledby="certTitle" hidden>
+  <canvas id="certFx" aria-hidden="true"></canvas>
+  <div class="ovcard certcard">
+    <div class="cert-head">
+      <div class="cert-emblem" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#F0C24E" stroke-width="2.2"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#F0C24E" stroke-width="1" stroke-dasharray="1 3.2"/><text x="24" y="31" text-anchor="middle" font-family="Hahmlet, serif" font-weight="800" font-size="21" fill="#F0C24E">墨</text></svg>
+      </div>
+      <h2 id="certTitle">묵자 현존 53편 159★ 완판 수료증</h2>
+      <p class="cert-sub">묵자 · 겸애와 실용의 지혜</p>
+    </div>
+    <div class="cert-body">
+      <p class="cert-give">이 수료증은 아래 지혜인에게 드립니다</p>
+      <div class="cert-who" id="certWho">이웃을 고루 사랑하는 실천가</div>
+      <p class="cert-sentence" id="certSentence"></p>
+      <div class="cert-stats" id="certStats"></div>
+      <div class="cert-foot">
+        <div class="cert-date"><span>달성 날짜</span><b id="certDate"></b></div>
+        <div class="cert-seal" aria-hidden="true">墨子<i>겸애</i></div>
+      </div>
+    </div>
+    <div class="cert-edit">
+      <label for="certName">수료자 이름</label>
+      <input id="certName" type="text" maxlength="20" placeholder="이름이나 별명을 입력하세요" autocomplete="off" enterkeyhint="done">
+      <span class="cert-hint">입력한 이름은 이 미니앱에만 저장돼요.</span>
+    </div>
+    <p class="cert-note" id="certNote"></p>
+    <div class="ovbtns certbtns"><button class="bigbtn acc" id="certClose" type="button">닫기</button></div>
+  </div>
+</div>
+
+<!-- 장면 플레이 (전체 화면) -->
+<section id="play" hidden aria-label="묵자 장면 선택">
+  <header class="phead">
+    <button class="back" id="pBack" type="button">← 편 목록</button>
+    <div class="ttl" id="pTitle"></div>
+    <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
+  </header>
+  <div class="pbody" id="pBody"></div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
