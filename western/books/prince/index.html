@@ -30,7 +30,7 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <div class="hero-txt">
         <span class="hero-kicker"><span class="hero-it">Il Principe</span> · 니콜로 마키아벨리 · 1513</span>
         <h1>군주론<br>현실을 직시하는 힘과 통치의 기술</h1>
-        <p>《군주론》 전 26장 구조 목차 · 핵심 16편 · 48★ · 28장 백과 · 28문항 퀴즈 — 피렌체의 서재에서 이탈리아의 구원까지</p>
+        <p>《군주론》 전 26장 완판 · 26편 · 78★ · 38장 백과 · 38문항 퀴즈 — 피렌체의 서재에서 이탈리아의 구원까지</p>
       </div>
     </div>
     <div class="stats" id="hubStats"></div>
@@ -41,9 +41,9 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
     </div>
     <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
-      <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🏛️ 나라를 얻고 지키는 길</b><small>제1부 · 5편</small></button>
-      <button type="button" data-part="P2" role="tab" aria-selected="false"><b>🦁 인간의 본성과 통치의 현실</b><small>제2부 · 6편</small></button>
-      <button type="button" data-part="P3" role="tab" aria-selected="false"><b>🕯️ 참모·운명·희망</b><small>제3부 · 5편</small></button>
+      <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🏛️ 나라를 얻고 지키는 길</b><small>제1부 · 11편</small></button>
+      <button type="button" data-part="P2" role="tab" aria-selected="false"><b>🦁 인간의 본성과 통치의 현실</b><small>제2부 · 8편</small></button>
+      <button type="button" data-part="P3" role="tab" aria-selected="false"><b>🕯️ 참모·운명·희망</b><small>제3부 · 7편</small></button>
     </div>
     <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
     <p class="camp-one" id="partOne"></p>
@@ -55,10 +55,10 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
   <section id="view-sci" class="view" hidden>
     <div class="camp-head"><h2>📜 군주론 백과</h2><span id="sciProg"></span></div>
     <div class="chips" id="sciChips" role="tablist" aria-label="백과 분류">
-      <button type="button" class="chip on" data-filter="all" role="tab" aria-selected="true">전체 28</button>
-      <button type="button" class="chip" data-filter="P1" role="tab" aria-selected="false">🏛️ 나라를 얻고 지키는 길 5</button>
-      <button type="button" class="chip" data-filter="P2" role="tab" aria-selected="false">🦁 인간의 본성과 통치의 현실 6</button>
-      <button type="button" class="chip" data-filter="P3" role="tab" aria-selected="false">🕯️ 참모·운명·희망 5</button>
+      <button type="button" class="chip on" data-filter="all" role="tab" aria-selected="true">전체 38</button>
+      <button type="button" class="chip" data-filter="P1" role="tab" aria-selected="false">🏛️ 나라를 얻고 지키는 길 11</button>
+      <button type="button" class="chip" data-filter="P2" role="tab" aria-selected="false">🦁 인간의 본성과 통치의 현실 8</button>
+      <button type="button" class="chip" data-filter="P3" role="tab" aria-selected="false">🕯️ 참모·운명·희망 7</button>
       <button type="button" class="chip" data-filter="I" role="tab" aria-selected="false">🧭 핵심 개념 12</button>
     </div>
     <div id="sciList" class="mlist"></div>
@@ -68,8 +68,8 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
   <section id="view-quiz" class="view" hidden>
     <div id="quizHome" class="tile">
       <h2>🏆 군주론 퀴즈</h2>
-      <p id="quizSummary">아직 퀴즈를 풀지 않았어요. 《군주론》 핵심 16편과 군주론 백과에서 배운 내용을 28문항으로 확인해 보세요.</p>
-      <button class="bigbtn" id="btnQuizStart" type="button">퀴즈 시작 (28문항)</button>
+      <p id="quizSummary">아직 퀴즈를 풀지 않았어요. 《군주론》 핵심 26편과 군주론 백과에서 배운 내용을 38문항으로 확인해 보세요.</p>
+      <button class="bigbtn" id="btnQuizStart" type="button">퀴즈 시작 (38문항)</button>
       <button class="bigbtn retry" id="btnQuizWrong" type="button" hidden>🔁 오답만 다시 풀기</button>
     </div>
     <div id="quizPlay"></div>
@@ -92,8 +92,8 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="resetTitle">기록을 0으로 초기화할까요?</h2>
       <div class="why"><b>초기화하면 이렇게 돼요</b>
         <ul>
-          <li>모은 별과 완료한 편(0/16)</li>
-          <li>읽은 군주론 백과 28장과 퀴즈 정답</li>
+          <li>모은 별과 완료한 편(0/26)</li>
+          <li>읽은 군주론 백과 38장과 퀴즈 정답</li>
           <li>모은 배지와 완주 수료증</li>
         </ul>
       </div>
@@ -120,15 +120,15 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <div class="ovscroll">
       <span class="tag">사용설명서</span>
       <h2 id="helpTitle">📖 처음 쓰는 분을 위한 사용설명서</h2>
-      <p class="helplead">니콜로 마키아벨리의 《군주론(Il Principe)》 — 전 26장의 뼈대를 목차로 모두 보여 주고, 그 가운데 핵심 16편을 두 단계 선택형 이야기로 담았어요. “어떻게 살아야 하는가”가 아니라 “실제로 어떻게 사는가”를 보는 현실 정치의 책으로, 물려받은 나라와 새로 얻은 나라에서 시작해 사자와 여우, 참모와 아첨꾼, 강물 같은 운명, 이탈리아를 일으켜 세우라는 마지막 호소까지 열여섯 편으로 만나요.</p>
+      <p class="helplead">니콜로 마키아벨리의 《군주론(Il Principe)》 — 전 26장을 26편으로 빠짐없이 담은 완판이에요. “어떻게 살아야 하는가”가 아니라 “실제로 어떻게 사는가”를 보는 현실 정치의 책으로, 물려받은 나라와 새로 얻은 나라에서 시작해 혼합 군주국과 루이 열둘의 실수, 사악함으로 오른 자들, 교회의 군주령, 용병과 원군, 요새, 참모와 아첨꾼, 강물 같은 운명, 이탈리아를 일으켜 세우라는 마지막 호소까지 스물여섯 편으로 만나요.</p>
       <section class="hsec">
-        <h3>👑 3개 부 · 16편 · 48★ <small>전 26장 구조 목차</small></h3>
+        <h3>👑 3개 부 · 26편 · 78★ <small>전 26장 완판 구조 목차</small></h3>
         <ul>
-          <li><b>🏛️ 제1부 · 나라를 얻고 지키는 길 (5편 · 제1~2·5·6·7·9장)</b> P01 두 갈래의 군주국 — 세습과 새 나라 · P02 자유 도시를 다스리는 법 · P03 역량으로 세운 새 나라 · P04 운명과 체사레 보르자 · P05 백성의 지지 위에 선 군주</li>
-          <li><b>🦁 제2부 · 인간의 본성과 통치의 현실 (6편 · 제14~19장)</b> P06 전쟁과 역사의 공부 · P07 이상이 아닌 현실의 진실 · P08 관대함과 인색함 · P09 사랑받는 것과 두려움을 주는 것 · P10 사자의 힘과 여우의 지혜 · P11 경멸과 미움을 피하는 법</li>
-          <li><b>🕯️ 제3부 · 참모·운명·희망 (5편 · 제21~23·25~26장)</b> P12 명성을 쌓는 법 · P13 참모를 고르는 눈 · P14 아첨꾼을 멀리하라 · P15 운명은 절반을 지배한다 · P16 이탈리아를 일으켜 세우라</li>
+          <li><b>🏛️ 제1부 · 나라를 얻고 지키는 길 (11편 · 제1~11장)</b> P01 두 갈래의 군주국 — 세습과 새 나라 · P17 혼합 군주국 — 새로 얻은 땅의 어려움 · P18 루이 열둘의 다섯 가지 실수 · P19 알렉산더 제국이 남은 까닭 · P02 자유 도시를 다스리는 법 · P03 역량으로 세운 새 나라 · P04 운명과 체사레 보르자 · P20 사악함으로 오른 자들 · P05 백성의 지지 위에 선 군주 · P21 군주의 국력을 재는 법 · P22 교회의 군주령</li>
+          <li><b>🦁 제2부 · 인간의 본성과 통치의 현실 (8편 · 제12~19장)</b> P23 용병의 위험 · P24 원군과 자국군 · P06 전쟁과 역사의 공부 · P07 이상이 아닌 현실의 진실 · P08 관대함과 인색함 · P09 사랑받는 것과 두려움을 주는 것 · P10 사자의 힘과 여우의 지혜 · P11 경멸과 미움을 피하는 법</li>
+          <li><b>🕯️ 제3부 · 참모·운명·희망 (7편 · 제20~26장)</b> P25 요새는 유익한가 · P12 명성을 쌓는 법 · P13 참모를 고르는 눈 · P14 아첨꾼을 멀리하라 · P26 이탈리아 군주들의 몰락 · P15 운명은 절반을 지배한다 · P16 이탈리아를 일으켜 세우라</li>
         </ul>
-        <p class="hnote">편마다 2번의 선택이 있고 별은 1~3개예요. 16편을 모두 3★로 받으면 <b>48★ 만점!</b> 《군주론》 전 26장 가운데 16편이 다루는 17개 장을 목차에 정직하게 표시했어요.</p>
+        <p class="hnote">편마다 2번의 선택이 있고 별은 1~3개예요. 26편을 모두 3★로 받으면 <b>78★ 만점!</b> 《군주론》 전 26장을 26편이 빠짐없이 담아 목차 26장 모두에 <b>✓ 수록</b> 표시와 <b>P01 ~ P26</b> 바로가기 버튼이 붙어 있어요. 대표 16편(P01~P16)은 전용 그림과 🔊 명대사 듣기가 있고, 완판으로 더한 10편(P17~P26)은 대표 그림을 이어 쓰는 <b>대표 그림</b> 편이에요.</p>
       </section>
       <section class="hsec">
         <h3>🎮 선택하며 배우는 방법</h3>
@@ -137,22 +137,22 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
           <li><b>바로 결과</b> 선택하면 그 선택의 결과를 한 줄로 보여 줘요. 이어서 더 깊은 2단계 선택이 열려요.</li>
           <li><b>결과 카드</b> 📜 군주론이 전하는 실제 이야기, 🖋️ 군주론이 남긴 한 줄, 🌿 오늘의 삶에 적용, ⭐ 3★ 만점까지 아쉬운 점(또는 ✨ 만점 달성)을 보여 줘요. 네 가지 지표(역량 · 현실 · 신뢰 · 결단)도 함께 살펴보세요.</li>
           <li><b>📚 관련 편 카드</b> 결과 카드의 버튼을 누르면 그 편의 백과 카드로 바로 이동해요. 마음에 들면 “다시 도전”으로 별을 올려 보세요.</li>
-          <li><b>🖼 그림 · 🔊 명대사 듣기</b> 열여섯 편 모두 전용 르네상스 수채화·유화풍 그림과 <b>🔊 명대사 듣기</b>가 있어요(누르면 1단계·2단계 각각의 명대사를 친근한 목소리로 들려줘요). 허브와 장면 화면의 <b>🔊</b> 버튼으로 장면에 들어갈 때 자동으로 들리는 소리를 켜고 끌 수 있어요. 각 장에는 원문 이탈리아어 제목이 함께 붙어 있어요.</li>
-          <li><b>🎵 선택별 효과음</b> 선택에 따라 <b>✨ 지혜로운 선택</b>은 맑은 종소리, <b>👌 괜찮은 선택</b>은 가벼운 나무 소리, <b>⚠️ 아쉬운 선택</b>은 낮은 북소리로 다르게 들려요. 결과 카드(1~2★ / 3★ 만점)·퀴즈 정답·오답·48★ 만점 수료증에도 각각 다른 효과음이 나며, <b>🔊</b> 버튼으로 명대사 소리와 효과음을 함께 끌 수 있어요.</li>
+          <li><b>🖼 그림 · 🔊 명대사 듣기</b> 대표 16편(P01~P16) 모두에 전용 르네상스 수채화·유화풍 그림과 <b>🔊 명대사 듣기</b>가 있어요(누르면 1단계·2단계 각각의 명대사를 친근한 목소리로 들려줘요). 완판으로 더한 10편(P17~P26)은 대표 그림을 이어 쓰고 음성은 없어요. 허브와 장면 화면의 <b>🔊</b> 버튼으로 장면에 들어갈 때 자동으로 들리는 소리를 켜고 끌 수 있어요. 각 장에는 원문 이탈리아어 제목이 함께 붙어 있어요.</li>
+          <li><b>🎵 선택별 효과음</b> 선택에 따라 <b>✨ 지혜로운 선택</b>은 맑은 종소리, <b>👌 괜찮은 선택</b>은 가벼운 나무 소리, <b>⚠️ 아쉬운 선택</b>은 낮은 북소리로 다르게 들려요. 결과 카드(1~2★ / 3★ 만점)·퀴즈 정답·오답·78★ 만점 수료증에도 각각 다른 효과음이 나며, <b>🔊</b> 버튼으로 명대사 소리와 효과음을 함께 끌 수 있어요.</li>
         </ul>
       </section>
       <section class="hsec">
         <h3>📜 군주론 백과 · 퀴즈 · 배지</h3>
-        <p>군주론 백과 <b>28장</b>(16편 깊이 읽기 16 + 핵심 개념 12)을 <b>전체 28 · 🏛️ 나라를 얻고 지키는 길 5 · 🦁 인간의 본성과 통치의 현실 6 · 🕯️ 참모·운명·희망 5 · 🧭 개념 12</b> 분류로 골라 읽을 수 있어요. 핵심 개념 12장에는 마키아벨리 · 《군주론》 · 비르투 · 포르투나 · 사자와 여우 · 체사레 보르자 · 피렌체 공화국 · 메디치 가문과 로렌초 · 용병과 자국군 · 시민의 군주국 · 효과적 진실 · 마키아벨리즘이 담겨 있어요. 퀴즈는 <b>28문항</b>이며, 틀린 문제만 골라 다시 풀 수 있어요. 배지 <b>16개</b>가 편·백과·퀴즈를 하며 하나씩 모여요. 5편·6편·5편을 모두 완료하면 부별 배지가, 16편을 모두 완료하면 <b>군주론 완주</b> 배지가 열리고, 별 24개를 모으면 <b>스물네 별</b>, 별 48개를 모두 모으면 <b>48★ 완벽</b> 배지가 열려요.</p>
+        <p>군주론 백과 <b>38장</b>(26편 깊이 읽기 26 + 핵심 개념 12)을 <b>전체 38 · 🏛️ 나라를 얻고 지키는 길 11 · 🦁 인간의 본성과 통치의 현실 8 · 🕯️ 참모·운명·희망 7 · 🧭 개념 12</b> 분류로 골라 읽을 수 있어요. 핵심 개념 12장에는 마키아벨리 · 《군주론》 · 비르투 · 포르투나 · 사자와 여우 · 체사레 보르자 · 피렌체 공화국 · 메디치 가문과 로렌초 · 용병과 자국군 · 시민의 군주국 · 효과적 진실 · 마키아벨리즘이 담겨 있어요. 퀴즈는 <b>38문항</b>이며, 틀린 문제만 골라 다시 풀 수 있어요. 배지 <b>18개</b>가 편·백과·퀴즈를 하며 하나씩 모여요. 11편·8편·7편을 모두 완료하면 부별 배지가, 26편을 모두 완료하면 <b>군주론 완주</b> 배지가 열리고, 별 24개를 모으면 <b>스물네 별</b>, 별 52개를 모으면 <b>쉰두 별</b>, 별 78개를 모두 모으면 <b>78★ 완벽</b> 배지가 열려요.</p>
       </section>
       <section class="hsec">
         <h3>📚 전 26장 구조 &amp; 목차</h3>
-        <p>허브 위쪽 <b>📚 전 26장 목차</b>를 누르면 맨 위 <b>전 26장 구조 상자</b>에서 제1부(제1~11장 군주국의 종류와 얻는 법) · 제2부(제12~14장 군대와 군주의 무기) · 제3부(제15~23장 군주의 자질과 통치 기술) · 제4부(제24~26장 운명과 이탈리아의 구원)를 먼저 보여 주고, 이어서 전 26장 모두의 목차를 한눈에 볼 수 있어요. 모든 행에 이탈리아어 원제·한글 제목·장 칩·<b>뜻:</b> 줄이 있고, 16편이 다루는 17개 장에는 초록색 <b>✓ 수록</b> 표시와 <b>P01 ~ P16</b> 바로가기 버튼이 붙어 있어 목차 어디서든 그 편이 곧바로 열려요.</p>
+        <p>허브 위쪽 <b>📚 전 26장 목차</b>를 누르면 맨 위 <b>전 26장 구조 상자</b>에서 제1부(제1~11장 군주국의 종류와 얻는 법) · 제2부(제12~14장 군대와 군주의 무기) · 제3부(제15~23장 군주의 자질과 통치 기술) · 제4부(제24~26장 운명과 이탈리아의 구원)를 먼저 보여 주고, 이어서 전 26장 모두의 목차를 한눈에 볼 수 있어요. 모든 행에 이탈리아어 원제·한글 제목·장 칩·<b>뜻:</b> 줄이 있고, 26장 모두에 초록색 <b>✓ 수록</b> 표시와 <b>P01 ~ P26</b> 바로가기 버튼이 붙어 있어 목차 어디서든 그 편이 곧바로 열려요.</p>
       </section>
       <section class="hsec">
         <h3>🔄 기록 초기화 &amp; 안심 안내</h3>
         <p>편 목록 맨 아래 <b>↻ 기록 초기화</b>를 누르면 별·완료한 편·읽은 백과·퀴즈·배지·수료증이 모두 <b>0</b>으로 돌아가요. 되돌릴 수 없어요.</p>
-        <p>완주하면 <b>🏆 군주론 16편 48★ 완주 수료증</b>이 열려요. 수료자 이름은 처음에 <b>운명의 바람을 다스리는 현실주의자</b>로 적혀 있고, 원하는 이름으로 바꿀 수 있어요.</p>
+        <p>완주하면 <b>🏆 군주론 26편 78★ 완주 수료증</b>이 열려요. 수료자 이름은 처음에 <b>운명의 바람을 다스리는 현실주의자</b>로 적혀 있고, 원하는 이름으로 바꿀 수 있어요.</p>
         <p><b>100% 오프라인 작동</b> — 인터넷 없이도 언제나 OK! 외부로 보내는 것도, 개인정보를 모으는 것도 없어요.</p>
       </section>
     </div>
@@ -168,7 +168,7 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="tocTitle">📚 군주론 전 26장 목차</h2>
       <p class="tocsum" id="tocSummary"></p>
       <div id="tocList"></div>
-      <p class="tocnote">맨 위 <b>전 26장 구조 상자</b>에서 <b>제1부 군주국의 종류와 얻는 법(제1~11장) · 제2부 군대와 군주의 무기(제12~14장) · 제3부 군주의 자질과 통치의 기술(제15~23장) · 제4부 운명과 이탈리아의 구원(제24~26장)</b>을 먼저 볼 수 있어요. 이어 전 26장의 목차를 이탈리아어 원제·한글 제목·장 칩·<b>뜻:</b> 줄과 함께 실었고, 16편이 다루는 17개 장에는 초록색 <b>✓ 수록</b> 표시와 <b>P01 ~ P16</b> 버튼이 있어 누르면 목차가 닫히고 바로 그 편이 열려요.</p>
+      <p class="tocnote">맨 위 <b>전 26장 구조 상자</b>에서 <b>제1부 군주국의 종류와 얻는 법(제1~11장) · 제2부 군대와 군주의 무기(제12~14장) · 제3부 군주의 자질과 통치의 기술(제15~23장) · 제4부 운명과 이탈리아의 구원(제24~26장)</b>을 먼저 볼 수 있어요. 이어 전 26장의 목차를 이탈리아어 원제·한글 제목·장 칩·<b>뜻:</b> 줄과 함께 실었고, 26장 모두에 초록색 <b>✓ 수록</b> 표시와 <b>P01 ~ P26</b> 버튼이 있어 누르면 목차가 닫히고 바로 그 편이 열려요.</p>
     </div>
     <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
   </div>
@@ -182,7 +182,7 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <div class="cert-emblem" aria-hidden="true">
         <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#F0C24E" stroke-width="2.2"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#F0C24E" stroke-width="1" stroke-dasharray="1 3.2"/><text x="24" y="31" text-anchor="middle" font-family="Hahmlet, serif" font-weight="800" font-size="20" fill="#F0C24E">⚜</text></svg>
       </div>
-      <h2 id="certTitle">군주론 16편 48★ 완주 수료증</h2>
+      <h2 id="certTitle">군주론 26편 78★ 완주 수료증</h2>
       <p class="cert-sub">군주론 · 현실을 직시하는 힘과 통치의 기술</p>
     </div>
     <div class="cert-body">
