@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E4EBE7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1514" media="(prefers-color-scheme: dark)">
+<title>심리 · 철학 서재 · 10권 책장</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ══════════ 심리 · 철학 서재 히어로 ══════════ -->
+  <header class="hero">
+    <img class="hero-img" src="img/hero.jpg" width="800" height="533" alt="심리·철학 서재 — 황혼이 깃든 아치 창 너머로 낡은 도시가 보이는 딥 틸 서재, 버건디와 금빛 책등이 꽂힌 서가, 책상 위에 켜진 호롱불과 펼친 책, 책 위로 금빛 빛줄기로 떠오르는 사람의 마음" decoding="async">
+    <div class="hero-txt">
+      <span class="hero-kicker">꿈의 해석 · 삶의 의미 · 심리학의 원리 · 군중심리 · 방법서설 · 실천이성비판 · 에밀 · 인생론 · 차라투스트라 · 죽음에 이르는 병</span>
+      <h1>심리 · 철학 서재</h1>
+      <p>책장에 꽂힌 10권의 심리·철학 고전 — 책등을 눌러 소개를 읽고, 먼저 만들 책을 골라 보세요</p>
+    </div>
+    <button class="hero-help" id="btnHelp" type="button" aria-haspopup="dialog" aria-controls="helpOv"><span aria-hidden="true">?</span> 사용설명서</button>
+  </header>
+
+  <!-- ══════════ 서재 이동 바: 1관 ↔ 2관 ↔ 3관 ↔ 4관 ══════════ -->
+  <nav class="hall-nav hall-nav-4" aria-label="서재 이동 — 1관 · 2관 · 3관 · 4관">
+    <a class="hall-btn is-link" href="../index.html" aria-label="1관 동양 고전 서재 21권으로 이동">
+      <span class="hn-ico" aria-hidden="true">📚</span>
+      <span class="hn-txt"><b>1관 동양 고전</b><small>21권 서재로 →</small></span>
+    </a>
+    <a class="hall-btn is-link" href="../korean/index.html" aria-label="2관 한국 고전 서재 13권으로 이동">
+      <span class="hn-ico" aria-hidden="true">🇰🇷</span>
+      <span class="hn-txt"><b>2관 한국 고전</b><small>13권 서재로 →</small></span>
+    </a>
+    <a class="hall-btn is-link" href="../western/index.html" aria-label="3관 서양 고전 서재 10권으로 이동">
+      <span class="hn-ico" aria-hidden="true">🏛️</span>
+      <span class="hn-txt"><b>3관 서양 고전</b><small>10권 서재로 →</small></span>
+    </a>
+    <span class="hall-btn is-cur" aria-current="page" aria-label="4관 심리·철학 서재 — 지금 보는 서재">
+      <span class="hn-ico" aria-hidden="true">🧠</span>
+      <span class="hn-txt"><b>4관 심리 · 철학</b><small>10권 · 지금 이 서재</small></span>
+    </span>
+  </nav>
+
+  <!-- ══════════ 컬렉션 요약 배너 ══════════ -->
+  <section class="stats-banner" aria-label="서재 컬렉션: 10권 · 오늘의 한 문장 80개 · 100% 오프라인">
+    <div class="stat"><b>10권</b><span>책장 전체</span></div>
+    <div class="stat"><b>80개</b><span>오늘의 한 문장</span></div>
+    <div class="stat"><b>100%</b><span>오프라인</span></div>
+  </section>
+
+  <!-- ══════════ 서재 준비 현황 ══════════ -->
+  <section class="progress-card" aria-label="서재 준비 현황">
+    <p class="prog-text" id="progText">총 10권 · 준비 중 10권 · ★ 관심 책 0권</p>
+    <div class="prog-track" id="progTrack" role="progressbar" aria-label="관심 책으로 담은 권수" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="progFill"></i></div>
+  </section>
+
+  <!-- ══════════ 오늘의 한 문장 ══════════ -->
+  <section class="quote-card" aria-labelledby="quoteTag">
+    <span class="quote-mark" aria-hidden="true">“</span>
+    <div class="quote-top"><span class="quote-tag" id="quoteTag">오늘의 한 문장</span><span class="quote-count" id="quoteCount" aria-label="80개 명구 중 현재 순번">1 / 80</span></div>
+    <p class="quote-orig" id="quoteOrig"></p>
+    <blockquote class="quote-text" id="quoteText"></blockquote>
+    <p class="quote-src" id="quoteSrc"></p>
+    <div class="quote-actions">
+      <button class="qbtn qnext" id="btnQuoteNext" type="button">다음 문장 →</button>
+      <button class="qbtn qrand" id="btnQuoteRandom" type="button" aria-label="아무 문장이나 랜덤으로 보기">🎲 랜덤</button>
+      <button class="qbtn qbook" id="btnQuoteBook" type="button">📖 이 책 보기</button>
+    </div>
+  </section>
+
+  <!-- ══════════ 보기 전환 · 검색 · 필터 ══════════ -->
+  <section class="controls" id="controls" aria-label="보기 방식과 검색">
+    <div class="seg" role="tablist" aria-label="보기 방식" id="viewSeg">
+      <button type="button" role="tab" data-view="shelf" aria-selected="true" class="on">📚 책장 보기</button>
+      <button type="button" role="tab" data-view="list" aria-selected="false">📋 목록 보기</button>
+    </div>
+    <div class="search-row">
+      <span class="search-ico" aria-hidden="true">🔍</span>
+      <input id="searchInput" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="제목 · 지은이 · 핵심 질문 검색" aria-label="책 검색">
+      <button id="searchClear" type="button" class="search-clear" aria-label="검색어 지우기" hidden>✕</button>
+    </div>
+    <div class="pills" id="filterPills" role="tablist" aria-label="책 갈래 필터">
+      <button type="button" role="tab" data-filter="all" class="on" aria-selected="true">전체 10</button>
+      <button type="button" role="tab" data-filter="psych" aria-selected="false">마음의 작동 4</button>
+      <button type="button" role="tab" data-filter="reason" aria-selected="false">이성과 도덕 3</button>
+      <button type="button" role="tab" data-filter="exist" aria-selected="false">삶과 실존 3</button>
+      <button type="button" role="tab" data-filter="fav" aria-selected="false">★ 관심 책</button>
+    </div>
+  </section>
+
+  <p class="result-note" id="resultNote" aria-live="polite" hidden></p>
+
+  <!-- ══════════ 책장 보기: 3단 틸빛 책장 (4 + 3 + 3) ══════════ -->
+  <section id="shelfView" class="shelf-view" aria-label="서재 책장">
+    <section class="tier" data-shelf="1" aria-labelledby="tier1Title">
+      <div class="tier-plaque">
+        <span class="tier-no">제1단</span>
+        <h2 id="tier1Title">마음의 작동 · 무의식과 집단</h2>
+        <span class="tier-count">4권</span>
+      </div>
+      <div class="shelf-wood">
+        <div class="spines" role="group" aria-label="마음의 작동 · 무의식과 집단">
+        <button type="button" class="spine sp-freud sp-long" data-book="freud" data-fav="0" data-asked="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="꿈의 해석 · 무의식이 꿈으로 말을 걸다 (준비 중) — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🌙</span>
+          <span class="sp-name">꿈의 해석</span>
+          <span class="sp-orig">Traumdeutung</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ready">준비 중</span>
+        </button>
+        <button type="button" class="spine sp-adler" data-book="adler" data-fav="0" data-asked="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="삶의 의미 · 열등감을 넘어 공동체로 (준비 중) — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🌱</span>
+          <span class="sp-name">삶의 의미</span>
+          <span class="sp-orig">What Life Means</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ready">준비 중</span>
+        </button>
+        <button type="button" class="spine sp-james sp-long" data-book="james" data-fav="0" data-asked="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="심리학의 원리 · 의식의 흐름과 습관의 힘 (준비 중) — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🌊</span>
+          <span class="sp-name">심리학의 원리</span>
+          <span class="sp-orig">Principles</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ready">준비 중</span>
+        </button>
+        <button type="button" class="spine sp-lebon" data-book="lebon" data-fav="0" data-asked="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="군중심리 · 모인 순간 달라지는 사람들 (준비 중) — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🎭</span>
+          <span class="sp-name">군중심리</span>
+          <span class="sp-orig">Psychologie</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ready">준비 중</span>
+        </button>
+        </div>
+        <div class="plank" aria-hidden="true"></div>
+      </div>
+    </section>
+    <section class="tier" data-shelf="2" aria-labelledby="tier2Title">
+      <div class="tier-plaque">
+        <span class="tier-no">제2단</span>
+        <h2 id="tier2Title">이성과 도덕의 물음</h2>
+        <span class="tier-count">3권</span>
+      </div>
+      <div class="shelf-wood">
+        <div class="spines" role="group" aria-label="이성과 도덕의 물음">
+        <button type="button" class="spine sp-descartes" data-book="descartes" data-fav="0" data-asked="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="방법서설 · 의심에서 확실함으로 (준비 중) — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🧭</span>
+          <span class="sp-name">방법서설</span>
+          <span class="sp-orig">Discours</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ready">준비 중</span>
+        </button>
+        <button type="button" class="spine sp-kant sp-long" data-book="kant" data-fav="0" data-asked="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="실천이성비판 · 내 안의 도덕 법칙 (준비 중) — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">⚖️</span>
+          <span class="sp-name">실천이성비판</span>
+          <span class="sp-orig">Kritik</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ready">준비 중</span>
+        </button>
+        <button type="button" class="spine sp-rousseau" data-book="rousseau" data-fav="0" data-asked="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="에밀 · 자연에 맞게 자라는 아이 (준비 중) — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🌿</span>
+          <span class="sp-name">에밀</span>
+          <span class="sp-orig">Émile</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ready">준비 중</span>
+        </button>
+        </div>
+        <div class="plank" aria-hidden="true"></div>
+      </div>
+    </section>
+    <section class="tier" data-shelf="3" aria-labelledby="tier3Title">
+      <div class="tier-plaque">
+        <span class="tier-no">제3단</span>
+        <h2 id="tier3Title">삶과 자유, 실존의 지혜</h2>
+        <span class="tier-count">3권</span>
+      </div>
+      <div class="shelf-wood">
+        <div class="spines" role="group" aria-label="삶과 자유, 실존의 지혜">
+        <button type="button" class="spine sp-schopenhauer" data-book="schopenhauer" data-fav="0" data-asked="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="인생론 · 고독과 행복의 지혜 (준비 중) — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🕯️</span>
+          <span class="sp-name">인생론</span>
+          <span class="sp-orig">Aphorismen</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ready">준비 중</span>
+        </button>
+        <button type="button" class="spine sp-nietzsche sp-long" data-book="nietzsche" data-fav="0" data-asked="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="차라투스트라 · 너 자신을 넘어서라 (준비 중) — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🦅</span>
+          <span class="sp-name">차라투스트라</span>
+          <span class="sp-orig">Zarathustra</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ready">준비 중</span>
+        </button>
+        <button type="button" class="spine sp-kierkegaard sp-long sp-xlong" data-book="kierkegaard" data-fav="0" data-asked="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="죽음에 이르는 병 · 절망에서 진정한 나로 (준비 중) — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🪞</span>
+          <span class="sp-name">죽음에 이르는 병</span>
+          <span class="sp-orig">Sygdommen</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ready">준비 중</span>
+        </button>
+        </div>
+        <div class="plank" aria-hidden="true"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ══════════ 목록 보기: 10권 카드 ══════════ -->
+  <section id="listView" class="list-view" aria-label="심리·철학 10권 목록" hidden>
+      <article class="book-card" data-book="freud" data-cat="psych">
+        <div class="bc-cover cov-freud" aria-hidden="true"><span class="bc-em">🌙</span><span class="bc-hj hj-m">Traumdeutung</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">꿈의 해석 <span>· 무의식이 꿈으로 말을 걸다</span></h3>
+          <p class="bc-meta">지그문트 프로이트 · 1899년 · 빈</p>
+          <p class="bc-quote">“꿈의 해석은 정신의 무의식적 활동을 아는 왕도다.”</p>
+          <p class="bc-scope">원제 Die Traumdeutung</p>
+          <div class="bc-tags"><span class="bc-ready">준비 중</span><span class="bc-fav" data-fav-tag hidden>★ 관심 책</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="freud">책 소개 · 관심</button>
+        </div>
+      </article>
+      <article class="book-card" data-book="adler" data-cat="psych">
+        <div class="bc-cover cov-adler" aria-hidden="true"><span class="bc-em">🌱</span><span class="bc-hj hj-s">What Life Means</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">삶의 의미 <span>· 열등감을 넘어 공동체로</span></h3>
+          <p class="bc-meta">알프레드 아들러 · 1931년 · 뉴욕</p>
+          <p class="bc-quote">“중요한 것은 무엇을 타고났는가가 아니라, 타고난 것을 어떻게 쓰는가다.”</p>
+          <p class="bc-scope">원제 What Life Could Mean to You</p>
+          <div class="bc-tags"><span class="bc-ready">준비 중</span><span class="bc-fav" data-fav-tag hidden>★ 관심 책</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="adler">책 소개 · 관심</button>
+        </div>
+      </article>
+      <article class="book-card" data-book="james" data-cat="psych">
+        <div class="bc-cover cov-james" aria-hidden="true"><span class="bc-em">🌊</span><span class="bc-hj hj-m">Principles</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">심리학의 원리 <span>· 의식의 흐름과 습관의 힘</span></h3>
+          <p class="bc-meta">윌리엄 제임스 · 1890년 · 하버드</p>
+          <p class="bc-quote">“내 경험은 내가 주의를 기울이기로 한 것들이다.”</p>
+          <p class="bc-scope">원제 The Principles of Psychology</p>
+          <div class="bc-tags"><span class="bc-ready">준비 중</span><span class="bc-fav" data-fav-tag hidden>★ 관심 책</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="james">책 소개 · 관심</button>
+        </div>
+      </article>
+      <article class="book-card" data-book="lebon" data-cat="psych">
+        <div class="bc-cover cov-lebon" aria-hidden="true"><span class="bc-em">🎭</span><span class="bc-hj hj-m">Psychologie</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">군중심리 <span>· 모인 순간 달라지는 사람들</span></h3>
+          <p class="bc-meta">귀스타브 르 봉 · 1895년 · 파리</p>
+          <p class="bc-quote">“군중 속에서 개인의 지성은 사라지고, 감정만이 전염된다.”</p>
+          <p class="bc-scope">원제 Psychologie des foules</p>
+          <div class="bc-tags"><span class="bc-ready">준비 중</span><span class="bc-fav" data-fav-tag hidden>★ 관심 책</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="lebon">책 소개 · 관심</button>
+        </div>
+      </article>
+      <article class="book-card" data-book="descartes" data-cat="reason">
+        <div class="bc-cover cov-descartes" aria-hidden="true"><span class="bc-em">🧭</span><span class="bc-hj">Discours</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">방법서설 <span>· 의심에서 확실함으로</span></h3>
+          <p class="bc-meta">르네 데카르트 · 1637년 · 라이덴</p>
+          <p class="bc-quote">“나는 생각한다, 그러므로 나는 존재한다.”</p>
+          <p class="bc-scope">원제 Discours de la méthode</p>
+          <div class="bc-tags"><span class="bc-ready">준비 중</span><span class="bc-fav" data-fav-tag hidden>★ 관심 책</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="descartes">책 소개 · 관심</button>
+        </div>
+      </article>
+      <article class="book-card" data-book="kant" data-cat="reason">
+        <div class="bc-cover cov-kant" aria-hidden="true"><span class="bc-em">⚖️</span><span class="bc-hj">Kritik</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">실천이성비판 <span>· 내 안의 도덕 법칙</span></h3>
+          <p class="bc-meta">임마누엘 칸트 · 1788년 · 쾨니히스베르크</p>
+          <p class="bc-quote">“내 위의 별이 빛나는 하늘과 내 안의 도덕 법칙.”</p>
+          <p class="bc-scope">원제 Kritik der praktischen Vernunft</p>
+          <div class="bc-tags"><span class="bc-ready">준비 중</span><span class="bc-fav" data-fav-tag hidden>★ 관심 책</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="kant">책 소개 · 관심</button>
+        </div>
+      </article>
+      <article class="book-card" data-book="rousseau" data-cat="reason">
+        <div class="bc-cover cov-rousseau" aria-hidden="true"><span class="bc-em">🌿</span><span class="bc-hj">Émile</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">에밀 <span>· 자연에 맞게 자라는 아이</span></h3>
+          <p class="bc-meta">장 자크 루소 · 1762년 · 파리</p>
+          <p class="bc-quote">“모든 것은 자연에서 나올 때 선하나, 사람의 손에서 만져지면 나빠진다.”</p>
+          <p class="bc-scope">원제 Émile, ou De l'éducation</p>
+          <div class="bc-tags"><span class="bc-ready">준비 중</span><span class="bc-fav" data-fav-tag hidden>★ 관심 책</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="rousseau">책 소개 · 관심</button>
+        </div>
+      </article>
+      <article class="book-card" data-book="schopenhauer" data-cat="exist">
+        <div class="bc-cover cov-schopenhauer" aria-hidden="true"><span class="bc-em">🕯️</span><span class="bc-hj hj-m">Aphorismen</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">인생론 <span>· 고독과 행복의 지혜</span></h3>
+          <p class="bc-meta">아르투어 쇼펜하우어 · 1851년 · 프랑크푸르트</p>
+          <p class="bc-quote">“우리 삶의 행복은 우리가 가진 것보다 우리가 어떤 사람인가에 더 달려 있다.”</p>
+          <p class="bc-scope">원제 Aphorismen zur Lebensweisheit</p>
+          <div class="bc-tags"><span class="bc-ready">준비 중</span><span class="bc-fav" data-fav-tag hidden>★ 관심 책</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="schopenhauer">책 소개 · 관심</button>
+        </div>
+      </article>
+      <article class="book-card" data-book="nietzsche" data-cat="exist">
+        <div class="bc-cover cov-nietzsche" aria-hidden="true"><span class="bc-em">🦅</span><span class="bc-hj hj-m">Zarathustra</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">차라투스트라는 이렇게 말했다 <span>· 너 자신을 넘어서라</span></h3>
+          <p class="bc-meta">프리드리히 니체 · 1883~1885년 · 라이프치히</p>
+          <p class="bc-quote">“인간은 극복되어야 할 그 무엇이다.”</p>
+          <p class="bc-scope">원제 Also sprach Zarathustra</p>
+          <div class="bc-tags"><span class="bc-ready">준비 중</span><span class="bc-fav" data-fav-tag hidden>★ 관심 책</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="nietzsche">책 소개 · 관심</button>
+        </div>
+      </article>
+      <article class="book-card" data-book="kierkegaard" data-cat="exist">
+        <div class="bc-cover cov-kierkegaard" aria-hidden="true"><span class="bc-em">🪞</span><span class="bc-hj hj-m">Sygdommen</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">죽음에 이르는 병 <span>· 절망에서 진정한 나로</span></h3>
+          <p class="bc-meta">쇠렌 키르케고르 (안티-클리마쿠스) · 1849년 · 코펜하겐</p>
+          <p class="bc-quote">“절망은 죽음에 이르는 병이다. 그러나 절망에는 죽음이 없다.”</p>
+          <p class="bc-scope">원제 Sygdommen til Døden</p>
+          <div class="bc-tags"><span class="bc-ready">준비 중</span><span class="bc-fav" data-fav-tag hidden>★ 관심 책</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="kierkegaard">책 소개 · 관심</button>
+        </div>
+      </article>
+  </section>
+
+  <!-- ══════════ 검색 결과 없음 ══════════ -->
+  <div class="empty" id="emptyBox" hidden>
+    <div class="empty-ico" aria-hidden="true">📭</div>
+    <p>조건에 맞는 책이 없어요.</p>
+    <button class="bigbtn" id="btnClearFilter" type="button">검색·필터 모두 지우기</button>
+  </div>
+
+  <div class="reset-row"><button class="reset-pill" id="btnReset" type="button">↻ 내 관심 기록 초기화</button></div>
+  <p class="foot-note">100% 오프라인 독립 웹판 · 관심 책·한 줄 메모는 이 브라우저에만 저장돼요</p>
+  <p class="foot-owner">소장 · 기획: <span>이찬세</span></p>
+</div>
+
+<!-- ══════════ 책 소개 · 관심 기록 모달 ══════════ -->
+<div class="modal" id="bookModal" hidden>
+  <div class="modal-back" data-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bmTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <button class="sheet-close" id="bmClose" type="button" aria-label="책 정보 닫기">✕</button>
+    <div class="bm-scroll">
+      <div class="bm-head">
+        <div class="bm-cover" id="bmCover" aria-hidden="true"><span class="bm-em" id="bmEmoji"></span><span class="bm-hj" id="bmOrigShort"></span></div>
+        <div class="bm-titles">
+          <span class="bm-cat" id="bmCat"></span>
+          <h2 id="bmTitle"></h2>
+          <p class="bm-orig" id="bmOrigRead"></p>
+          <p class="bm-meta" id="bmMeta"></p>
+        </div>
+      </div>
+      <blockquote class="bm-quote" id="bmQuote"></blockquote>
+      <p class="bm-src" id="bmQuoteSrc"></p>
+
+      <section class="bm-qbox" aria-label="핵심 질문">
+        <span class="bm-qlabel">핵심 질문</span>
+        <p class="bm-question" id="bmQuestion"></p>
+      </section>
+      <p class="bm-subhead">왜 읽을 만할까요</p>
+      <p class="bm-desc" id="bmDesc"></p>
+      <p class="bm-ready-note"><span class="bc-ready">준비 중</span> 아직 개별 책 앱은 만들기 전이에요. 책이 완성되면 이 서재에서 바로 펼쳐 볼 수 있어요.</p>
+
+      <div class="link-box" id="linkBox" hidden>
+        <span class="link-label" id="linkLabel">준비 중 안내</span>
+        <p class="link-text" id="linkText" role="textbox" aria-readonly="true" tabindex="0"></p>
+      </div>
+
+      <section class="tracker" aria-label="나의 관심 기록">
+        <h3>☆ 나의 관심 기록</h3>
+        <button type="button" class="fav-btn" id="bmFav" aria-pressed="false">★ 관심 책으로 담기</button>
+        <label class="memo-label" for="bmMemo">✍️ 이 책에서 기대하는 한 줄</label>
+        <textarea id="bmMemo" rows="2" maxlength="200" placeholder="이 책에서 궁금한 점이나 기대하는 것을 적어 보세요"></textarea>
+        <div class="memo-foot"><span id="bmMemoCount">0 / 200</span><span id="bmSaved" class="saved" aria-live="polite"></span></div>
+        <p class="tk-note">이 기록은 이 브라우저에만 저장돼요. 1·2·3관 서재의 기록과는 따로예요.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ 사용설명서 ══════════ -->
+<div class="modal" id="helpOv" hidden>
+  <div class="modal-back" data-close="1"></div>
+  <div class="sheet sheet-help" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <button class="sheet-close" id="helpClose" type="button" aria-label="사용설명서 닫기">✕</button>
+    <div class="bm-scroll">
+      <span class="ov-tag">사용설명서</span>
+      <h2 id="helpTitle">🧠 심리 · 철학 서재 사용설명서 <small>독립 웹판</small></h2>
+      <section class="hsec">
+        <h3>🌐 독립 웹판 — 100% 오프라인</h3>
+        <p>이 책장은 <b>독립 웹판</b>이에요. 인터넷 연결 없이 로컬 브라우저에서 <b>100% 오프라인</b>으로 열리고, 이 폴더를 그대로 GitHub Pages·Netlify·Vercel에 올리면 웹 주소로도 1관 21권, 2관 13권, 3관 10권을 모두 펼쳐 볼 수 있고, 4관 심리 · 철학 서재(10권 · 준비 중)에서는 만들 책 10권의 소개와 대표 문장을 미리 볼 수 있어요. 외부 요청이나 추적은 전혀 없어요.</p>
+      </section>
+      <section class="hsec">
+        <h3>📚 책장 보기 ↔ 📋 목록 보기</h3>
+        <ul>
+          <li><b>책장 보기</b>: 3단 딥 틸 책장에 꽂힌 10권(심리학 4권 + 철학 6권)의 책등을 눌러 책 소개를 열어요. 제1단은 마음의 작동(꿈의 해석·삶의 의미·심리학의 원리·군중심리), 제2단은 이성과 도덕의 물음(방법서설·실천이성비판·에밀), 제3단은 삶과 자유, 실존의 지혜(인생론·차라투스트라·죽음에 이르는 병)이에요.</li>
+          <li><b>목록 보기</b>: 책 표지와 대표 문장, <b>책 소개 · 관심</b> 버튼을 카드로 모아 봐요.</li>
+          <li>10권 모두 지금은 <b>준비 중</b>이에요 — 개별 책 앱은 아직 만들기 전이에요.</li>
+        </ul>
+      </section>
+      <section class="hsec">
+        <h3>📖 이 책 펼치기</h3>
+        <ul>
+          <li>10권 모두 아직 개별 책 앱을 만들기 전이라 <b>준비 중</b>이에요. 책등을 누르거나 목록 카드의 <b>책 소개 · 관심</b>을 누르면 저자·핵심 질문·왜 읽을 만한지·대표 문장을 미리 볼 수 있어요.</li>
+          <li>책이 완성되면 이 서재에서 바로 펼쳐 볼 수 있어요.</li>
+        </ul>
+      </section>
+      <section class="hsec">
+        <h3>🚪 서재 이동 — 1관 ↔ 2관 ↔ 3관 ↔ 4관</h3>
+        <ul>
+          <li>히어로 아래의 <b>서재 이동 바</b>에서 <b>📚 1관 동양 고전 · 21권</b>을 누르면 1관 동양 고전 서재(<b>../index.html</b>)로, <b>🇰🇷 2관 한국 고전 · 13권</b>을 누르면 2관 한국 고전 서재(<b>../korean/index.html</b>)로, <b>🏛️ 3관 서양 고전 · 10권</b>을 누르면 3관 서양 고전 서재(<b>../western/index.html</b>)로 같은 탭에서 바로 넘어가요.</li>
+          <li>1관·2관·3관 서재 위쪽의 서재 이동 바에서 <b>🧠 4관 심리 · 철학 · 10권 서재로 →</b>를 누르면 이 책장(<b>psych-phil/index.html</b>)으로 돌아와요. 네 서재의 독서 기록은 서로 따로 저장돼요.</li>
+        </ul>
+      </section>
+      <section class="hsec">
+        <h3>☆ 나의 관심 기록</h3>
+        <ul>
+          <li>책마다 <b>★ 관심 책</b>과 <b>기대하는 한 줄</b>을 남길 수 있어요.</li>
+          <li>관심 책에는 책등에 ★가 붙고, 목록 카드에도 ★ 관심 책 표시가 붙어요.</li>
+          <li>이 기록은 이 브라우저에만 저장되고, 1·2·3관 서재의 기록과는 따로예요.</li>
+        </ul>
+      </section>
+      <section class="hsec">
+        <h3>🔍 검색 · 필터 · 오늘의 한 문장</h3>
+        <ul>
+          <li>제목·지은이·핵심 질문·한 구절로 검색하고, <b>마음의 작동 · 이성과 도덕 · 삶과 실존 · ★ 관심 책</b>으로 걸러 봐요.</li>
+          <li><b>오늘의 한 문장</b>은 10권에서 고른 <b>명구 80개</b>(책마다 8개)를 날짜에 따라 매일 다른 문장으로 시작해요.</li>
+          <li><b>다음 문장 →</b>은 80개를 차례로 넘기고, <b>🎲 랜덤</b>은 아무 문장이나 새로 보여 주며, <b>📖 이 책 보기</b>는 그 문장이 나온 책의 소개를 열어요.</li>
+        </ul>
+      </section>
+      <p class="hnote"><b>100% 오프라인</b> — 인터넷 없이 언제나 열려요. 개인정보를 모으거나 밖으로 보내지 않아요.</p>
+      <button class="bigbtn" id="helpClose2" type="button">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ 관심 기록 초기화 확인 ══════════ -->
+<div class="modal" id="resetOv" hidden>
+  <div class="modal-back" data-close="1"></div>
+  <div class="sheet sheet-small" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="bm-scroll">
+      <span class="ov-tag">기록 초기화</span>
+      <h2 id="resetTitle">관심 기록을 모두 지울까요?</h2>
+      <p class="reset-why">★ 관심 책, 기대하는 한 줄 메모가 모두 지워져 처음 상태로 돌아가요.</p>
+      <div class="ov-btns">
+        <button class="bigbtn danger" id="resetYes" type="button">모두 지우기</button>
+        <button class="bigbtn" id="resetNo" type="button">취소</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
