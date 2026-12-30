@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#EFE2C6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15100A" media="(prefers-color-scheme: dark)">
-<title>한국 고전 서재 · 13권 책장</title>
+<title>한국 고전 서재 · 20권 책장</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,9 +16,9 @@
   <header class="hero">
     <img class="hero-img" src="img/hero.jpg" width="800" height="533" alt="한옥 대청 서재 — 소나무가 보이는 창호지 창으로 드는 따뜻한 빛, 원목 책장에 꽂힌 우리 고전, 열린 책과 벼루와 찻잔" decoding="async">
     <div class="hero-txt">
-      <span class="hero-kicker">삼국사기 · 삼국유사 · 징비록 · 난중일기 · 목민심서 · 열하일기 · 북학의 · 격몽요결 · 택리지 · 동의보감 · 토정비결 · 금오신화 · 구운몽</span>
+      <span class="hero-kicker">삼국사기 · 삼국유사 · 징비록 · 난중일기 · 동사강목 · 한중록 · 목민심서 · 열하일기 · 북학의 · 성호사설 · 박지원 한문단편선 · 격몽요결 · 택리지 · 동의보감 · 토정비결 · 금오신화 · 구운몽 · 홍길동전 · 춘향전 · 송강가사</span>
       <h1>한국 고전 서재</h1>
-      <p>책장에 꽂힌 13권의 우리 고전 — 책등을 눌러 펼치고, 읽은 책을 기록하세요</p>
+      <p>책장에 꽂힌 20권의 우리 고전 — 책등을 눌러 펼치고, 읽은 책을 기록하세요</p>
     </div>
     <button class="hero-help" id="btnHelp" type="button" aria-haspopup="dialog" aria-controls="helpOv"><span aria-hidden="true">?</span> 사용설명서</button>
   </header>
@@ -31,7 +31,7 @@
     </a>
     <span class="hall-btn is-cur" aria-current="page">
       <span class="hn-ico" aria-hidden="true">🇰🇷</span>
-      <span class="hn-txt"><b>2관 한국 고전</b><small>13권 · 지금 이 서재</small></span>
+      <span class="hn-txt"><b>2관 한국 고전</b><small>20권 · 지금 이 서재</small></span>
     </span>
     <a class="hall-btn is-link" href="../western/index.html" aria-label="3관 서양 고전 서재 10권으로 이동">
       <span class="hn-ico" aria-hidden="true">🏛️</span>
@@ -44,22 +44,22 @@
   </nav>
 
   <!-- ══════════ 컬렉션 요약 배너 ══════════ -->
-  <section class="stats-banner" aria-label="서재 컬렉션: 13권 · 총 1,236★ 분량 · 100% 오프라인">
-    <div class="stat"><b>13권</b><span>고전 전체</span></div>
-    <div class="stat"><b>1,236★</b><span>총 분량</span></div>
+  <section class="stats-banner" aria-label="서재 컬렉션: 20권 · 총 1,572★ 분량 · 100% 오프라인">
+    <div class="stat"><b>20권</b><span>고전 전체</span></div>
+    <div class="stat"><b>1,572★</b><span>총 분량</span></div>
     <div class="stat"><b>100%</b><span>오프라인</span></div>
   </section>
 
   <!-- ══════════ 나의 독서 현황 ══════════ -->
   <section class="progress-card" aria-label="나의 독서 현황">
-    <p class="prog-text" id="progText">총 13권 · 완독 0권 · 읽는 중 0권 · 즐겨찾기 0권</p>
-    <div class="prog-track" id="progTrack" role="progressbar" aria-label="완독 진행률" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0"><i id="progFill"></i></div>
+    <p class="prog-text" id="progText">총 20권 · 완독 0권 · 읽는 중 0권 · 즐겨찾기 0권</p>
+    <div class="prog-track" id="progTrack" role="progressbar" aria-label="완독 진행률" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><i id="progFill"></i></div>
   </section>
 
   <!-- ══════════ 오늘의 한 문장 ══════════ -->
   <section class="quote-card" aria-labelledby="quoteTag">
     <span class="quote-mark" aria-hidden="true">“</span>
-    <div class="quote-top"><span class="quote-tag" id="quoteTag">오늘의 한 문장</span><span class="quote-count" id="quoteCount" aria-label="130개 명구 중 현재 순번">1 / 130</span></div>
+    <div class="quote-top"><span class="quote-tag" id="quoteTag">오늘의 한 문장</span><span class="quote-count" id="quoteCount" aria-label="200개 명구 중 현재 순번">1 / 200</span></div>
     <p class="quote-hanja" id="quoteHanja" lang="zh-Hant"></p>
     <blockquote class="quote-text" id="quoteText"></blockquote>
     <p class="quote-src" id="quoteSrc"></p>
@@ -82,11 +82,11 @@
       <button id="searchClear" type="button" class="search-clear" aria-label="검색어 지우기" hidden>✕</button>
     </div>
     <div class="pills" id="filterPills" role="tablist" aria-label="책 갈래 필터">
-      <button type="button" role="tab" data-filter="all" class="on" aria-selected="true">전체 13</button>
-      <button type="button" role="tab" data-filter="history" aria-selected="false">역사와 신화 4</button>
-      <button type="button" role="tab" data-filter="silhak" aria-selected="false">실학과 개혁 3</button>
+      <button type="button" role="tab" data-filter="all" class="on" aria-selected="true">전체 20</button>
+      <button type="button" role="tab" data-filter="history" aria-selected="false">역사와 신화 6</button>
+      <button type="button" role="tab" data-filter="silhak" aria-selected="false">실학과 개혁 5</button>
       <button type="button" role="tab" data-filter="life" aria-selected="false">배움과 삶터 4</button>
-      <button type="button" role="tab" data-filter="novel" aria-selected="false">소설과 꿈 2</button>
+      <button type="button" role="tab" data-filter="novel" aria-selected="false">소설·꿈·시가 5</button>
       <button type="button" role="tab" data-filter="reading" aria-selected="false">읽는 중</button>
       <button type="button" role="tab" data-filter="done" aria-selected="false">완독</button>
       <button type="button" role="tab" data-filter="fav" aria-selected="false">★ 즐겨찾기</button>
@@ -95,13 +95,13 @@
 
   <p class="result-note" id="resultNote" aria-live="polite" hidden></p>
 
-  <!-- ══════════ 책장 보기: 4단 호두나무 책장 (4 + 3 + 4 + 2) ══════════ -->
+  <!-- ══════════ 책장 보기: 4단 호두나무 책장 (6 + 5 + 4 + 5) ══════════ -->
   <section id="shelfView" class="shelf-view" aria-label="서재 책장">
     <section class="tier" data-shelf="1" aria-labelledby="tier1Title">
       <div class="tier-plaque">
         <span class="tier-no">제1단</span>
         <h2 id="tier1Title">역사와 신화 · 전란의 기록</h2>
-        <span class="tier-count">4권</span>
+        <span class="tier-count">6권</span>
       </div>
       <div class="shelf-wood">
         <div class="spines" role="group" aria-label="역사와 신화 · 전란의 기록">
@@ -141,6 +141,24 @@
           <span class="sp-ribbon" aria-hidden="true"></span>
           <span class="sp-seal" aria-hidden="true">完</span>
         </button>
+        <button type="button" class="spine sp-dongsa sp-long" data-book="dongsa" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="동사강목 · 우리 역사의 뿌리를 바로 세우다 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🗺️</span>
+          <span class="sp-name">동사강목</span>
+          <span class="sp-hanja" lang="zh-Hant">東史綱目</span>
+          <span class="sp-star" aria-hidden="true">48★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">完</span>
+        </button>
+        <button type="button" class="spine sp-hanjungnok" data-book="hanjungnok" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="한중록 · 궁중의 비극과 인내의 기록 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">📜</span>
+          <span class="sp-name">한중록</span>
+          <span class="sp-hanja" lang="zh-Hant">恨中錄</span>
+          <span class="sp-star" aria-hidden="true">48★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">完</span>
+        </button>
         </div>
         <div class="plank" aria-hidden="true"></div>
       </div>
@@ -149,7 +167,7 @@
       <div class="tier-plaque">
         <span class="tier-no">제2단</span>
         <h2 id="tier2Title">실학과 개혁</h2>
-        <span class="tier-count">3권</span>
+        <span class="tier-count">5권</span>
       </div>
       <div class="shelf-wood">
         <div class="spines" role="group" aria-label="실학과 개혁">
@@ -175,6 +193,24 @@
           <span class="sp-emoji" aria-hidden="true">🔥</span>
           <span class="sp-name">북학의</span>
           <span class="sp-hanja" lang="zh-Hant">北學議</span>
+          <span class="sp-star" aria-hidden="true">48★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">完</span>
+        </button>
+        <button type="button" class="spine sp-seongho sp-long" data-book="seongho" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="성호사설 · 세상을 꿰뚫는 실학자의 눈 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🔭</span>
+          <span class="sp-name">성호사설</span>
+          <span class="sp-hanja" lang="zh-Hant">星湖僿說</span>
+          <span class="sp-star" aria-hidden="true">48★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">完</span>
+        </button>
+        <button type="button" class="spine sp-parkjiwon sp-long sp-xlong" data-book="parkjiwon" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="박지원 한문단편선 · 허생과 양반, 시대를 꼬집다 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🎭</span>
+          <span class="sp-name">박지원 <br>한문단편선</span>
+          <span class="sp-hanja" lang="zh-Hant">朴趾源漢文短篇選</span>
           <span class="sp-star" aria-hidden="true">48★</span>
           <span class="sp-fav" aria-hidden="true">★</span>
           <span class="sp-ribbon" aria-hidden="true"></span>
@@ -235,11 +271,11 @@
     <section class="tier" data-shelf="4" aria-labelledby="tier4Title">
       <div class="tier-plaque">
         <span class="tier-no">제4단</span>
-        <h2 id="tier4Title">소설과 꿈</h2>
-        <span class="tier-count">2권</span>
+        <h2 id="tier4Title">소설·꿈·시가</h2>
+        <span class="tier-count">5권</span>
       </div>
       <div class="shelf-wood">
-        <div class="spines" role="group" aria-label="소설과 꿈">
+        <div class="spines" role="group" aria-label="소설·꿈·시가">
         <button type="button" class="spine sp-geumosinhwa sp-long" data-book="geumosinhwa" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="금오신화 · 등불 아래 피어난 최초의 한문소설 — 책 정보 열기">
           <span class="sp-emoji" aria-hidden="true">🕯️</span>
           <span class="sp-name">금오신화</span>
@@ -258,14 +294,41 @@
           <span class="sp-ribbon" aria-hidden="true"></span>
           <span class="sp-seal" aria-hidden="true">完</span>
         </button>
+        <button type="button" class="spine sp-honggildong sp-long" data-book="honggildong" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="홍길동전 · 정의와 자유를 향한 모험 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🏹</span>
+          <span class="sp-name">홍길동전</span>
+          <span class="sp-hanja" lang="zh-Hant">洪吉童傳</span>
+          <span class="sp-star" aria-hidden="true">48★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">完</span>
+        </button>
+        <button type="button" class="spine sp-chunhyang" data-book="chunhyang" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="춘향전 · 신의와 해학의 소리 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🌸</span>
+          <span class="sp-name">춘향전</span>
+          <span class="sp-hanja" lang="zh-Hant">春香傳</span>
+          <span class="sp-star" aria-hidden="true">48★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">完</span>
+        </button>
+        <button type="button" class="spine sp-songgang sp-long" data-book="songgang" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="송강가사 · 자연과 충정의 우리말 노래 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🎵</span>
+          <span class="sp-name">송강가사</span>
+          <span class="sp-hanja" lang="zh-Hant">松江歌辭</span>
+          <span class="sp-star" aria-hidden="true">48★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">完</span>
+        </button>
         </div>
         <div class="plank" aria-hidden="true"></div>
       </div>
     </section>
   </section>
 
-  <!-- ══════════ 목록 보기: 13권 카드 ══════════ -->
-  <section id="listView" class="list-view" aria-label="한국 고전 13권 목록" hidden>
+  <!-- ══════════ 목록 보기: 20권 카드 ══════════ -->
+  <section id="listView" class="list-view" aria-label="한국 고전 20권 목록" hidden>
       <article class="book-card" data-book="samguksagi" data-cat="history">
         <div class="bc-cover cov-samguksagi" aria-hidden="true"><span class="bc-em">🏯</span><span class="bc-hj" lang="zh-Hant">三國史記</span></div>
         <div class="bc-main">
@@ -322,6 +385,34 @@
           <a class="bc-open" href="./books/nanjung/index.html">📖 펼치기</a>
         </div>
       </article>
+      <article class="book-card" data-book="dongsa" data-cat="history">
+        <div class="bc-cover cov-dongsa" aria-hidden="true"><span class="bc-em">🗺️</span><span class="bc-hj" lang="zh-Hant">東史綱目</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">동사강목 <span>· 우리 역사의 뿌리를 바로 세우다</span></h3>
+          <p class="bc-meta">안정복 (순암) · 조선 정조 때 · 1778년 완성</p>
+          <p class="bc-quote">“단군이 처음 나라를 세우고 기자가 문물을 처음 일으켰으니 각기 천여 년이었다.”</p>
+          <p class="bc-scope">전 16편 완판 · 3부 16편 · 48★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="dongsa">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/dongsa/index.html">📖 펼치기</a>
+        </div>
+      </article>
+      <article class="book-card" data-book="hanjungnok" data-cat="history">
+        <div class="bc-cover cov-hanjungnok" aria-hidden="true"><span class="bc-em">📜</span><span class="bc-hj" lang="zh-Hant">恨中錄</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">한중록 <span>· 궁중의 비극과 인내의 기록</span></h3>
+          <p class="bc-meta">혜경궁 홍씨 · 조선 정조~순조 때 · 1795~1805년</p>
+          <p class="bc-quote">“회갑을 맞은 해, 나는 붓을 들어 한평생을 적기 시작하였다.”</p>
+          <p class="bc-scope">네 기록 완판 · 3부 16편 · 48★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="hanjungnok">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/hanjungnok/index.html">📖 펼치기</a>
+        </div>
+      </article>
       <article class="book-card" data-book="mokmin" data-cat="silhak">
         <div class="bc-cover cov-mokmin" aria-hidden="true"><span class="bc-em">⚖️</span><span class="bc-hj" lang="zh-Hant">牧民心書</span></div>
         <div class="bc-main">
@@ -362,6 +453,34 @@
         <div class="bc-actions">
           <button type="button" class="bc-detail" data-act="detail" data-book="bukhagui">책 정보 · 감상</button>
           <a class="bc-open" href="./books/bukhagui/index.html">📖 펼치기</a>
+        </div>
+      </article>
+      <article class="book-card" data-book="seongho" data-cat="silhak">
+        <div class="bc-cover cov-seongho" aria-hidden="true"><span class="bc-em">🔭</span><span class="bc-hj" lang="zh-Hant">星湖僿說</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">성호사설 <span>· 세상을 꿰뚫는 실학자의 눈</span></h3>
+          <p class="bc-meta">이익 (성호) · 조선 영조 때 · 1760년경 정리</p>
+          <p class="bc-quote">“지구가 둥글고 달보다 크며 해보다 작다.”</p>
+          <p class="bc-scope">오문 16편 완판 · 16편 · 48★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="seongho">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/seongho/index.html">📖 펼치기</a>
+        </div>
+      </article>
+      <article class="book-card" data-book="parkjiwon" data-cat="silhak">
+        <div class="bc-cover cov-parkjiwon" aria-hidden="true"><span class="bc-em">🎭</span><span class="bc-hj" lang="zh-Hant">朴趾源漢文短篇選</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">박지원 한문단편선 <span>· 허생과 양반, 시대를 꼬집다</span></h3>
+          <p class="bc-meta">박지원 (연암) · 조선 정조 때 · 1770~1800년경</p>
+          <p class="bc-quote">“양반 양반 하더니 그 양반이란 것은 결국 한 푼 값어치도 못 하는 것이 아니겠어요.”</p>
+          <p class="bc-scope">전 16편 완판 · 3부 16편 · 48★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="parkjiwon">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/parkjiwon/index.html">📖 펼치기</a>
         </div>
       </article>
       <article class="book-card" data-book="gyeokmong" data-cat="life">
@@ -448,6 +567,48 @@
           <a class="bc-open" href="./books/guunmong/index.html">📖 펼치기</a>
         </div>
       </article>
+      <article class="book-card" data-book="honggildong" data-cat="novel">
+        <div class="bc-cover cov-honggildong" aria-hidden="true"><span class="bc-em">🏹</span><span class="bc-hj" lang="zh-Hant">洪吉童傳</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">홍길동전 <span>· 정의와 자유를 향한 모험</span></h3>
+          <p class="bc-meta">허균 · 조선 광해군 때 · 17세기 초</p>
+          <p class="bc-quote">“평생 서러운 바는, 아버지를 아버지라 못 하고 형을 형이라 못 하오니 어찌 사람이라 하오리까.”</p>
+          <p class="bc-scope">전 16편 완판 · 3부 16편 · 48★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="honggildong">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/honggildong/index.html">📖 펼치기</a>
+        </div>
+      </article>
+      <article class="book-card" data-book="chunhyang" data-cat="novel">
+        <div class="bc-cover cov-chunhyang" aria-hidden="true"><span class="bc-em">🌸</span><span class="bc-hj" lang="zh-Hant">春香傳</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">춘향전 <span>· 신의와 해학의 소리</span></h3>
+          <p class="bc-meta">작자 미상 · 조선 후기 · 19세기 완판본</p>
+          <p class="bc-quote">“충신은 불사이군이요 열녀는 불경이부절이라.”</p>
+          <p class="bc-scope">전 16편 완판 · 3부 16편 · 48★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="chunhyang">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/chunhyang/index.html">📖 펼치기</a>
+        </div>
+      </article>
+      <article class="book-card" data-book="songgang" data-cat="novel">
+        <div class="bc-cover cov-songgang" aria-hidden="true"><span class="bc-em">🎵</span><span class="bc-hj" lang="zh-Hant">松江歌辭</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">송강가사 <span>· 자연과 충정의 우리말 노래</span></h3>
+          <p class="bc-meta">정철 (송강) · 조선 선조 때 · 16세기 후반</p>
+          <p class="bc-quote">“이 몸 삼기실 제 님을 조차 삼기시니, 한생 연분이며 하늘 모를 일이런가.”</p>
+          <p class="bc-scope">전 16편 완판 · 3부 16편 · 48★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="songgang">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/songgang/index.html">📖 펼치기</a>
+        </div>
+      </article>
   </section>
 
   <!-- ══════════ 검색 결과 없음 ══════════ -->
@@ -482,7 +643,7 @@
       <p class="bm-src" id="bmQuoteSrc"></p>
       <p class="bm-desc" id="bmDesc"></p>
 
-      <!-- 열기 버튼: 13권 모두 HTML 원본에 정적으로 적어 둔 링크 (동적 링크는 앱 WebView에서 동작하지 않음) -->
+      <!-- 열기 버튼: 20권 모두 HTML 원본에 정적으로 적어 둔 링크 (동적 링크는 앱 WebView에서 동작하지 않음) -->
       <div class="open-slots">
         <div class="open-slot" data-book="samguksagi" hidden>
           <a class="open-main" href="./books/samguksagi/index.html">📖 이 책 펼치기</a>
@@ -508,6 +669,18 @@
             <button type="button" class="copy-btn" data-copy="./books/nanjung/index.html">🔗 주소 보기</button>
           </div>
         </div>
+        <div class="open-slot" data-book="dongsa" hidden>
+          <a class="open-main" href="./books/dongsa/index.html">📖 이 책 펼치기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/dongsa/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
+        <div class="open-slot" data-book="hanjungnok" hidden>
+          <a class="open-main" href="./books/hanjungnok/index.html">📖 이 책 펼치기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/hanjungnok/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
         <div class="open-slot" data-book="mokmin" hidden>
           <a class="open-main" href="./books/mokmin/index.html">📖 이 책 펼치기</a>
           <div class="open-alt-row">
@@ -524,6 +697,18 @@
           <a class="open-main" href="./books/bukhagui/index.html">📖 이 책 펼치기</a>
           <div class="open-alt-row">
             <button type="button" class="copy-btn" data-copy="./books/bukhagui/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
+        <div class="open-slot" data-book="seongho" hidden>
+          <a class="open-main" href="./books/seongho/index.html">📖 이 책 펼치기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/seongho/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
+        <div class="open-slot" data-book="parkjiwon" hidden>
+          <a class="open-main" href="./books/parkjiwon/index.html">📖 이 책 펼치기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/parkjiwon/index.html">🔗 주소 보기</button>
           </div>
         </div>
         <div class="open-slot" data-book="gyeokmong" hidden>
@@ -560,6 +745,24 @@
           <a class="open-main" href="./books/guunmong/index.html">📖 이 책 펼치기</a>
           <div class="open-alt-row">
             <button type="button" class="copy-btn" data-copy="./books/guunmong/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
+        <div class="open-slot" data-book="honggildong" hidden>
+          <a class="open-main" href="./books/honggildong/index.html">📖 이 책 펼치기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/honggildong/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
+        <div class="open-slot" data-book="chunhyang" hidden>
+          <a class="open-main" href="./books/chunhyang/index.html">📖 이 책 펼치기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/chunhyang/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
+        <div class="open-slot" data-book="songgang" hidden>
+          <a class="open-main" href="./books/songgang/index.html">📖 이 책 펼치기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/songgang/index.html">🔗 주소 보기</button>
           </div>
         </div>
       </div>
@@ -601,19 +804,19 @@
       <h2 id="helpTitle">📖 한국 고전 서재 사용설명서 <small>독립 웹판</small></h2>
       <section class="hsec">
         <h3>🌐 독립 웹판 — 100% 오프라인</h3>
-        <p>이 책장은 <b>독립 웹판</b>이에요. 인터넷 연결 없이 로컬 브라우저에서 <b>100% 오프라인</b>으로 열리고, 이 폴더를 그대로 GitHub Pages·Netlify·Vercel에 올리면 웹 주소로도 1관 21권, 2관 13권, 3관 10권을 모두 펼쳐 볼 수 있고, 4관 심리 · 철학 서재(10권 · 준비 중)에서는 만들 책 10권의 소개와 대표 문장을 미리 볼 수 있어요. 외부 요청이나 추적은 전혀 없어요.</p>
+        <p>이 책장은 <b>독립 웹판</b>이에요. 인터넷 연결 없이 로컬 브라우저에서 <b>100% 오프라인</b>으로 열리고, 이 폴더를 그대로 GitHub Pages·Netlify·Vercel에 올리면 웹 주소로도 1관 21권, 2관 20권, 3관 10권을 모두 펼쳐 볼 수 있고, 4관 심리 · 철학 서재(10권 · 준비 중)에서는 만들 책 10권의 소개와 대표 문장을 미리 볼 수 있어요. 외부 요청이나 추적은 전혀 없어요.</p>
       </section>
       <section class="hsec">
         <h3>📚 책장 보기 ↔ 📋 목록 보기</h3>
         <ul>
-          <li><b>책장 보기</b>: 4단 원목 책장에 꽂힌 13권(총 1,236★ 분량)의 책등을 눌러 책 정보를 열어요. 제1단은 역사와 신화와 전란의 기록(삼국사기·삼국유사·징비록·난중일기), 제2단은 실학과 개혁(목민심서·열하일기·북학의), 제3단은 배움과 삶터와 양생(격몽요결·택리지·동의보감·토정비결), 제4단은 소설과 꿈(금오신화·구운몽)이에요.</li>
+          <li><b>책장 보기</b>: 4단 원목 책장에 꽂힌 20권(총 1,572★ 분량)의 책등을 눌러 책 정보를 열어요. 제1단은 역사와 신화와 전란의 기록(삼국사기·삼국유사·징비록·난중일기·동사강목·한중록), 제2단은 실학과 개혁(목민심서·열하일기·북학의·성호사설·박지원 한문단편선), 제3단은 배움과 삶터와 양생(격몽요결·택리지·동의보감·토정비결), 제4단은 소설·꿈·시가(금오신화·구운몽·홍길동전·춘향전·송강가사)이에요.</li>
           <li><b>목록 보기</b>: 책 표지와 한 줄 소개, <b>📖 펼치기</b> 버튼을 카드로 모아 봐요.</li>
         </ul>
       </section>
       <section class="hsec">
         <h3>📖 이 책 펼치기</h3>
         <ul>
-          <li>책 정보 창의 <b>📖 이 책 펼치기</b>와 목록 카드의 <b>📖 펼치기</b>는 13권 모두 이 폴더 안의 책 페이지(<b>books/책이름/index.html</b>)로 바로 이어져요. 같은 탭에서 열려서 휴대폰·컴퓨터 어디서든 매끄러워요.</li>
+          <li>책 정보 창의 <b>📖 이 책 펼치기</b>와 목록 카드의 <b>📖 펼치기</b>는 20권 모두 이 폴더 안의 책 페이지(<b>books/책이름/index.html</b>)로 바로 이어져요. 같은 탭에서 열려서 휴대폰·컴퓨터 어디서든 매끄러워요.</li>
           <li>책 안에서는 오른쪽 위의 <b>📚 2관 서재로</b> 버튼을 누르면 언제든 이 한국 고전 서재로 돌아올 수 있어요.</li>
           <li><b>🔗 주소 보기</b>를 누르면 그 책의 상대 주소(<b>books/책이름/index.html</b>)가 나와요. 길게 눌러 복사할 수 있어요.</li>
         </ul>
@@ -622,7 +825,7 @@
         <h3>🚪 서재 이동 — 1관 ↔ 2관 ↔ 3관 ↔ 4관</h3>
         <ul>
           <li>히어로 아래의 <b>서재 이동 바</b>에서 <b>📚 1관 동양 고전 · 21권 서재로 →</b>를 누르면 같은 탭에서 1관 동양 고전 서재(<b>../index.html</b>)로, <b>🏛️ 3관 서양 고전 · 10권 서재로 →</b>를 누르면 3관 서양 고전 서재(<b>../western/index.html</b>)로, <b>🧠 4관 심리 · 철학 · 10권 서재로 →</b>를 누르면 4관 심리 · 철학 서재(<b>../psych-phil/index.html</b>)로 바로 넘어가요.</li>
-          <li>1관·3관·4관 서재 위쪽의 <b>🇰🇷 2관 한국 고전 · 13권 서재로 →</b>를 누르면 이 책장(<b>korean/index.html</b>)으로 돌아와요. 네 서재의 독서 기록은 서로 따로 저장돼요.</li>
+          <li>1관·3관·4관 서재 위쪽의 <b>🇰🇷 2관 한국 고전 · 20권 서재로 →</b>를 누르면 이 책장(<b>korean/index.html</b>)으로 돌아와요. 네 서재의 독서 기록은 서로 따로 저장돼요.</li>
         </ul>
       </section>
       <section class="hsec">
@@ -636,9 +839,9 @@
       <section class="hsec">
         <h3>🔍 검색 · 필터 · 오늘의 한 문장</h3>
         <ul>
-          <li>제목·지은이·한 구절로 검색하고, <b>역사와 신화 · 실학과 개혁 · 배움과 삶터 · 소설과 꿈 · 읽는 중 · 완독 · ★ 즐겨찾기</b>로 걸러 봐요.</li>
-          <li><b>오늘의 한 문장</b>은 13권 우리 고전에서 고른 <b>명구 130개</b>(책마다 10개)를 날짜에 따라 매일 다른 문장으로 시작해요.</li>
-          <li><b>다음 문장 →</b>은 130개를 차례로 넘기고, <b>🎲 랜덤</b>은 아무 문장이나 새로 보여 주며, <b>📖 이 책 보기</b>는 그 문장이 나온 책의 정보를 열어요.</li>
+          <li>제목·지은이·한 구절로 검색하고, <b>역사와 신화 · 실학과 개혁 · 배움과 삶터 · 소설·꿈·시가 · 읽는 중 · 완독 · ★ 즐겨찾기</b>로 걸러 봐요.</li>
+          <li><b>오늘의 한 문장</b>은 20권 우리 고전에서 고른 <b>명구 200개</b>(책마다 10개)를 날짜에 따라 매일 다른 문장으로 시작해요.</li>
+          <li><b>다음 문장 →</b>은 200개를 차례로 넘기고, <b>🎲 랜덤</b>은 아무 문장이나 새로 보여 주며, <b>📖 이 책 보기</b>는 그 문장이 나온 책의 정보를 열어요.</li>
         </ul>
       </section>
       <p class="hnote"><b>100% 오프라인</b> — 인터넷 없이 언제나 열려요. 개인정보를 모으거나 밖으로 보내지 않아요.</p>

@@ -1,15 +1,16 @@
 /*
-  A look of its own — 한국 고전 서재 · 13권 책장 (독립 웹판 · standalone web)
+  A look of its own — 한국 고전 서재 · 20권 책장 (독립 웹판 · standalone web)
 
   A sibling study to 1관 동양 고전 서재 — the same hanok reading room at a different hour:
   a warm hanji wall (#EFE2C6) with Korean ink-and-wash (수묵담채) hero, a four-tier walnut shelf
-  holding thirteen thread-bound classics in their own traditional spine colors (bronze, pine jade,
+  holding twenty thread-bound classics in their own traditional spine colors (bronze, pine jade,
   lacquer crimson, sea teal, indigo, roasted amber, plum, moss, umber, herb green, night violet,
-  candle plum, cloud blue). A small two-hall doorway bar under the hero walks between
-  1관 (동양 고전 21권) and 2관 (한국 고전 13권).
-  Layout: four real shelf tiers (4 + 3 + 4 + 2); upright spines with vertical titles, hanja strip,
+  candle plum, cloud blue, antique gold, court plum, celadon teal, wine, pine, rose and indigo blue).
+  A 2×2 doorway bar under the hero walks between 1관 (동양 고전 21권), 2관 (한국 고전 20권),
+  3관 (서양 고전 10권) and 4관 (심리 · 철학 10권).
+  Layout: four real shelf tiers (6 + 5 + 4 + 5); upright spines with vertical titles, hanja strip,
   star count, red ribbon for 읽는 중, gold 完 seal for 완독, ★ for 즐겨찾기. List view lays the
-  same thirteen books out as reading cards.
+  same twenty books out as reading cards.
   Dark mode: the same study at night — deep walnut (#15100A) with a soft amber lantern glow.
 */
 
@@ -79,7 +80,7 @@
   }
 }
 
-/* ==== 열세 권 책등 색 (spine + cover) — 한국 고전의 결 ==== */
+/* ==== 스무 권 책등 색 (spine + cover) — 한국 고전의 결 ==== */
 .sp-samguksagi, .cov-samguksagi { --sa: #7A4A2A; --sb: #5A331B; --sc: #3A1F0F; --sac: #F4D07C; }
 .sp-donguibogam, .cov-donguibogam { --sa: #3F6B3A; --sb: #2C4E28; --sc: #1B3218; --sac: #F2D591; }
 .sp-tojeong, .cov-tojeong { --sa: #4A3E7A; --sb: #322A57; --sc: #1D1836; --sac: #F0D48A; }
@@ -93,6 +94,15 @@
 .sp-bukhagui, .cov-bukhagui { --sa: #5C3A78; --sb: #412856; --sc: #291838; --sac: #F0D48A; }
 .sp-gyeokmong, .cov-gyeokmong { --sa: #4D6A2E; --sb: #364E1F; --sc: #213212; --sac: #F2D591; }
 .sp-taekriji, .cov-taekriji { --sa: #6A4B2A; --sb: #4C341C; --sc: #2E1F10; --sac: #EFCF8C; }
+/* ==== 새 여섯 권 책등 색 (19권 책장 2026-12-31 추가) ==== */
+.sp-dongsa, .cov-dongsa { --sa: #6F5A28; --sb: #51401B; --sc: #302610; --sac: #F2D591; }
+.sp-hanjungnok, .cov-hanjungnok { --sa: #6A3F5C; --sb: #4B2A41; --sc: #2C1726; --sac: #F4D07C; }
+.sp-seongho, .cov-seongho { --sa: #2F6A64; --sb: #204B46; --sc: #12302C; --sac: #F2D591; }
+.sp-parkjiwon, .cov-parkjiwon { --sa: #7A3A36; --sb: #572521; --sc: #34130F; --sac: #F4D07C; }
+.sp-honggildong, .cov-honggildong { --sa: #35694A; --sb: #234B33; --sc: #122E1E; --sac: #F2D591; }
+.sp-chunhyang, .cov-chunhyang { --sa: #8A3A52; --sb: #63273A; --sc: #3C1523; --sac: #F4D07C; }
+/* ==== 송강가사 책등 색 (20권 책장 2026-12-31 추가) ==== */
+.sp-songgang, .cov-songgang { --sa: #2F4E7A; --sb: #20365A; --sc: #111F38; --sac: #F4D07C; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -309,7 +319,7 @@ a.hall-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(20, 10,
 .pills button.on { background: linear-gradient(180deg, #8A5A26, #5A3713); color: #FDF2D8; border-color: transparent; box-shadow: 0 2px 0 rgba(20, 10, 4, 0.32); }
 .result-note { margin: 10px 2px 0; font-size: 13px; font-weight: 700; color: var(--muted); }
 
-/* ==== 책장 보기: 4단 호두나무 책장 (4 + 3 + 4 + 2) ==== */
+/* ==== 책장 보기: 4단 호두나무 책장 (6 + 5 + 4 + 5) ==== */
 .shelf-view { display: flex; flex-direction: column; gap: 20px; margin-top: 12px; }
 .tier { display: flex; flex-direction: column; gap: 9px; }
 .tier-plaque {
@@ -357,6 +367,12 @@ a.hall-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(20, 10,
 .tier[data-shelf="4"] .spine { max-width: 150px; }
 .tier[data-shelf="4"] .sp-long .sp-name { font-size: 19px; letter-spacing: 0.14em; }
 .tier[data-shelf="4"] .sp-long { gap: 6px; }
+
+/* 9글자 책등 이름 '박지원 한문단편선' — 세로 두 줄(오른쪽 '박지원', 왼쪽 '한문단편선')로 나눠 넣는다 */
+.tier[data-shelf="2"] .sp-xlong { gap: 3px; }
+.tier[data-shelf="2"] .sp-xlong .sp-name { font-size: 13px; line-height: 1.05; letter-spacing: 0; }
+.tier[data-shelf="2"] .sp-xlong .sp-hanja { font-size: 9px; padding: 3px 2px; letter-spacing: 0; }
+.tier[data-shelf="2"] .sp-xlong .sp-emoji { font-size: 17px; }
 
 /* ==== 책등 (spine) ==== */
 .spine {
