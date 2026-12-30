@@ -20,7 +20,7 @@
   QUIZ.forEach(function (q) { QUIZ_BY[q.id] = q; });
   BADGES.forEach(function (b) { BADGE_BY[b.id] = b; });
 
-  var SCENE_ALT = {"E01":"에게해를 내려다보는 니코폴리스의 대리석 강의실, 원형으로 앉은 젊은 제자들 앞에서 두 손바닥을 펴 보이는 회색 수염의 스토아 철학자, 아침 햇살과 열주 — 통제할 수 있는 것과 없는 것","E02":"바람 부는 그리스 항구, 돛을 내린 배와 출렁이는 푸른 바다, 나룻터에 선 철학자와 초조한 젊은이, 하늘에는 빠른 구름 — 되어 가는 대로","E03":"시장 골목을 걷는 두 사람의 스토아 철학자와 제자, 뒤에서 수군대는 사람들의 그림자와 저울이 걸린 노점, 대리석 담장과 포도 넝쿨 — 남의 시선이라는 저울","E04":"광장을 지나는 장군의 개선 행렬과 깃발, 그 모습을 멀리서 바라보며 붉은 도기 잔을 든 철학자, 체육장 마당의 젊은이들 — 이길 수 있는 싸움","E05":"밤의 에게해가 내려다보이는 대리석 테라스, 등불 곁에 서로 마주 앉은 철학자와 로마 귀족, 먼 항구의 불빛과 별이 뜬 바다 — 아무것에도 기대지 않는 자유","E06":"그리스 시장의 노점, 빵과 과일과 비단, 향기를 맡으며 서 있는 젊은 제자와 잔을 든 철학자, 밤의 등불과 창가 — 욕망과 회피","E07":"부엌 바닥에 흩어진 테라코타 항아리 조각, 조각을 줍는 철학자와 슬픈 표정의 젊은이, 저녁 식탁과 따뜻한 램프 빛, 창밖의 올리브 나무 — 항아리도 사람도 있는 그대로","E08":"촛불이 흔들리는 저녁 강의실, 빈 의자 하나와 그 위에 놓인 월계관, 조용히 앉아 있는 제자들, 창밖으로 보이는 별과 밤의 바다 — 날 괴롭히는 것은 생각","E09":"손잡이가 두 개 달린 큰 테라코타 항아리를 양손으로 들어 보이는 철학자, 마주 앉은 젊은이와 광장의 형제, 올리브 가지와 돌 담장 — 모든 일에는 두 손잡이가 있다","E10":"시장의 과일과 빵이 가득한 노점 앞에서 멈춰 선 젊은이와 손을 내미는 철학자, 멀리 지는 해와 긴 그림자, 등불이 켜지는 저녁 — 한 박자의 절제","E11":"광장에서 언성을 높이는 사람과 주먹을 쥔 젊은이, 그 팔을 붙잡는 침착한 철학자, 구경꾼들과 대리석 기둥 사이로 쏟아지는 햇살 — 화내기 전에 먼저 묻는 것","E12":"고대 그리스 야외 극장, 가면을 쓴 배우들과 무대 위의 주인공, 관객석 뒤편에서 무대를 바라보는 철학자, 붉은 테라코타 지붕과 푸른 하늘 — 주어진 배역을 연기하는 법","E13":"잔잔한 에게해의 해변, 작은 배를 타고 떠나는 손님과 그를 배웅하는 철학자, 모래 위에 놓인 등불과 빈 자리, 석양에 물든 바다 — 잃은 것이 아니라 돌려준 것","E14":"긴 나무 식탁이 놓인 그리스 잔치, 접시가 손에서 손으로 돌고 있는 순간, 차례를 기다리며 잔을 든 철학자와 너그러이 웃는 손님들, 등불과 포도주 항아리 — 잔치에서 접시가 돌아올 때","E15":"한옥이 아니라 그리스 석조 집의 작은 마당, 아버지와 아들과 형제가 둘러앉은 식탁, 이웃과 마주 보는 골목 어귀, 올리브 나무 그늘과 따뜻한 오후 빛 — 관계가 정하는 의무","E16":"밤의 에게해를 등지고 촛불 하나만 켜진 대리석 강의실, 하늘을 올려다보며 시를 읊는 철학자와 젊은 제자들, 창밖 가득한 별과 잔잔한 바다, 등불의 따뜻한 빛 — 운명을 따르는 자유"};
+  var SCENE_ALT = {"E01":"에게해를 내려다보는 니코폴리스의 대리석 강의실, 원형으로 앉은 젊은 제자들 앞에서 두 손바닥을 펴 보이는 회색 수염의 스토아 철학자, 아침 햇살과 열주 — 통제할 수 있는 것과 없는 것","E02":"바람 부는 그리스 항구, 돛을 내린 배와 출렁이는 푸른 바다, 나룻터에 선 철학자와 초조한 젊은이, 하늘에는 빠른 구름 — 되어 가는 대로","E03":"시장 골목을 걷는 두 사람의 스토아 철학자와 제자, 뒤에서 수군대는 사람들의 그림자와 저울이 걸린 노점, 대리석 담장과 포도 넝쿨 — 남의 시선이라는 저울","E04":"광장을 지나는 장군의 개선 행렬과 깃발, 그 모습을 멀리서 바라보며 붉은 도기 잔을 든 철학자, 체육장 마당의 젊은이들 — 이길 수 있는 싸움","E05":"밤의 에게해가 내려다보이는 대리석 테라스, 등불 곁에 서로 마주 앉은 철학자와 로마 귀족, 먼 항구의 불빛과 별이 뜬 바다 — 아무것에도 기대지 않는 자유","E06":"그리스 시장의 노점, 빵과 과일과 비단, 향기를 맡으며 서 있는 젊은 제자와 잔을 든 철학자, 밤의 등불과 창가 — 욕망과 회피","E07":"부엌 바닥에 흩어진 테라코타 항아리 조각, 조각을 줍는 철학자와 슬픈 표정의 젊은이, 저녁 식탁과 따뜻한 램프 빛, 창밖의 올리브 나무 — 항아리도 사람도 있는 그대로","E08":"촛불이 흔들리는 저녁 강의실, 빈 의자 하나와 그 위에 놓인 월계관, 조용히 앉아 있는 제자들, 창밖으로 보이는 별과 밤의 바다 — 날 괴롭히는 것은 생각","E09":"손잡이가 두 개 달린 큰 테라코타 항아리를 양손으로 들어 보이는 철학자, 마주 앉은 젊은이와 광장의 형제, 올리브 가지와 돌 담장 — 모든 일에는 두 손잡이가 있다","E10":"시장의 과일과 빵이 가득한 노점 앞에서 멈춰 선 젊은이와 손을 내미는 철학자, 멀리 지는 해와 긴 그림자, 등불이 켜지는 저녁 — 한 박자의 절제","E11":"광장에서 언성을 높이는 사람과 주먹을 쥔 젊은이, 그 팔을 붙잡는 침착한 철학자, 구경꾼들과 대리석 기둥 사이로 쏟아지는 햇살 — 화내기 전에 먼저 묻는 것","E12":"고대 그리스 야외 극장, 가면을 쓴 배우들과 무대 위의 주인공, 관객석 뒤편에서 무대를 바라보는 철학자, 붉은 테라코타 지붕과 푸른 하늘 — 주어진 배역을 연기하는 법","E13":"잔잔한 에게해의 해변, 작은 배를 타고 떠나는 손님과 그를 배웅하는 철학자, 모래 위에 놓인 등불과 빈 자리, 석양에 물든 바다 — 잃은 것이 아니라 돌려준 것","E14":"긴 나무 식탁이 놓인 그리스 잔치, 접시가 손에서 손으로 돌고 있는 순간, 차례를 기다리며 잔을 든 철학자와 너그러이 웃는 손님들, 등불과 포도주 항아리 — 잔치에서 접시가 돌아올 때","E15":"한옥이 아니라 그리스 석조 집의 작은 마당, 아버지와 아들과 형제가 둘러앉은 식탁, 이웃과 마주 보는 골목 어귀, 올리브 나무 그늘과 따뜻한 오후 빛 — 관계가 정하는 의무","E16":"밤의 에게해를 등지고 촛불 하나만 켜진 대리석 강의실, 하늘을 올려다보며 시를 읊는 철학자와 젊은 제자들, 창밖 가득한 별과 잔잔한 바다, 등불의 따뜻한 빛 — 운명을 따르는 자유","E17":"대표 그림 — 두 갈래의 세상 — 통제할 수 있는 것과 없는 것(E01) 그림 재사용, 일을 시작하기 전에 — 일의 앞뒤와 내 뜻을 함께 보라 편","E18":"대표 그림 — 이길 수 있는 싸움에만 나서는 승리(E04) 그림 재사용, 말이 아니라 내 것에 우쭐대라 — 남의 좋은 것에 우쭐대지 않기 편","E19":"대표 그림 — 원하는 대로가 아니라, 되어 가는 대로(E02) 그림 재사용, 배 위에서 — 부름이 오면 모든 것을 두고 달려가라 편","E20":"대표 그림 — 날 괴롭히는 것은 사물이 아니라 생각(E08) 그림 재사용, 닥치는 일마다 능력을 찾으라 편","E21":"대표 그림 — 쾌락이 부르는 순간, 한 박자 멈추기(E10) 그림 재사용, 진보의 값 — 이익 계산을 내려놓는 법 편","E22":"대표 그림 — 잃은 것이 아니라 돌려준 것(E13) 그림 재사용, 우는 사람 곁에서 — 그 슬픔에 내 마음까지 휩쓸리지 말라 편","E23":"대표 그림 — 클레안테스의 세 문장 — 운명을 따르는 자유(E16) 그림 재사용, 까마귀가 울어도 — 불길한 징조는 내게 상관없다 편","E24":"대표 그림 — 화내기 전에 먼저 묻는 것(E11) 그림 재사용, 모욕은 말이 아니라 생각이 만든다 편","E25":"대표 그림 — 남의 시선이라는 저울(E03) 그림 재사용, 비웃음을 각오하라 — 철학의 첫 번째 준비 편","E26":"대표 그림 — 무엇에도 기대지 않는 자유(E05) 그림 재사용, 남을 기쁘게 하려는 순간 — 자유가 달아난다 편","E27":"대표 그림 — 잔치에서 접시가 돌아올 때(E14) 그림 재사용, 앉지 못한 자리 — 그 값은 네가 내지 않았다 편","E28":"대표 그림 — 항아리도 사람도 있는 그대로 사랑하기(E07) 그림 재사용, 남의 항아리가 깨질 때 알 수 있는 것 편","E29":"대표 그림 — 클레안테스의 세 문장 — 운명을 따르는 자유(E16) 그림 재사용, 빗나가라고 세운 표적은 없다 편","E30":"대표 그림 — 두 갈래의 세상 — 통제할 수 있는 것과 없는 것(E01) 그림 재사용, 마음은 남에게 맡기지 말라 편","E31":"대표 그림 — 이길 수 있는 싸움에만 나서는 승리(E04) 그림 재사용, 일의 앞뒤를 헤아린 뒤에 시작하라 편","E32":"대표 그림 — 클레안테스의 세 문장 — 운명을 따르는 자유(E16) 그림 재사용, 신을 바르게 아는 법 — 경건은 생각에서 시작된다 편","E33":"대표 그림 — 두 갈래의 세상 — 통제할 수 있는 것과 없는 것(E01) 그림 재사용, 점술 앞에서 — 결과가 아니라 태도를 묻는다 편","E34":"대표 그림 — 남의 시선이라는 저울(E03) 그림 재사용, 너의 품격을 정하라 — 말과 침묵의 규칙 편","E35":"대표 그림 — 이길 수 있는 싸움에만 나서는 승리(E04) 그림 재사용, 옳다고 알면 남의 눈을 피하지 말라 편","E36":"대표 그림 — 잔치에서 접시가 돌아올 때(E14) 그림 재사용, 잔치에서 가장 큰 몫을 고르지 말라 편","E37":"대표 그림 — 주어진 배역을 연기하는 법(E12) 그림 재사용, 힘에 넘는 배역을 맡지 말라 편","E38":"대표 그림 — 모든 일에는 두 손잡이가 있다(E09) 그림 재사용, 못을 피하듯 마음의 주권을 조심하라 편","E39":"대표 그림 — 욕망과 회피의 두 마리 말(E06) 그림 재사용, 발이 신발의 척도이듯 — 재산의 척도는 몸이다 편","E40":"대표 그림 — 욕망과 회피의 두 마리 말(E06) 그림 재사용, 존중을 꾸밈으로만 얻으려 하지 말라 편","E41":"대표 그림 — 쾌락이 부르는 순간, 한 박자 멈추기(E10) 그림 재사용, 몸에만 쓰는 정성은 재능 없음의 표시 편","E42":"대표 그림 — 무엇에도 기대지 않는 자유(E05) 그림 재사용, 부유함과 사람다움은 다른 말이다 편","E43":"대표 그림 — 남의 시선이라는 저울(E03) 그림 재사용, 빠르다고 나쁘다 말하지 말라 — 있는 그대로 보라 편","E44":"대표 그림 — 가족과 이웃, 관계가 정하는 나의 의무(E15) 그림 재사용, 철학자라 말하지 말고 그렇게 살라 편","E45":"대표 그림 — 모든 일에는 두 손잡이가 있다(E09) 그림 재사용, 검소함도 뽐내면 허영이 된다 편","E46":"대표 그림 — 무엇에도 기대지 않는 자유(E05) 그림 재사용, 이익과 해를 바깥에서 찾지 말라 편","E47":"대표 그림 — 날 괴롭히는 것은 사물이 아니라 생각(E08) 그림 재사용, 해석이 아니라 삶으로 — 아는 것을 자랑하지 말라 편","E48":"대표 그림 — 두 갈래의 세상 — 통제할 수 있는 것과 없는 것(E01) 그림 재사용, 스스로 정한 규칙을 법처럼 지켜라 편","E49":"대표 그림 — 이길 수 있는 싸움에만 나서는 승리(E04) 그림 재사용, 얼마나 더 미룰 것인가 — 지금이 경기다 편","E50":"대표 그림 — 날 괴롭히는 것은 사물이 아니라 생각(E08) 그림 재사용, 철학의 세 주제 — 먼저 삶에 쓰는 법을 익혀라 편"};
   var AUDIO_TEXT = {"E01_1":"모든 것 가운데 우리에게 달린 것과 그렇지 않은 것이 있다.","E01_2":"우리에게 달린 것은 의견과 충동과 욕망과 회피, 곧 우리 자신의 행위다.","E02_1":"일이 원하는 대로 되기를 바라지 말고, 되어 가는 대로 원하라. 그러면 삶이 순조로우리라.","E02_2":"병은 몸의 걸림돌이지만 의지의 걸림돌은 아니다. 의지가 스스로 원하지 않는 한.","E03_1":"진보하고 싶거든, 바깥일에서는 어리석고 모자란 사람이라는 말을 기꺼이 들어라.","E03_2":"명예도 없이 아무도 아닌 사람으로 살리라 — 그 생각에 마음 졸이지 말라.","E04_1":"이길 수 있는 싸움에만 나서면, 아무도 너를 꺾지 못한다.","E04_2":"좋은 것이 내 손 안에 있다면, 나는 남을 부러워하지 않는다. 장군이 아니라 자유인을 바라라.","E05_1":"자유로운 사람은 아무것도 바라지 않고, 아무것도 피하지 않는 사람이다.","E05_2":"자유는 원하는 대로 사는 것이 아니라, 원하는 것을 스스로 고를 수 있는 데 있다.","E06_1":"욕망이 이루어지지 못하면 불행하고, 피하려던 것을 만나면 불행하다.","E06_2":"병과 가난과 죽음을 피하려 하지 말고, 피해야 할 것은 그것에 대한 그릇된 마음뿐이다.","E07_1":"아끼는 것이 있으면 그 본성을 스스로에게 말해 두라. 항아리를 아끼거든 항아리라 말하라.","E07_2":"아이에게 입 맞출 때는 사람에게 입 맞춘다고 말하라. 그러면 떠날 때에도 무너지지 않는다.","E08_1":"사람을 괴롭히는 것은 사물이 아니라 사물에 대해 품은 생각이다.","E08_2":"인상은 나에게 찾아올 뿐 나를 끌고 갈 힘은 없다. 받아들일지 말지는 내 몫이다.","E09_1":"모든 일에는 두 손잡이가 있다. 잡을 수 있는 손잡이와, 잡으면 견딜 수 없는 손잡이다.","E09_2":"잡으면 견딜 수 없는 손잡이가 아니라, 견딜 수 있는 손잡이를 찾아 잡으라.","E10_1":"쾌락의 상상이 와서 너를 끌고 가려 하면, 잠시 그 일을 네 곁에 세워 두고 기다려라.","E10_2":"쾌락을 이겨 낸 스스로가 자랑스러우면, 그것이 진짜 이긴 것이다.","E11_1":"누가 너를 해치거나 욕하면, 그도 자기에게 옳다고 여기는 대로 하는 것임을 기억하라.","E11_2":"길을 잃은 사람을 볼 때는 화내기보다, 그가 길을 잘못 들었음을 알아보는 것이 먼저다.","E12_1":"너는 연극의 배우다. 짧은 역이든 긴 역이든, 맡은 역할을 잘 연기하는 것이 네 몫이다.","E12_2":"어느 자리에서든 먼저 사람으로서의 역할을 지키고, 그 위에서 그 자리에 주어진 몫을 해내라.","E13_1":"무슨 일이 생겨도 “잃었다”고 말하지 말고 “되돌려주었다”고 말하라.","E13_2":"죽음과 유배를 매일 눈앞에 두라. 그러면 비굴한 생각도, 지나친 탐욕도 사라진다.","E14_1":"접시가 지나가면 붙잡지 말고, 차례가 오면 점잖게 받으며, 아직 오지 않았으면 욕심 없이 기다려라.","E14_2":"아이도 아내도 친구도 “내 것”이라 하지 말고 “지금 내게 맡겨진 것”이라 하라.","E15_1":"의무는 관계로 재어진다. 아버지라는 이름에는 아버지의 몫이, 형이라는 이름에는 형의 몫이 있다.","E15_2":"상대가 이름에 맞지 않게 굴어도, 내 이름이 요구하는 몫은 그대로 남는다.","E16_1":"“제우스여, 나를 이끄는 대로 이끄소서.” 나는 망설임 없이 따르겠습니다. 그렇게 하는 사람이 지혜롭습니다.","E16_2":"그들은 나를 죽일 수는 있어도 해칠 수는 없다. 내 마음은 그들의 손 밖에 있다."};
 
   var CAT_NAME = { P1: '통제할 수 있는 것과 없는 것', P2: '욕망과 판단을 다스리는 법', P3: '흔들리지 않는 삶과 세상의 역할', I: '핵심 개념' };
@@ -178,7 +178,7 @@
     toastTimer = setTimeout(function () { toastTimer = null; nextToast(); }, 2300);
   }
 
-  /* ── audio (P01~P16: one clean MP3 per step quote, 32 files) ── */
+  /* ── audio (E01~E16 대표 16편: one clean MP3 per step quote, 32 files) ── */
   var AUDIO = (function () {
     var el = null, cur = null;
     function ensureMain() {
@@ -392,17 +392,20 @@
     var ids = doneIds();
     var stars = totalStars();
     var p3 = ids.filter(function (id) { return S.prog[id].stars === 3; }).length;
+    var coreDone = ids.filter(function (id) { return CH_BY[id] && CH_BY[id].core === 1; }).length;
     function partDone(p) { return CH.filter(function (c) { return c.part === p; }).every(function (c) { return ids.indexOf(c.id) >= 0; }); }
     var qs = quizStats();
     var conds = {
       b_first: ids.length >= 1,
       b_p1: partDone('P1'), b_p2: partDone('P2'), b_p3: partDone('P3'),
+      b_core16: coreDone >= 16,
       b_all: ids.length >= CH.length,
       b_star8: p3 >= 8,
       b_star24: stars >= 24,
+      b_star75: stars >= 75,
       b_perfect: stars >= MAXS,
-      b_read1: readCount() >= 1, b_read10: readCount() >= 10, b_read28: readCount() >= CARD_N,
-      b_quiz1: qs.solved >= 1, b_quiz14: qs.correct >= Math.ceil(QUIZ_N / 2), b_quiz28: qs.correct >= QUIZ_N,
+      b_read1: readCount() >= 1, b_read10: readCount() >= 10, b_read30: readCount() >= 30, b_read28: readCount() >= CARD_N,
+      b_quiz1: qs.solved >= 1, b_quiz14: qs.correct >= Math.ceil(QUIZ_N / 2), b_quiz20: qs.correct >= 20, b_quiz28: qs.correct >= QUIZ_N,
       b_concept: conceptRead() >= conceptTotal() && conceptTotal() > 0
     };
     var fresh = [];
@@ -433,11 +436,13 @@
   }
 
   /* ── hub ─────────────────────────────────── */
-  function hubMeta(s, st, done) {
-    return '<span class="meta">' + (s.core ? '<span class="ttag voice">★ 음성·전용화</span>' : '') + (s.tag ? '<span class="ttag">' + esc(s.tag) + '</span>' : '') +
+  function hubMeta(s, st, done, compact) {
+    return '<span class="meta">' +
+      (s.core === 1 ? '<span class="ttag voice">★ 음성·전용화</span>' : '<span class="ttag pic">대표 그림</span>') +
+      (!compact && s.tag ? '<span class="ttag">' + esc(s.tag) + '</span>' : '') +
       starsHTML(st) +
       (done ? '<span class="done-tag">' + (st === 3 ? '만점 완료' : '완료') + '</span>' : '') +
-      '<span class="who">' + esc(s.hero) + '</span>' +
+      (compact ? '' : '<span class="who">' + esc(s.hero) + '</span>') +
       '<span class="go">' + (done ? '다시 →' : '도전 →') + '</span></span>';
   }
   function renderHub() {
@@ -461,21 +466,41 @@
     }
     var p = PARTS[ui.part];
     var list = CH.filter(function (s) { return s.part === ui.part; });
+    var coreList = list.filter(function (s) { return s.core === 1; });
     var partStars = 0, partDoneN = 0;
     list.forEach(function (s) { var pr = S.prog[s.id]; if (pr && pr.stars >= 1) { partDoneN++; partStars += pr.stars; } });
     $('partTitle').textContent = PART_ICON[ui.part] + ' ' + p.name + ' — ' + p.theme;
     $('partProg').textContent = partDoneN + '/' + list.length + ' 완료 · ★ ' + partStars + '/' + (list.length * 3);
     $('partOne').textContent = p.one;
 
+    var cv = $('chapView');
+    if (cv) {
+      var vb = cv.querySelectorAll('button');
+      for (var vi = 0; vi < vb.length; vi++) {
+        var mode = vb[vi].getAttribute('data-chapmode');
+        var von = mode === ui.chapMode;
+        vb[vi].classList.toggle('on', von);
+        vb[vi].setAttribute('aria-selected', von ? 'true' : 'false');
+        vb[vi].textContent = (mode === 'core' ? '★ 대표 ' + coreList.length + '편' : '전체 ' + list.length + '편');
+      }
+    }
+    var shown = ui.chapMode === 'core' ? coreList : list;
     var h = '';
-    list.forEach(function (s) {
+    shown.forEach(function (s) {
       var pr = S.prog[s.id];
       var st = (pr && pr.stars) || 0;
       var done = st >= 1;
-      h += '<button class="mcard c' + s.part + '" type="button" data-open="' + s.id + '">' +
-        '<span class="mthumb"><img src="img/' + (s.img || s.id) + '.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="mcode"><b>' + s.id + '</b><span>' + esc(s.seal) + '</span></span></span>' +
-        '<span class="mbody"><h3>' + hjHtml(s.title) + '<small class="hj-t">' + hjHtml(s.hanja) + '</small></h3>' +
-        '<p class="hj-s">' + hjHtml(s.sub) + '</p>' + hubMeta(s, st, done) + '</span></button>';
+      if (s.core === 1) {
+        h += '<button class="mcard c' + s.part + '" type="button" data-open="' + s.id + '">' +
+          '<span class="mthumb"><img src="img/' + (s.img || s.id) + '.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="mcode"><b>' + s.id + '</b><span>' + esc(s.seal) + '</span></span></span>' +
+          '<span class="mbody"><h3>' + hjHtml(s.title) + '<small class="hj-t">' + hjHtml(s.hanja) + '</small></h3>' +
+          '<p class="hj-s">' + hjHtml(s.sub) + '</p>' + hubMeta(s, st, done, false) + '</span></button>';
+      } else {
+        h += '<button class="mcard compact c' + s.part + '" type="button" data-open="' + s.id + '">' +
+          '<span class="mthumb"><img src="img/' + (s.img || s.id) + '.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="mcode"><b>' + s.id + '</b><span>' + esc(s.seal) + '</span></span></span>' +
+          '<span class="mbody"><h3>' + hjHtml(s.title) + '<small class="hj-t">' + hjHtml(s.hanja) + '</small></h3>' +
+          '<p class="hj-s">' + hjHtml(s.sub) + '</p>' + hubMeta(s, st, done, true) + '</span></button>';
+      }
     });
     $('missionList').innerHTML = h;
   }
@@ -584,7 +609,7 @@
       if (itss.length) {
         itsh = '<div class="tocPills tfPills">' + itss.map(function (sid) {
           var sc = CH_BY[sid];
-          return '<button class="tocpill c' + sc.part + '" type="button" data-opensc="' + sid + '" aria-label="' + sc.id + ' ' + esc(sc.title) + ' 편 바로 열기"><b>' + sc.id + '</b> ' + esc(sc.title) + ' ▶</button>';
+          return '<button class="tocpill c' + sc.part + '" type="button" data-opensc="' + sid + '" aria-label="' + sc.id + ' ' + esc(sc.title) + ' 편 바로 열기"><b>' + sc.id + '</b> ' + esc(sc.title) + (sc.core === 1 ? '<i class="tocVo">★ 음성·전용화</i>' : '<i class="tocVo">대표 그림</i>') + ' ▶</button>';
         }).join('') + '</div>';
       }
       h += '<li class="tfRow"><span class="tfN" aria-hidden="true">' + TOC_CIRC[it.n - 1] + '</span>' +
@@ -593,7 +618,7 @@
         '<span class="tfDesc">' + esc(it.desc) + '</span>' + itsh + '</li>';
     });
     var covRows = TOC.filter(function (t) { return tocStories(t).length; }).length;
-    h += '</ol><p class="tfSum">' + esc(STRUCT.totalLabel) + ' · 핵심 <b>' + CH.length + '편</b> <span>(' + MAXS + '★ · 《엔케이리디온》 ' + TOC.length + '장 가운데 ' + covRows + '항목과 《담화록》 4권에 수록)</span></p></section>';
+    h += '</ol><p class="tfSum">' + esc(STRUCT.totalLabel) + ' · 완판 <b>' + CH.length + '편</b> <span>(' + MAXS + '★ · 《엔케이리디온》 ' + TOC.length + '장 가운데 ' + covRows + '항목 수록 · 《담화록》 4권 구조)</span></p></section>';
     return h;
   }
   /* 편명의 뜻과 번호로 꼽힌 가르침(삼가분진 세 기둥 · 신의를 보인 네 왕 · 정관의 세 거울 등)을 상자로 보여 준다.
@@ -646,7 +671,7 @@
           h += '<div class="tocPills">';
           ss.forEach(function (sid) {
             var sc = CH_BY[sid];
-            h += '<button class="tocpill c' + sc.part + '" type="button" data-opensc="' + sid + '" aria-label="' + sc.id + ' ' + esc(sc.title) + ' 편 바로 열기"><b>' + sc.id + '</b> ' + esc(sc.title) + ' ▶</button>';
+            h += '<button class="tocpill c' + sc.part + '" type="button" data-opensc="' + sid + '" aria-label="' + sc.id + ' ' + esc(sc.title) + ' 편 바로 열기"><b>' + sc.id + '</b> ' + esc(sc.title) + (sc.core === 1 ? '<i class="tocVo">★ 음성·전용화</i>' : '<i class="tocVo">대표 그림</i>') + ' ▶</button>';
           });
           h += '</div>';
         }
@@ -674,7 +699,7 @@
     var qs = quizStats();
     var wrongN = S.quiz.wrong.length;
     var sum;
-    if (qs.solved === 0) sum = '아직 퀴즈를 풀지 않았어요. 《에픽테토스 어록》 핵심 16편과 에픽테토스 백과에서 배운 내용을 ' + QUIZ_N + '문항으로 확인해 보세요.';
+    if (qs.solved === 0) sum = '아직 퀴즈를 풀지 않았어요. 《에픽테토스 어록》 전 50편과 에픽테토스 백과에서 배운 내용을 ' + QUIZ_N + '문항으로 확인해 보세요.';
     else sum = '지금까지 ' + qs.solved + '문항 풀이 · 정답 ' + qs.correct + '문항' + (wrongN ? ' · 다시 풀 오답 ' + wrongN + '문항' : ' · 오답 없음!');
     $('quizSummary').textContent = sum;
     var bw = $('btnQuizWrong');
@@ -809,7 +834,7 @@
     var qkey = sc.id + '_' + (play.step + 1);
     var h = '<div class="stepdots"><div class="dot on"></div><div class="dot' + (play.step >= 1 ? ' on' : '') + '"></div><span>' + (play.step + 1) + ' / ' + sc.steps.length + '단계 · ' + sc.id + '</span></div>' +
       '<div class="scene">' +
-      '<div class="sbanner"><img src="img/' + (sc.img || sc.id) + '.jpg" alt="' + esc(SCENE_ALT[sc.id] || '') + '" width="480" height="270" decoding="async"></div>' +
+      '<div class="sbanner"><img src="img/' + (sc.img || sc.id) + '.jpg" alt="' + esc(SCENE_ALT[sc.id] || '') + '" width="480" height="270" decoding="async">' + (sc.core === 1 ? '' : '<span class="picmark">대표 그림</span>') + '</div>' +
       (AUDIO_TEXT[qkey] === st.quote ? '<div class="sbar"><button class="audiobtn" type="button" data-audio-btn="' + sc.id + '" data-audio-step="' + play.step + '" aria-pressed="false" title="' + esc(st.quote) + '">🔊 명대사 듣기</button></div>' : '') +
       '<div class="stop"><div class="embwrap">' + emblem(sc.seal, sc.part) + '</div>' +
       '<div style="min-width:0"><div class="stag">' + PART_ICON[sc.part] + ' ' + part.name + ' · ' + esc(sc.era) + (sc.tag && sc.tag !== sc.era ? ' · ' + esc(sc.tag) : '') + '</div><h2>' + esc(sc.title) + '</h2><div class="stitle">' + (play.step + 1) + '단계 · ' + esc(st.title) + '</div></div></div>' +
@@ -884,7 +909,7 @@
     var ids = doneIds();
     var allDone = ids.length >= CH.length;
     var starTotal = totalStars();
-    if (allDone && !S.certDate) { S.certDate = todayStr(); jset(K.certDate, S.certDate); queueToast('🎉 《에픽테토스 어록》 핵심 ' + CH.length + '편을 모두 완주! 수료증이 열렸어요'); }
+    if (allDone && !S.certDate) { S.certDate = todayStr(); jset(K.certDate, S.certDate); queueToast('🎉 《에픽테토스 어록》 ' + CH.length + '편을 모두 완주! 수료증이 열렸어요'); }
     if (allDone && starTotal >= MAXS) queueToast('🏆 ' + MAXS + '/' + MAXS + ' 만점! 마음의 자유를 지키는 스토아인이 되셨어요');
     evaluateBadges();
     renderHub();
@@ -928,7 +953,11 @@
     h += '</div></div>';
 
     var akey = sc.id + '_1';
-    h += '<div class="rbar"><button class="audiobtn" type="button" data-audio-btn="' + sc.id + '" data-audio-step="0" aria-pressed="false" title="' + esc(AUDIO_TEXT[akey] || '') + '">🔊 명대사 듣기</button><p class="audcap">“' + esc(AUDIO_TEXT[akey]) + '”</p></div>';
+    if (typeof AUDIO_TEXT[akey] === 'string') {
+      h += '<div class="rbar"><button class="audiobtn" type="button" data-audio-btn="' + sc.id + '" data-audio-step="0" aria-pressed="false" title="' + esc(AUDIO_TEXT[akey] || '') + '">🔊 명대사 듣기</button><p class="audcap">“' + esc(AUDIO_TEXT[akey]) + '”</p></div>';
+    } else {
+      h += '<div class="rbar"><span class="pictag">🖼 대표 그림과 함께 보는 이야기예요</span></div>';
+    }
     h += '<div class="rblock actual"><div class="rh">📜 에픽테토스가 전하는 실제 이야기</div><p class="rquote' + (hasHanja(sc.actual) ? ' hjp' : '') + '">' + hjHtml(sc.actual) + '</p></div>';
     h += '<div class="rblock lesson"><div class="rh">🖋️ 에픽테토스가 남긴 한 줄</div><p>“' + hjHtml(sc.lesson) + '”</p></div>';
     h += '<div class="rblock apply"><div class="rh">🌿 오늘의 삶에 적용</div><p>' + hjHtml(sc.apply) + '</p></div>';
@@ -970,8 +999,8 @@
     inp.placeholder = DEFAULT_NAME;
     $('certDate').textContent = S.certDate || todayStr();
     $('certSentence').textContent = stars >= MAXS
-      ? '《에픽테토스 어록》 핵심 ' + CH.length + '편을 모두 3★ 만점(' + MAXS + '★)으로 흔들리지 않는 마음과 자유의 지혜를 마음에 새겼기에 이 수료증을 드립니다.'
-      : '《에픽테토스 어록》 핵심 ' + CH.length + '편을 모두 완주하여 내 마음의 자유를 지키는 지혜를 익혔기에 이 수료증을 드립니다.';
+      ? '《에픽테토스 어록》 전 ' + CH.length + '편을 모두 3★ 만점(' + MAXS + '★)으로 흔들리지 않는 마음과 자유의 지혜를 마음에 새겼기에 이 수료증을 드립니다.'
+      : '《에픽테토스 어록》 전 ' + CH.length + '편을 모두 완주하여 내 마음의 자유를 지키는 지혜를 익혔기에 이 수료증을 드립니다.';
     $('certStats').innerHTML =
       '<div><b>' + ids.length + '/' + CH.length + '</b><span>편</span></div>' +
       '<div><b>' + stars + '/' + MAXS + '</b><span>별</span></div>' +

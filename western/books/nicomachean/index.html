@@ -30,7 +30,7 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <div class="hero-txt">
         <span class="hero-kicker"><span class="hero-it">Ἠθικὰ Νικομάχεια</span> · 아리스토텔레스 · 기원전 340년경</span>
         <h1>니코마코스 윤리학<br>행복과 중용의 삶</h1>
-        <p>《니코마코스 윤리학》 전 10권 구조 목차 · 핵심 16편 · 48★ · 28장 백과 · 28문항 퀴즈 — 뤼케이온의 열주에서 관조적 삶까지</p>
+        <p>《니코마코스 윤리학》 전 10권 완판 목차 · 18편 · 54★ · 30장 백과 · 30문항 퀴즈 — 뤼케이온의 열주에서 관조적 삶까지</p>
       </div>
     </div>
     <div class="stats" id="hubStats"></div>
@@ -41,7 +41,7 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
     </div>
     <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
-      <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🌿 행복과 성품의 탁월함·중용</b><small>제1부 · 5편</small></button>
+      <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🌿 행복과 성품의 탁월함·중용</b><small>제1부 · 7편</small></button>
       <button type="button" data-part="P2" role="tab" aria-selected="false"><b>⚖️ 정의와 지혜·자제력</b><small>제2부 · 6편</small></button>
       <button type="button" data-part="P3" role="tab" aria-selected="false"><b>🌌 우정과 관조적 삶</b><small>제3부 · 5편</small></button>
     </div>
@@ -55,8 +55,8 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
   <section id="view-sci" class="view" hidden>
     <div class="camp-head"><h2>📜 니코마코스 윤리학 백과</h2><span id="sciProg"></span></div>
     <div class="chips" id="sciChips" role="tablist" aria-label="백과 분류">
-      <button type="button" class="chip on" data-filter="all" role="tab" aria-selected="true">전체 28</button>
-      <button type="button" class="chip" data-filter="P1" role="tab" aria-selected="false">🌿 행복과 성품의 탁월함·중용 5</button>
+      <button type="button" class="chip on" data-filter="all" role="tab" aria-selected="true">전체 30</button>
+      <button type="button" class="chip" data-filter="P1" role="tab" aria-selected="false">🌿 행복과 성품의 탁월함·중용 7</button>
       <button type="button" class="chip" data-filter="P2" role="tab" aria-selected="false">⚖️ 정의와 지혜·자제력 6</button>
       <button type="button" class="chip" data-filter="P3" role="tab" aria-selected="false">🌌 우정과 관조적 삶 5</button>
       <button type="button" class="chip" data-filter="I" role="tab" aria-selected="false">🧭 핵심 개념 12</button>
@@ -68,8 +68,8 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
   <section id="view-quiz" class="view" hidden>
     <div id="quizHome" class="tile">
       <h2>🏆 니코마코스 윤리학 퀴즈</h2>
-      <p id="quizSummary">아직 퀴즈를 풀지 않았어요. 《니코마코스 윤리학》 핵심 16편과 니코마코스 백과에서 배운 내용을 28문항으로 확인해 보세요.</p>
-      <button class="bigbtn" id="btnQuizStart" type="button">퀴즈 시작 (28문항)</button>
+      <p id="quizSummary">아직 퀴즈를 풀지 않았어요. 《니코마코스 윤리학》 핵심 18편과 니코마코스 백과에서 배운 내용을 30문항으로 확인해 보세요.</p>
+      <button class="bigbtn" id="btnQuizStart" type="button">퀴즈 시작 (30문항)</button>
       <button class="bigbtn retry" id="btnQuizWrong" type="button" hidden>🔁 오답만 다시 풀기</button>
     </div>
     <div id="quizPlay"></div>
@@ -92,8 +92,8 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="resetTitle">기록을 0으로 초기화할까요?</h2>
       <div class="why"><b>초기화하면 이렇게 돼요</b>
         <ul>
-          <li>모은 별과 완료한 편(0/16)</li>
-          <li>읽은 니코마코스 백과 28장과 퀴즈 정답</li>
+          <li>모은 별과 완료한 편(0/18)</li>
+          <li>읽은 니코마코스 백과 30장과 퀴즈 정답</li>
           <li>모은 배지와 완주 수료증</li>
         </ul>
       </div>
@@ -120,15 +120,15 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <div class="ovscroll">
       <span class="tag">사용설명서</span>
       <h2 id="helpTitle">📖 처음 쓰는 분을 위한 사용설명서</h2>
-      <p class="helplead">아리스토텔레스의 《니코마코스 윤리학(Ἠθικὰ Νικομάχεια)》 — 전 10권의 뼈대를 목차로 모두 보여 주고, 그 가운데 핵심 16편을 두 단계 선택형 이야기로 담았어요. “어떻게 행복하게 살 것인가”라는 물음에서 출발해, 습관과 중용, 정의와 실천지, 자제력과 우정, 그리고 관조적 삶까지 열여섯 편으로 만나요.</p>
+      <p class="helplead">아리스토텔레스의 《니코마코스 윤리학(Ἠθικὰ Νικομάχεια)》 — 전 10권의 뼈대를 목차로 모두 보여 주고, 이제 열 권 모두에 열여덟 편을 채운 완판이에요. “어떻게 행복하게 살 것인가”라는 물음에서 출발해, 습관과 중용, 관대함과 대도, 정의와 실천지, 자제력과 우정, 그리고 관조적 삶까지 열여덟 편으로 만나요.</p>
       <section class="hsec">
-        <h3>🧭 3개 부 · 16편 · 48★ <small>전 10권 구조 목차</small></h3>
+        <h3>🧭 3개 부 · 18편 · 54★ <small>전 10권 완판 목차</small></h3>
         <ul>
-          <li><b>🌿 제1부 · 행복과 성품의 탁월함·중용 (5편 · 제1~3권)</b> N01 행복 — 모든 것이 향하는 최고의 선 · N02 사람의 기능 — 이성에 따라 영혼을 움직이는 활동 · N03 습관 — 덕은 행동으로 길러진다 · N04 중용 — 지나침과 모자람 사이의 황금 · N05 자발과 선택 — 그리고 용기와 절제</li>
+          <li><b>🌿 제1부 · 행복과 성품의 탁월함·중용 (7편 · 제1~4권)</b> N01 행복 — 모든 것이 향하는 최고의 선 · N02 사람의 기능 — 이성에 따라 영혼을 움직이는 활동 · N03 습관 — 덕은 행동으로 길러진다 · N04 중용 — 지나침과 모자람 사이의 황금 · N05 자발과 선택 — 그리고 용기와 절제 · N17 관대함과 성대함 — 재산을 쓰는 두 덕 · N18 대도와 사람 사이의 덕 — 큰 영혼과 온화함·진실함·재치</li>
           <li><b>⚖️ 제2부 · 정의와 지혜·자제력 (6편 · 제5~7권)</b> N06 정의 — 남에게 베푸는 완전한 탁월함 · N07 시정의 정의와 형평 — 법의 딱딱함을 부드럽게 · N08 실천지 — 고민하고 고르는 지성 · N09 지혜 — 가장 높은 것을 보는 눈 · N10 자제력 — 아는데 왜 나쁜 일을 하는가 · N11 자제력의 여러 얼굴 — 성급함·고집·약함</li>
           <li><b>🌌 제3부 · 우정과 관조적 삶 (5편 · 제8~10권)</b> N12 우정의 세 가지 — 쓸모·쾌락·탁월함 · N13 같지 않은 사이의 우정 — 비율과 공동체 · N14 우정을 지키는 법 — 자기 사랑과 화합 · N15 쾌락 — 좋은 활동을 꽃 피우는 것 · N16 관조적 삶 — 사람 안의 신적인 것</li>
         </ul>
-        <p class="hnote">편마다 2번의 선택이 있고 별은 1~3개예요. 16편을 모두 3★로 받으면 <b>48★ 만점!</b> 《니코마코스 윤리학》 전 10권 가운데 16편이 다루는 9개 권을 목차에 정직하게 표시했어요.</p>
+        <p class="hnote">편마다 2번의 선택이 있고 별은 1~3개예요. 18편을 모두 3★로 받으면 <b>54★ 만점!</b> 《니코마코스 윤리학》 전 10권 모두에 편이 들어간 완판으로, 목차 10개 권이 모두 <b>✓ 수록</b>이에요.</p>
       </section>
       <section class="hsec">
         <h3>🎮 선택하며 배우는 방법</h3>
@@ -137,22 +137,22 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
           <li><b>바로 결과</b> 선택하면 그 선택의 결과를 한 줄로 보여 줘요. 이어서 더 깊은 2단계 선택이 열려요.</li>
           <li><b>결과 카드</b> 📜 니코마코스 윤리학이 전하는 실제 이야기, 🖋️ 니코마코스 윤리학이 남긴 한 줄, 🌿 오늘의 삶에 적용, ⭐ 3★ 만점까지 아쉬운 점(또는 ✨ 만점 달성)을 보여 줘요. 네 가지 지표(중용 · 실천지 · 우정 · 행복)도 함께 살펴보세요.</li>
           <li><b>📚 관련 편 카드</b> 결과 카드의 버튼을 누르면 그 편의 백과 카드로 바로 이동해요. 마음에 들면 “다시 도전”으로 별을 올려 보세요.</li>
-          <li><b>🖼 그림 · 🔊 명대사 듣기</b> 열여섯 편 모두 전용 고대 그리스 수채화·유화풍 그림과 <b>🔊 명대사 듣기</b>가 있어요(누르면 1단계·2단계 각각의 명대사를 친근한 목소리로 들려줘요). 허브와 장면 화면의 <b>🔊</b> 버튼으로 장면에 들어갈 때 자동으로 들리는 소리를 켜고 끌 수 있어요. 각 장에는 그리스어 원제가 함께 붙어 있어요.</li>
-          <li><b>🎵 선택별 효과음</b> 선택에 따라 <b>✨ 지혜로운 선택</b>은 맑은 종소리, <b>👌 괜찮은 선택</b>은 가벼운 나무 소리, <b>⚠️ 아쉬운 선택</b>은 낮은 북소리로 다르게 들려요. 결과 카드(1~2★ / 3★ 만점)·퀴즈 정답·오답·48★ 만점 수료증에도 각각 다른 효과음이 나며, <b>🔊</b> 버튼으로 명대사 소리와 효과음을 함께 끌 수 있어요.</li>
+          <li><b>🖼 그림 · 🔊 명대사 듣기</b> 대표 열여섯 편에는 전용 고대 그리스 수채화·유화풍 그림과 <b>🔊 명대사 듣기</b>가 있어요(누르면 1단계·2단계 각각의 명대사를 친근한 목소리로 들려줘요). 완판으로 새로 더한 제4권의 두 편(N17·N18)은 기존 대표 그림을 이어 쓰고 음성은 없으며, 허브 카드에 <b>대표 그림</b> 태그가 붙어요. 허브와 장면 화면의 <b>🔊</b> 버튼으로 장면에 들어갈 때 자동으로 들리는 소리를 켜고 끌 수 있어요. 각 장에는 그리스어 원제가 함께 붙어 있어요.</li>
+          <li><b>🎵 선택별 효과음</b> 선택에 따라 <b>✨ 지혜로운 선택</b>은 맑은 종소리, <b>👌 괜찮은 선택</b>은 가벼운 나무 소리, <b>⚠️ 아쉬운 선택</b>은 낮은 북소리로 다르게 들려요. 결과 카드(1~2★ / 3★ 만점)·퀴즈 정답·오답·54★ 만점 수료증에도 각각 다른 효과음이 나며, <b>🔊</b> 버튼으로 명대사 소리와 효과음을 함께 끌 수 있어요.</li>
         </ul>
       </section>
       <section class="hsec">
         <h3>📜 니코마코스 백과 · 퀴즈 · 배지</h3>
-        <p>니코마코스 백과 <b>28장</b>(16편 깊이 읽기 16 + 핵심 개념 12)을 <b>전체 28 · 🌿 행복과 성품의 탁월함·중용 5 · ⚖️ 정의와 지혜·자제력 6 · 🌌 우정과 관조적 삶 5 · 🧭 개념 12</b> 분류로 골라 읽을 수 있어요. 핵심 개념 12장에는 아리스토텔레스 · 《니코마코스 윤리학》 · 에우다이모니아 · 에르곤 · 메소테스 · 프로하이레시스 · 메갈로프시키아 · 디카이오시네 · 프로네시스 · 아크라시아 · 필리아 · 테오리아가 담겨 있어요. 퀴즈는 <b>28문항</b>이며, 틀린 문제만 골라 다시 풀 수 있어요. 배지 <b>16개</b>가 편·백과·퀴즈를 하며 하나씩 모여요. 5편·6편·5편을 모두 완료하면 부별 배지가, 16편을 모두 완료하면 <b>니코마코스 윤리학 완주</b> 배지가 열리고, 별 24개를 모으면 <b>스물네 별</b>, 별 48개를 모두 모으면 <b>48★ 완벽</b> 배지가 열려요.</p>
+        <p>니코마코스 백과 <b>30장</b>(18편 깊이 읽기 18 + 핵심 개념 12)을 <b>전체 30 · 🌿 행복과 성품의 탁월함·중용 7 · ⚖️ 정의와 지혜·자제력 6 · 🌌 우정과 관조적 삶 5 · 🧭 개념 12</b> 분류로 골라 읽을 수 있어요. 핵심 개념 12장에는 아리스토텔레스 · 《니코마코스 윤리학》 · 에우다이모니아 · 에르곤 · 메소테스 · 프로하이레시스 · 메갈로프시키아 · 디카이오시네 · 프로네시스 · 아크라시아 · 필리아 · 테오리아가 담겨 있어요. 퀴즈는 <b>30문항</b>이며, 틀린 문제만 골라 다시 풀 수 있어요. 배지 <b>18개</b>가 편·백과·퀴즈를 하며 하나씩 모여요. 7편·6편·5편을 모두 완료하면 부별 배지가, 18편을 모두 완료하면 <b>니코마코스 윤리학 완주</b> 배지가 열리고, 별 24개를 모으면 <b>스물네 별</b>, 별 36개를 모으면 <b>서른여섯 별</b>, 별 54개를 모두 모으면 <b>54★ 완벽</b> 배지가 열려요.</p>
       </section>
       <section class="hsec">
         <h3>📚 전 10권 구조 &amp; 목차</h3>
-        <p>허브 위쪽 <b>📚 전 10권 목차</b>를 누르면 맨 위 <b>전 10권 구조 상자</b>에서 제1부(제1~3권 행복과 성품의 탁월함·중용) · 제2부(제5~7권 정의와 지혜·자제력) · 제3부(제8~10권 우정과 관조적 삶)를 먼저 보여 주고, 이어서 전 10권 모두의 목차를 한눈에 볼 수 있어요. 모든 행에 그리스어 원제·한글 제목·권 칩·<b>뜻:</b> 줄이 있고, 16편이 다루는 9개 권에는 초록색 <b>✓ 수록</b> 표시와 <b>N01 ~ N16</b> 바로가기 버튼이 붙어 있어 목차 어디서든 그 편이 곧바로 열려요.</p>
+        <p>허브 위쪽 <b>📚 전 10권 목차</b>를 누르면 맨 위 <b>전 10권 구조 상자</b>에서 제1부(제1~4권 행복과 성품의 탁월함·중용) · 제2부(제5~7권 정의와 지혜·자제력) · 제3부(제8~10권 우정과 관조적 삶)를 먼저 보여 주고, 이어서 전 10권 모두의 목차를 한눈에 볼 수 있어요. 모든 행에 그리스어 원제·한글 제목·권 칩·<b>뜻:</b> 줄이 있고, 완판이 된 지금은 10개 권 모두에 초록색 <b>✓ 수록</b> 표시와 <b>N01 ~ N18</b> 바로가기 버튼이 붙어 있어 목차 어디서든 그 편이 곧바로 열려요.</p>
       </section>
       <section class="hsec">
         <h3>🔄 기록 초기화 &amp; 안심 안내</h3>
         <p>편 목록 맨 아래 <b>↻ 기록 초기화</b>를 누르면 별·완료한 편·읽은 백과·퀴즈·배지·수료증이 모두 <b>0</b>으로 돌아가요. 되돌릴 수 없어요.</p>
-        <p>완주하면 <b>🏆 니코마코스 윤리학 16편 48★ 완주 수료증</b>이 열려요. 수료자 이름은 처음에 <b>중용을 좇는 뤼케이온의 벗</b>으로 적혀 있고, 원하는 이름으로 바꿀 수 있어요.</p>
+        <p>완주하면 <b>🏆 니코마코스 윤리학 18편 54★ 완주 수료증</b>이 열려요. 수료자 이름은 처음에 <b>중용을 좇는 뤼케이온의 벗</b>으로 적혀 있고, 원하는 이름으로 바꿀 수 있어요.</p>
         <p><b>100% 오프라인 작동</b> — 인터넷 없이도 언제나 OK! 외부로 보내는 것도, 개인정보를 모으는 것도 없어요.</p>
       </section>
     </div>
@@ -168,7 +168,7 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="tocTitle">📚 니코마코스 윤리학 전 10권 목차</h2>
       <p class="tocsum" id="tocSummary"></p>
       <div id="tocList"></div>
-      <p class="tocnote">맨 위 <b>전 10권 구조 상자</b>에서 <b>제1부 행복과 성품의 탁월함·중용(제1~3권) · 제2부 정의와 지혜·자제력(제5~7권) · 제3부 우정과 관조적 삶(제8~10권)</b>을 먼저 볼 수 있어요. 이어 전 10권의 목차를 그리스어 원제·한글 제목·권 칩·<b>뜻:</b> 줄과 함께 실었고, 16편이 다루는 9개 권에는 초록색 <b>✓ 수록</b> 표시와 <b>N01 ~ N16</b> 버튼이 있어 누르면 목차가 닫히고 바로 그 편이 열려요.</p>
+      <p class="tocnote">맨 위 <b>전 10권 구조 상자</b>에서 <b>제1부 행복과 성품의 탁월함·중용(제1~4권) · 제2부 정의와 지혜·자제력(제5~7권) · 제3부 우정과 관조적 삶(제8~10권)</b>을 먼저 볼 수 있어요. 이어 전 10권의 목차를 그리스어 원제·한글 제목·권 칩·<b>뜻:</b> 줄과 함께 실었고, 완판이 된 지금은 10개 권 모두에 초록색 <b>✓ 수록</b> 표시와 <b>N01 ~ N18</b> 버튼이 있어 누르면 목차가 닫히고 바로 그 편이 열려요.</p>
     </div>
     <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
   </div>
@@ -182,7 +182,7 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <div class="cert-emblem" aria-hidden="true">
         <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#F0C24E" stroke-width="2.2"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#F0C24E" stroke-width="1" stroke-dasharray="1 3.2"/><text x="24" y="31" text-anchor="middle" font-family="Hahmlet, serif" font-weight="800" font-size="20" fill="#F0C24E">🦉</text></svg>
       </div>
-      <h2 id="certTitle">니코마코스 윤리학 16편 48★ 완주 수료증</h2>
+      <h2 id="certTitle">니코마코스 윤리학 18편 54★ 완주 수료증</h2>
       <p class="cert-sub">니코마코스 윤리학 · 행복과 중용의 삶</p>
     </div>
     <div class="cert-body">

@@ -20,7 +20,7 @@
   QUIZ.forEach(function (q) { QUIZ_BY[q.id] = q; });
   BADGES.forEach(function (b) { BADGE_BY[b.id] = b; });
 
-  var SCENE_ALT = {"M01":"보르도 탑 서재의 아침, 책장과 펼쳐진 양피지 위로 볕이 들고, 창가에 앉아 깃펜을 든 몽테뉴, 창밖의 기름진 밭과 포도밭 언덕 — 한가로움과 잡초","M02":"촛불이 켜진 탑 서재, 책상 위 키케로의 책을 펼쳐 든 몽테뉴, 창밖 멀리 텃밭에서 양배추를 심는 농부의 모습 — 죽음을 배우는 철학","M03":"르네상스 서재, 두 손으로 그릇을 빚는 시늉을 하는 몽테뉴와 어린 제자, 책상 위의 책과 지구의, 창밖의 보르도 지붕 — 잘 만든 머리","M04":"비 갠 시골 길, 말에서 떨어져 누운 남자를 둘러싼 주민들, 멀리 작은 말과 보르도의 탑 — 죽음의 연습","M05":"탑 서재의 창가, 펜을 든 몽테뉴와 흔들리는 촛불, 양피지 위에 적힌 오늘의 문장, 창밖으로 흐르는 구름과 강물 — 흘러가는 나를 그린다","M06":"16세기 프랑스 시골 마을 길, 큰 황소를 품에 안고 걷는 아낙네와 웃는 마을 사람들, 돌담과 초가 지붕 — 관습이라는 폭군","M07":"강가의 항구에 정박한 16세기 돛배, 선원의 이야기를 양피지에 적는 몽테뉴, 선창의 깃털 장식과 화살을 든 낯선 사람들 — 야만인이라 부르기 전에","M08":"탑 서재의 창가, 노트 여백에 문장을 옮겨 적는 몽테뉴, 창밖의 비 오는 보르도 지붕과 거센 강물 — 생각이 정하는 맛","M09":"촛불 아래 이마를 짚고 앉은 몽테뉴, 벽에 비친 기이한 그림자와 약병과 향초, 창밖의 달빛 — 상상력의 힘","M10":"탑 서재, 저울을 든 몽테뉴와 천장에 새겨진 문장들, 책상 위의 은화와 양피지, 창밖의 별이 뜬 밤하늘 — 나는 무엇을 아는가","M11":"시골 마당의 닭장 앞, 목을 베지 못해 돌아선 몽테뉴, 개에게 쫓기는 토끼와 웃는 사람들, 석양빛 — 잔인함에 대하여","M12":"강물 위에 떠내려가는 나뭇조각과 배, 강가에 서서 그것을 바라보는 몽테뉴, 흔들리는 갈대와 바람 — 우리는 떠밀린다","M13":"보르도 의회의 회랑에서 처음 만나 이야기를 나누는 두 젊은이, 양피지 책과 포도주 잔, 창밖의 가론강 — 하나의 영혼, 두 몸","M14":"16세기 프랑스 식탁, 서로 손짓하며 이야기를 나누는 사람들, 그 사이에 앉아 귀를 기울이는 몽테뉴, 촛불과 포도주 — 대화의 기술","M15":"역병이 돈 보르도의 거리, 창가에 기대어 마을을 바라보는 몽테뉴, 문을 잠근 집들과 멀리 교회 탑, 흐린 하늘 — 얼굴빛과 역병","M16":"탑 서재의 저녁, 마지막 문장을 적고 펜을 놓은 몽테뉴, 창밖으로 보르도의 저녁 들판과 텃밭, 따뜻한 등불 — 경험과 삶"};
+  var SCENE_ALT = {"M01":"보르도 탑 서재의 아침, 책장과 펼쳐진 양피지 위로 볕이 들고, 창가에 앉아 깃펜을 든 몽테뉴, 창밖의 기름진 밭과 포도밭 언덕 — 한가로움과 잡초","M02":"촛불이 켜진 탑 서재, 책상 위 키케로의 책을 펼쳐 든 몽테뉴, 창밖 멀리 텃밭에서 양배추를 심는 농부의 모습 — 죽음을 배우는 철학","M03":"르네상스 서재, 두 손으로 그릇을 빚는 시늉을 하는 몽테뉴와 어린 제자, 책상 위의 책과 지구의, 창밖의 보르도 지붕 — 잘 만든 머리","M04":"비 갠 시골 길, 말에서 떨어져 누운 남자를 둘러싼 주민들, 멀리 작은 말과 보르도의 탑 — 죽음의 연습","M05":"탑 서재의 창가, 펜을 든 몽테뉴와 흔들리는 촛불, 양피지 위에 적힌 오늘의 문장, 창밖으로 흐르는 구름과 강물 — 흘러가는 나를 그린다","M06":"16세기 프랑스 시골 마을 길, 큰 황소를 품에 안고 걷는 아낙네와 웃는 마을 사람들, 돌담과 초가 지붕 — 관습이라는 폭군","M07":"강가의 항구에 정박한 16세기 돛배, 선원의 이야기를 양피지에 적는 몽테뉴, 선창의 깃털 장식과 화살을 든 낯선 사람들 — 야만인이라 부르기 전에","M08":"탑 서재의 창가, 노트 여백에 문장을 옮겨 적는 몽테뉴, 창밖의 비 오는 보르도 지붕과 거센 강물 — 생각이 정하는 맛","M09":"촛불 아래 이마를 짚고 앉은 몽테뉴, 벽에 비친 기이한 그림자와 약병과 향초, 창밖의 달빛 — 상상력의 힘","M10":"탑 서재, 저울을 든 몽테뉴와 천장에 새겨진 문장들, 책상 위의 은화와 양피지, 창밖의 별이 뜬 밤하늘 — 나는 무엇을 아는가","M11":"시골 마당의 닭장 앞, 목을 베지 못해 돌아선 몽테뉴, 개에게 쫓기는 토끼와 웃는 사람들, 석양빛 — 잔인함에 대하여","M12":"강물 위에 떠내려가는 나뭇조각과 배, 강가에 서서 그것을 바라보는 몽테뉴, 흔들리는 갈대와 바람 — 우리는 떠밀린다","M13":"보르도 의회의 회랑에서 처음 만나 이야기를 나누는 두 젊은이, 양피지 책과 포도주 잔, 창밖의 가론강 — 하나의 영혼, 두 몸","M14":"16세기 프랑스 식탁, 서로 손짓하며 이야기를 나누는 사람들, 그 사이에 앉아 귀를 기울이는 몽테뉴, 촛불과 포도주 — 대화의 기술","M15":"역병이 돈 보르도의 거리, 창가에 기대어 마을을 바라보는 몽테뉴, 문을 잠근 집들과 멀리 교회 탑, 흐린 하늘 — 얼굴빛과 역병","M16":"탑 서재의 저녁, 마지막 문장을 적고 펜을 놓은 몽테뉴, 창밖으로 보르도의 저녁 들판과 텃밭, 따뜻한 등불 — 경험과 삶","M17":"대표 그림 — 우리 행동의 변덕 — 우리는 걸어가지 않고 떠밀린다(M12) 그림 재사용, 같은 끝에 이르는 여러 가지 방법 — 굴복도 용맹도 마음을 움직인다 편","M18":"대표 그림 — 후회에 대하여 — 나는 변하는 나를 그린다(M05) 그림 재사용, 슬픔에 대하여 — 극한의 슬픔은 입을 닫는다 편","M19":"대표 그림 — 우정 — 그가 그였기 때문에, 내가 나였기 때문에(M13) 그림 재사용, 우리의 애정은 우리를 넘어 멀리 간다 — 우리 마음은 우리보다 오래 산다 편","M20":"대표 그림 — 잔인함에 대하여 — 덕은 고통을 이겨 낸 자리에서 더 빛난다(M11) 그림 재사용, 영혼이 엉뚱한 대상에 분노를 쏟을 때 — 화는 제자리를 찾아 쏟아진다 편","M21":"대표 그림 — 우리 행동의 변덕 — 우리는 걸어가지 않고 떠밀린다(M12) 그림 재사용, 포위된 성의 지휘관은 나가서 협상해야 하는가 — 협상의 자리에도 지킬 예의가 있다 편","M22":"대표 그림 — 우리 행동의 변덕 — 우리는 걸어가지 않고 떠밀린다(M12) 그림 재사용, 협상의 시간은 위험하다 — 협상 중에도 문을 잠그라 편","M23":"대표 그림 — 후회에 대하여 — 나는 변하는 나를 그린다(M05) 그림 재사용, 의도가 우리의 행위를 심판한다 — 행동보다 마음이 먼저다 편","M24":"대표 그림 — 대화의 기술 — 거슬리는 말에서 가장 많이 배운다(M14) 그림 재사용, 거짓말쟁이에 대하여 — 기억이 약하면 거짓이 따라온다 편","M25":"대표 그림 — 대화의 기술 — 거슬리는 말에서 가장 많이 배운다(M14) 그림 재사용, 빠른 말과 느린 말 — 말의 속도는 사람마다 다르다 편","M26":"대표 그림 — 나는 무엇을 아는가 — 라이몽 스봉 변호(M10) 그림 재사용, 예언에 대하여 — 미래를 아는 척하지 말라 편","M27":"대표 그림 — 연습 — 죽음만은 연습해 볼 수 없다(M04) 그림 재사용, 불굴에 대하여 — 용기도 때로는 물러설 줄 알아야 편","M28":"대표 그림 — 우정 — 그가 그였기 때문에, 내가 나였기 때문에(M13) 그림 재사용, 왕들이 만나는 예식 — 예절도 나라를 가린다 편","M29":"대표 그림 — 우리 행동의 변덕 — 우리는 걸어가지 않고 떠밀린다(M12) 그림 재사용, 이유 없이 성을 고집한 벌 — 무모한 고집은 벌을 부른다 편","M30":"대표 그림 — 식인종 — 야만인이라 부르기 전에(M07) 그림 재사용, 비겁에 대한 벌 — 겁은 사람을 뒤집는다 편","M31":"대표 그림 — 우정 — 그가 그였기 때문에, 내가 나였기 때문에(M13) 그림 재사용, 어떤 사절들의 일화 — 분수를 아는 것이 사신의 예절 편","M32":"대표 그림 — 연습 — 죽음만은 연습해 볼 수 없다(M04) 그림 재사용, 두려움에 대하여 — 두려움은 사람을 뒤집는다 편","M33":"대표 그림 — 경험 — 내 삶을 제 나름으로 누리는 지혜(M16) 그림 재사용, 행복은 죽은 뒤에야 판가름 난다 — 살아 있는 동안에는 아무도 행복을 말할 수 없다 편","M34":"대표 그림 — 좋고 나쁨의 맛은 생각이 정한다(M08) 그림 재사용, 한 사람의 이익은 다른 사람의 손해 — 이익은 나누면 줄어든다 편","M35":"대표 그림 — 우리 행동의 변덕 — 우리는 걸어가지 않고 떠밀린다(M12) 그림 재사용, 같은 뜻에서 나온 다른 결과 — 같은 길도 결과는 다르다 편","M36":"대표 그림 — 아이 교육 — 잘 채운 머리보다 잘 만든 머리(M03) 그림 재사용, 학자병에 대하여 — 배움이 사람을 만들지 못한다 편","M37":"대표 그림 — 나는 무엇을 아는가 — 라이몽 스봉 변호(M10) 그림 재사용, 진위를 내 힘으로만 재는 것은 어리석다 — 내 이성만으로 진리를 잴 수 없다 편","M38":"대표 그림 — 우정 — 그가 그였기 때문에, 내가 나였기 때문에(M13) 그림 재사용, 라 보에티의 소네트 스물아홉 수 — 벗의 시를 책에 남기다 편","M39":"대표 그림 — 대화의 기술 — 거슬리는 말에서 가장 많이 배운다(M14) 그림 재사용, 절제에 대하여 — 덕도 지나치면 모자람만 못하다 편","M40":"대표 그림 — 죽음을 배우는 철학 — 하루를 온전히 사는 법(M02) 그림 재사용, 하늘의 뜻을 함부로 재지 말라 — 하늘의 뜻은 사람이 잴 수 없다 편","M41":"대표 그림 — 대화의 기술 — 거슬리는 말에서 가장 많이 배운다(M14) 그림 재사용, 목숨을 걸고 쾌락을 피해야 하는가 — 쾌락에도 대가가 따른다 편","M42":"대표 그림 — 우리 행동의 변덕 — 우리는 걸어가지 않고 떠밀린다(M12) 그림 재사용, 운은 이성의 길에 자주 마주친다 — 운과 이성은 함께 걷는다 편","M43":"대표 그림 — 우정 — 그가 그였기 때문에, 내가 나였기 때문에(M13) 그림 재사용, 우리 제도의 한 가지 흠 — 잃고 나서야 알게 된다 편","M44":"대표 그림 — 관습 — 가장 폭군적인 스승(M06) 그림 재사용, 옷 입는 풍습에 대하여 — 옷도 관습이 만든다 편","M45":"대표 그림 — 죽음을 배우는 철학 — 하루를 온전히 사는 법(M02) 그림 재사용, 젊은 카토에 대하여 — 덕은 어떤 목숨보다 무겁다 편","M46":"대표 그림 — 후회에 대하여 — 나는 변하는 나를 그린다(M05) 그림 재사용, 같은 일에 울기도 하고 웃기도 한다 — 웃음과 눈물은 한 뿌리다 편","M47":"대표 그림 — 한가로움 — 텅 빈 들판에 자라는 잡초(M01) 그림 재사용, 고독에 대하여 — 고독은 나와 사귀는 일이다 편","M48":"대표 그림 — 대화의 기술 — 거슬리는 말에서 가장 많이 배운다(M14) 그림 재사용, 키케로에 대한 고찰 — 세상은 지혜만으로 살아지지 않는다 편","M49":"대표 그림 — 우정 — 그가 그였기 때문에, 내가 나였기 때문에(M13) 그림 재사용, 자기 영광을 나누지 않으려는 마음 — 공은 나누기 어렵다 편","M50":"대표 그림 — 관습 — 가장 폭군적인 스승(M06) 그림 재사용, 우리 사이의 불평등 — 사람 사이의 차이는 어디서 오는가 편","M51":"대표 그림 — 관습 — 가장 폭군적인 스승(M06) 그림 재사용, 사치 금지법에 대하여 — 법이 풍속을 고칠 수 없다 편","M52":"대표 그림 — 죽음을 배우는 철학 — 하루를 온전히 사는 법(M02) 그림 재사용, 잠에 대하여 — 마음이 편하면 어디서든 잠든다 편","M53":"대표 그림 — 우리 행동의 변덕 — 우리는 걸어가지 않고 떠밀린다(M12) 그림 재사용, 드뢰 전투에 대하여 — 장군은 제자리를 지킨다 편","M54":"대표 그림 — 관습 — 가장 폭군적인 스승(M06) 그림 재사용, 이름에 대하여 — 이름 하나가 사람을 바꾼다 편","M55":"대표 그림 — 나는 무엇을 아는가 — 라이몽 스봉 변호(M10) 그림 재사용, 우리 판단의 불확실함 — 판단은 늘 흔들린다 편","M56":"대표 그림 — 연습 — 죽음만은 연습해 볼 수 없다(M04) 그림 재사용, 군마에 대하여 — 말과 함께 걷는 전쟁의 기술 편","M57":"대표 그림 — 관습 — 가장 폭군적인 스승(M06) 그림 재사용, 옛 풍습에 대하여 — 옛 풍습에 오늘을 비춰 본다 편","M58":"대표 그림 — 좋고 나쁨의 맛은 생각이 정한다(M08) 그림 재사용, 데모크리토스와 헤라클레이토스 — 웃는 눈과 우는 눈 편","M59":"대표 그림 — 대화의 기술 — 거슬리는 말에서 가장 많이 배운다(M14) 그림 재사용, 말의 허무함에 대하여 — 말은 자주 속인다 편","M60":"대표 그림 — 대화의 기술 — 거슬리는 말에서 가장 많이 배운다(M14) 그림 재사용, 옛사람들의 알뜰함 — 알뜰함도 덕이 된다 편","M61":"대표 그림 — 나는 무엇을 아는가 — 라이몽 스봉 변호(M10) 그림 재사용, 카이사르의 한마디 — 욕망은 채워도 차지 않는다 편","M62":"대표 그림 — 대화의 기술 — 거슬리는 말에서 가장 많이 배운다(M14) 그림 재사용, 공허한 재치들 — 재치가 지혜는 아니다 편","M63":"대표 그림 — 상상력 — 마음이 몸을 병들게 하고 낫게 한다(M09) 그림 재사용, 냄새에 대하여 — 냄새도 마음을 움직인다 편","M64":"대표 그림 — 죽음을 배우는 철학 — 하루를 온전히 사는 법(M02) 그림 재사용, 기도에 대하여 — 기도는 말보다 마음이다 편","M65":"대표 그림 — 경험 — 내 삶을 제 나름으로 누리는 지혜(M16) 그림 재사용, 나이에 대하여 — 나이마다 다른 결실이 있다 편","M66":"대표 그림 — 대화의 기술 — 거슬리는 말에서 가장 많이 배운다(M14) 그림 재사용, 술 취함에 대하여 — 술은 약점을 드러낸다 편","M67":"대표 그림 — 죽음을 배우는 철학 — 하루를 온전히 사는 법(M02) 그림 재사용, 케아 섬의 풍습 — 스스로 목숨을 끊는 일 편","M68":"대표 그림 — 좋고 나쁨의 맛은 생각이 정한다(M08) 그림 재사용, 일은 내일로 — 오늘 일은 오늘 하라 편","M69":"대표 그림 — 나는 무엇을 아는가 — 라이몽 스봉 변호(M10) 그림 재사용, 양심에 대하여 — 양심은 제 법정을 만든다 편","M70":"대표 그림 — 우정 — 그가 그였기 때문에, 내가 나였기 때문에(M13) 그림 재사용, 명예의 상에 대하여 — 상은 사람을 어디로 이끄는가 편","M71":"대표 그림 — 아이 교육 — 잘 채운 머리보다 잘 만든 머리(M03) 그림 재사용, 자식에 대한 아버지의 애정 — 자식 사랑은 눈이 멀고 편","M72":"대표 그림 — 우리 행동의 변덕 — 우리는 걸어가지 않고 떠밀린다(M12) 그림 재사용, 파르티아 사람들의 무기 — 달아나며 싸우는 법도 있다 편","M73":"대표 그림 — 한가로움 — 텅 빈 들판에 자라는 잡초(M01) 그림 재사용, 책에 대하여 — 책은 조용한 벗이다 편","M74":"대표 그림 — 연습 — 죽음만은 연습해 볼 수 없다(M04) 그림 재사용, 남의 죽음을 보고 판단하기 — 남의 마지막을 함부로 재지 말라 편","M75":"대표 그림 — 상상력 — 마음이 몸을 병들게 하고 낫게 한다(M09) 그림 재사용, 우리 정신은 스스로 제 발을 묶는다 — 정신은 제 발을 묶는다 편","M76":"대표 그림 — 좋고 나쁨의 맛은 생각이 정한다(M08) 그림 재사용, 어려울수록 커지는 욕망 — 어려운 것이 더 탐난다 편","M77":"대표 그림 — 우정 — 그가 그였기 때문에, 내가 나였기 때문에(M13) 그림 재사용, 명예에 대하여 — 명성은 남의 입에 있다 편","M78":"대표 그림 — 나는 무엇을 아는가 — 라이몽 스봉 변호(M10) 그림 재사용, 자만에 대하여 — 스스로를 높이지 않는 법 편","M79":"대표 그림 — 나는 무엇을 아는가 — 라이몽 스봉 변호(M10) 그림 재사용, 거짓 부정에 대하여 — 거짓은 사람을 무너뜨린다 편","M80":"대표 그림 — 얼굴빛 — 역병 속에서도 마음의 자리를 지키기(M15) 그림 재사용, 양심의 자유에 대하여 — 양심은 억지로 다스릴 수 없다 편","M81":"대표 그림 — 좋고 나쁨의 맛은 생각이 정한다(M08) 그림 재사용, 우리는 순수한 것을 맛보지 못한다 — 좋고 나쁜 것이 늘 섞여 있다 편","M82":"대표 그림 — 한가로움 — 텅 빈 들판에 자라는 잡초(M01) 그림 재사용, 게으름에 반대하여 — 게으름에 삶을 맡기지 말라 편","M83":"대표 그림 — 식인종 — 야만인이라 부르기 전에(M07) 그림 재사용, 역마에 대하여 — 빠른 전달의 힘 편","M84":"대표 그림 — 우리 행동의 변덕 — 우리는 걸어가지 않고 떠밀린다(M12) 그림 재사용, 좋은 목적을 위한 나쁜 수단 — 목적이 수단을 정당화하는가 편","M85":"대표 그림 — 식인종 — 야만인이라 부르기 전에(M07) 그림 재사용, 로마의 위대함 — 위대함은 어디서 오는가 편","M86":"대표 그림 — 상상력 — 마음이 몸을 병들게 하고 낫게 한다(M09) 그림 재사용, 병 있는 체하지 말라 — 병 흉내는 병을 부른다 편","M87":"대표 그림 — 관습 — 가장 폭군적인 스승(M06) 그림 재사용, 엄지손가락에 대하여 — 작은 손가락 하나의 힘 편","M88":"대표 그림 — 잔인함에 대하여 — 덕은 고통을 이겨 낸 자리에서 더 빛난다(M11) 그림 재사용, 겁쟁이는 잔인의 어머니 — 겁은 잔인함을 낳는다 편","M89":"대표 그림 — 경험 — 내 삶을 제 나름으로 누리는 지혜(M16) 그림 재사용, 모든 것에는 제 계절이 있다 — 때가 되면 때에 맞게 편","M90":"대표 그림 — 잔인함에 대하여 — 덕은 고통을 이겨 낸 자리에서 더 빛난다(M11) 그림 재사용, 덕에 대하여 — 덕은 어디서 빛나는가 편","M91":"대표 그림 — 관습 — 가장 폭군적인 스승(M06) 그림 재사용, 기이한 아이에 대하여 — 이상함도 신의 뜻이다 편","M92":"대표 그림 — 잔인함에 대하여 — 덕은 고통을 이겨 낸 자리에서 더 빛난다(M11) 그림 재사용, 분노에 대하여 — 분노는 제 눈을 가린다 편","M93":"대표 그림 — 대화의 기술 — 거슬리는 말에서 가장 많이 배운다(M14) 그림 재사용, 세네카와 플루타르코스의 변호 — 현자는 가난하지도 부유하지도 않다 편","M94":"대표 그림 — 얼굴빛 — 역병 속에서도 마음의 자리를 지키기(M15) 그림 재사용, 스푸리나의 이야기 — 얼굴보다 마음을 지켜라 편","M95":"대표 그림 — 우리 행동의 변덕 — 우리는 걸어가지 않고 떠밀린다(M12) 그림 재사용, 카이사르의 전쟁술에 대한 관찰 — 카이사르는 이렇게 싸웠다 편","M96":"대표 그림 — 대화의 기술 — 거슬리는 말에서 가장 많이 배운다(M14) 그림 재사용, 세 명의 좋은 아내 — 좋은 아내는 어떻게 사는가 편","M97":"대표 그림 — 우정 — 그가 그였기 때문에, 내가 나였기 때문에(M13) 그림 재사용, 가장 뛰어난 사람들 — 가장 위대한 사람은 누구인가 편","M98":"대표 그림 — 죽음을 배우는 철학 — 하루를 온전히 사는 법(M02) 그림 재사용, 아버지와 닮은 자식 — 의학은 믿을 만한가 편","M99":"대표 그림 — 대화의 기술 — 거슬리는 말에서 가장 많이 배운다(M14) 그림 재사용, 유용함과 정직함 — 유용함과 정직함 사이에서 편","M100":"대표 그림 — 한가로움 — 텅 빈 들판에 자라는 잡초(M01) 그림 재사용, 세 가지 교제 — 사람과 책을 벗 삼는 법 편","M101":"대표 그림 — 후회에 대하여 — 나는 변하는 나를 그린다(M05) 그림 재사용, 기분 전환에 대하여 — 마음을 다른 곳으로 돌리기 편","M102":"대표 그림 — 우정 — 그가 그였기 때문에, 내가 나였기 때문에(M13) 그림 재사용, 베르길리우스의 시에 대하여 — 사랑은 사람을 솔직하게 한다 편","M103":"대표 그림 — 식인종 — 야만인이라 부르기 전에(M07) 그림 재사용, 마차에 대하여 — 화려함 뒤에 가려진 폭력 편","M104":"대표 그림 — 우정 — 그가 그였기 때문에, 내가 나였기 때문에(M13) 그림 재사용, 높은 자리의 불편함 — 높이 오르면 발이 보이지 않는다 편","M105":"대표 그림 — 관습 — 가장 폭군적인 스승(M06) 그림 재사용, 허영에 대하여 — 허영은 우리를 어디로 이끄는가 편","M106":"대표 그림 — 대화의 기술 — 거슬리는 말에서 가장 많이 배운다(M14) 그림 재사용, 의지를 아껴 쓰는 일 — 도움에도 한계가 있다 편","M107":"대표 그림 — 상상력 — 마음이 몸을 병들게 하고 낫게 한다(M09) 그림 재사용, 절름발이에 대하여 — 사람 마음은 기적을 좋아한다 편"};
   var AUDIO_TEXT = {"M01_1":"정해진 목표가 없는 영혼은 길을 잃는다. 모든 곳에 있는 것은 어디에도 있지 않은 것이다.","M01_2":"풀려난 말처럼 내달리는 정신이 낳은 망상을, 나는 그저 적어 내려가기로 했다.","M02_1":"철학한다는 것은 죽음을 배우는 일이다. 학문과 명상이 영혼을 몸에서 조금씩 떼어 놓기 때문이다.","M02_2":"죽음을 미리 생각하는 일이 곧 자유를 미리 생각하는 일이다. 죽음을 배운 사람은 남을 섬기는 일도 잊었다.","M03_1":"아이에게 가르침을 맡길 스승은 지식이 가득 찬 머리보다 잘 만들어진 머리를 가진 사람이어야 한다.","M03_2":"세상은 사람이 자기 자신을 바르게 알아 보는 거울이다.","M04_1":"죽는 일만은 우리가 미리 해 볼 수 없다. 우리는 모두 죽음 앞에서 첫날의 견습생이다.","M04_2":"나는 내 가장 큰 공부인 죽음조차 미리 맛볼 수 있게 된 셈이라고.","M05_1":"나는 있는 모습이 아니라, 시간 속에서 흘러가는 나를 그린다.","M05_2":"후회는 우리의 뜻을 스스로 뒤집는 일이다. 나는 다만 잘못을 보고 고치려 한다.","M06_1":"관습은 참으로 폭력적이고 교활한 학교 교사다. 조용히 들어와 왕좌에 앉더니, 이윽고 폭군의 얼굴을 드러낸다.","M06_2":"우리가 양심의 법칙이라 부르는 것도 사실은 관습에서 태어난다.","M07_1":"사람들은 저마다 자기 풍속이 아닌 것은 무엇이든 야만이라 부른다.","M07_2":"우리는 이성의 규칙으로 그들을 야만이라 부를 수 있다. 그러나 우리 자신을 보면 우리가 어느 면에서는 그들보다 더 야만적이다.","M08_1":"사람을 괴롭히는 것은 사물이 아니라 사물에 대해 품은 우리의 생각이다.","M08_2":"우리가 겪는 괴로움의 절반은 그것을 괴로움이라 이름 붙이는 데서 온다.","M09_1":"나는 상상의 힘을 크게 느끼는 사람이다. 사람마다 이 힘에 흔들리지만, 어떤 사람은 이 힘에 온통 뒤집힌다.","M09_2":"우리는 무엇이든 믿기 전에, 우리 마음이 먼저 꾸며 놓은 그림을 한 번 들여다봐야 한다.","M10_1":"나는 무엇을 아는가. 이 물음이 나의 저울이다.","M10_2":"인간의 가장 큰 병은 안다는 생각이다. 모른다는 것을 아는 것이 가장 높은 지혜다.","M11_1":"나는 잔인함을 다른 어떤 악보다도 싫어한다. 그것은 모든 악의 꼭대기다.","M11_2":"성격이 순해서 착한 것과, 분노를 이겨 낸 덕은 다르다. 덕은 값을 치러서 얻은 것이라 더 값지다.","M12_1":"사람의 행동을 잣대로 대려는 이들은 늘 곤란해진다. 같은 사람이 어제와 오늘 서로 모순되기 때문이다.","M12_2":"우리는 걷는 것이 아니라 떠밀린다. 물 위에 뜬 것처럼, 때로 부드럽게 때로 거칠게 밀려간다.","M13_1":"그가 그였기 때문에, 내가 나였기 때문에. 그 이상의 이유는 내 말로 설명할 수 없다.","M13_2":"우정은 하나의 영혼이 두 몸에 사는 것이다. 그래서 서로 빌려주고 갚는 일이 있을 수 없다.","M14_1":"정신의 가장 유익하고 자연스러운 훈련은, 내 생각을 나와 견주어 보는 대화다.","M14_2":"나는 남을 이기려고 말하지 않는다. 다만 조금 더 바르게 보려고 말한다.","M15_1":"집 안팎으로 역병이 휩쓸었을 때, 나는 삶을 새 처지에 맞추어 고쳐 보는 법을 배웠다.","M15_2":"얼굴은 약한 보증일 뿐이지만, 그래도 하나의 문이다.","M16_1":"나는 새로운 것을 가르치려는 것이 아니라, 내가 겪은 것을 그대로 늘어놓을 뿐이다.","M16_2":"내 처지를 충실히 누릴 줄 아는 것, 그것이 신과 같은 완성이다."};
 
   var CAT_NAME = { P1: '나를 돌아보는 글쓰기', P2: '편견을 내려놓는 눈', P3: '흔들리는 세상 속에서 살아가기', I: '핵심 개념' };
@@ -392,17 +392,20 @@
     var ids = doneIds();
     var stars = totalStars();
     var p3 = ids.filter(function (id) { return S.prog[id].stars === 3; }).length;
+    var coreDone = ids.filter(function (id) { return CH_BY[id] && CH_BY[id].core === 1; }).length;
     function partDone(p) { return CH.filter(function (c) { return c.part === p; }).every(function (c) { return ids.indexOf(c.id) >= 0; }); }
     var qs = quizStats();
     var conds = {
       b_first: ids.length >= 1,
       b_p1: partDone('P1'), b_p2: partDone('P2'), b_p3: partDone('P3'),
+      b_core16: coreDone >= 16,
       b_all: ids.length >= CH.length,
       b_star8: p3 >= 8,
       b_star24: stars >= 24,
+      b_star75: stars >= 75,
       b_perfect: stars >= MAXS,
-      b_read1: readCount() >= 1, b_read10: readCount() >= 10, b_read28: readCount() >= CARD_N,
-      b_quiz1: qs.solved >= 1, b_quiz14: qs.correct >= Math.ceil(QUIZ_N / 2), b_quiz28: qs.correct >= QUIZ_N,
+      b_read1: readCount() >= 1, b_read10: readCount() >= 10, b_read30: readCount() >= 30, b_read28: readCount() >= CARD_N,
+      b_quiz1: qs.solved >= 1, b_quiz14: qs.correct >= Math.ceil(QUIZ_N / 2), b_quiz20: qs.correct >= 20, b_quiz28: qs.correct >= QUIZ_N,
       b_concept: conceptRead() >= conceptTotal() && conceptTotal() > 0
     };
     var fresh = [];
@@ -433,11 +436,13 @@
   }
 
   /* ── hub ─────────────────────────────────── */
-  function hubMeta(s, st, done) {
-    return '<span class="meta">' + (s.core ? '<span class="ttag voice">★ 음성·전용화</span>' : '') + (s.tag ? '<span class="ttag">' + esc(s.tag) + '</span>' : '') +
+  function hubMeta(s, st, done, compact) {
+    return '<span class="meta">' +
+      (s.core === 1 ? '<span class="ttag voice">★ 음성·전용화</span>' : '<span class="ttag pic">대표 그림</span>') +
+      (!compact && s.tag ? '<span class="ttag">' + esc(s.tag) + '</span>' : '') +
       starsHTML(st) +
       (done ? '<span class="done-tag">' + (st === 3 ? '만점 완료' : '완료') + '</span>' : '') +
-      '<span class="who">' + esc(s.hero) + '</span>' +
+      (compact ? '' : '<span class="who">' + esc(s.hero) + '</span>') +
       '<span class="go">' + (done ? '다시 →' : '도전 →') + '</span></span>';
   }
   function renderHub() {
@@ -461,21 +466,41 @@
     }
     var p = PARTS[ui.part];
     var list = CH.filter(function (s) { return s.part === ui.part; });
+    var coreList = list.filter(function (s) { return s.core === 1; });
     var partStars = 0, partDoneN = 0;
     list.forEach(function (s) { var pr = S.prog[s.id]; if (pr && pr.stars >= 1) { partDoneN++; partStars += pr.stars; } });
     $('partTitle').textContent = PART_ICON[ui.part] + ' ' + p.name + ' — ' + p.theme;
     $('partProg').textContent = partDoneN + '/' + list.length + ' 완료 · ★ ' + partStars + '/' + (list.length * 3);
     $('partOne').textContent = p.one;
 
+    var cv = $('chapView');
+    if (cv) {
+      var vb = cv.querySelectorAll('button');
+      for (var vi = 0; vi < vb.length; vi++) {
+        var mode = vb[vi].getAttribute('data-chapmode');
+        var von = mode === ui.chapMode;
+        vb[vi].classList.toggle('on', von);
+        vb[vi].setAttribute('aria-selected', von ? 'true' : 'false');
+        vb[vi].textContent = (mode === 'core' ? '★ 대표 ' + coreList.length + '편' : '전체 ' + list.length + '편');
+      }
+    }
+    var shown = ui.chapMode === 'core' ? coreList : list;
     var h = '';
-    list.forEach(function (s) {
+    shown.forEach(function (s) {
       var pr = S.prog[s.id];
       var st = (pr && pr.stars) || 0;
       var done = st >= 1;
-      h += '<button class="mcard c' + s.part + '" type="button" data-open="' + s.id + '">' +
-        '<span class="mthumb"><img src="img/' + (s.img || s.id) + '.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="mcode"><b>' + s.id + '</b><span>' + esc(s.seal) + '</span></span></span>' +
-        '<span class="mbody"><h3>' + hjHtml(s.title) + '<small class="hj-t">' + hjHtml(s.hanja) + '</small></h3>' +
-        '<p class="hj-s">' + hjHtml(s.sub) + '</p>' + hubMeta(s, st, done) + '</span></button>';
+      if (s.core === 1) {
+        h += '<button class="mcard c' + s.part + '" type="button" data-open="' + s.id + '">' +
+          '<span class="mthumb"><img src="img/' + (s.img || s.id) + '.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="mcode"><b>' + s.id + '</b><span>' + esc(s.seal) + '</span></span></span>' +
+          '<span class="mbody"><h3>' + hjHtml(s.title) + '<small class="hj-t">' + hjHtml(s.hanja) + '</small></h3>' +
+          '<p class="hj-s">' + hjHtml(s.sub) + '</p>' + hubMeta(s, st, done, false) + '</span></button>';
+      } else {
+        h += '<button class="mcard compact c' + s.part + '" type="button" data-open="' + s.id + '">' +
+          '<span class="mthumb"><img src="img/' + (s.img || s.id) + '.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="mcode"><b>' + s.id + '</b><span>' + esc(s.seal) + '</span></span></span>' +
+          '<span class="mbody"><h3>' + hjHtml(s.title) + '<small class="hj-t">' + hjHtml(s.hanja) + '</small></h3>' +
+          '<p class="hj-s">' + hjHtml(s.sub) + '</p>' + hubMeta(s, st, done, true) + '</span></button>';
+      }
     });
     $('missionList').innerHTML = h;
   }
@@ -584,7 +609,7 @@
       if (itss.length) {
         itsh = '<div class="tocPills tfPills">' + itss.map(function (sid) {
           var sc = CH_BY[sid];
-          return '<button class="tocpill c' + sc.part + '" type="button" data-opensc="' + sid + '" aria-label="' + sc.id + ' ' + esc(sc.title) + ' 편 바로 열기"><b>' + sc.id + '</b> ' + esc(sc.title) + ' ▶</button>';
+          return '<button class="tocpill c' + sc.part + '" type="button" data-opensc="' + sid + '" aria-label="' + sc.id + ' ' + esc(sc.title) + ' 편 바로 열기"><b>' + sc.id + '</b> ' + esc(sc.title) + (sc.core === 1 ? '<i class="tocVo">★ 음성·전용화</i>' : '<i class="tocVo">대표 그림</i>') + ' ▶</button>';
         }).join('') + '</div>';
       }
       h += '<li class="tfRow"><span class="tfN" aria-hidden="true">' + TOC_CIRC[it.n - 1] + '</span>' +
@@ -593,7 +618,7 @@
         '<span class="tfDesc">' + esc(it.desc) + '</span>' + itsh + '</li>';
     });
     var covRows = TOC.filter(function (t) { return tocStories(t).length; }).length;
-    h += '</ol><p class="tfSum">' + esc(STRUCT.totalLabel) + ' · 핵심 <b>' + CH.length + '편</b> <span>(' + MAXS + '★ · 《수상록》 ' + TOC.length + '장 가운데 ' + covRows + '항목과 3권 상자에 수록)</span></p></section>';
+    h += '</ol><p class="tfSum">' + esc(STRUCT.totalLabel) + ' · 완판 <b>' + CH.length + '편</b> <span>(' + MAXS + '★ · 《수상록》 ' + TOC.length + '장 가운데 ' + covRows + '항목 수록 · 전 3권 구조)</span></p></section>';
     return h;
   }
   /* 편명의 뜻과 번호로 꼽힌 가르침(삼가분진 세 기둥 · 신의를 보인 네 왕 · 정관의 세 거울 등)을 상자로 보여 준다.
@@ -646,7 +671,7 @@
           h += '<div class="tocPills">';
           ss.forEach(function (sid) {
             var sc = CH_BY[sid];
-            h += '<button class="tocpill c' + sc.part + '" type="button" data-opensc="' + sid + '" aria-label="' + sc.id + ' ' + esc(sc.title) + ' 편 바로 열기"><b>' + sc.id + '</b> ' + esc(sc.title) + ' ▶</button>';
+            h += '<button class="tocpill c' + sc.part + '" type="button" data-opensc="' + sid + '" aria-label="' + sc.id + ' ' + esc(sc.title) + ' 편 바로 열기"><b>' + sc.id + '</b> ' + esc(sc.title) + (sc.core === 1 ? '<i class="tocVo">★ 음성·전용화</i>' : '<i class="tocVo">대표 그림</i>') + ' ▶</button>';
           });
           h += '</div>';
         }
@@ -674,7 +699,7 @@
     var qs = quizStats();
     var wrongN = S.quiz.wrong.length;
     var sum;
-    if (qs.solved === 0) sum = '아직 퀴즈를 풀지 않았어요. 《수상록》 핵심 16편과 수상록 백과에서 배운 내용을 ' + QUIZ_N + '문항으로 확인해 보세요.';
+    if (qs.solved === 0) sum = '아직 퀴즈를 풀지 않았어요. 《수상록》 전 ' + CH.length + '편과 수상록 백과에서 배운 내용을 ' + QUIZ_N + '문항으로 확인해 보세요.';
     else sum = '지금까지 ' + qs.solved + '문항 풀이 · 정답 ' + qs.correct + '문항' + (wrongN ? ' · 다시 풀 오답 ' + wrongN + '문항' : ' · 오답 없음!');
     $('quizSummary').textContent = sum;
     var bw = $('btnQuizWrong');
@@ -809,7 +834,7 @@
     var qkey = sc.id + '_' + (play.step + 1);
     var h = '<div class="stepdots"><div class="dot on"></div><div class="dot' + (play.step >= 1 ? ' on' : '') + '"></div><span>' + (play.step + 1) + ' / ' + sc.steps.length + '단계 · ' + sc.id + '</span></div>' +
       '<div class="scene">' +
-      '<div class="sbanner"><img src="img/' + (sc.img || sc.id) + '.jpg" alt="' + esc(SCENE_ALT[sc.id] || '') + '" width="480" height="270" decoding="async"></div>' +
+      '<div class="sbanner"><img src="img/' + (sc.img || sc.id) + '.jpg" alt="' + esc(SCENE_ALT[sc.id] || '') + '" width="480" height="270" decoding="async">' + (sc.core === 1 ? '' : '<span class="picmark">대표 그림</span>') + '</div>' +
       (AUDIO_TEXT[qkey] === st.quote ? '<div class="sbar"><button class="audiobtn" type="button" data-audio-btn="' + sc.id + '" data-audio-step="' + play.step + '" aria-pressed="false" title="' + esc(st.quote) + '">🔊 명대사 듣기</button></div>' : '') +
       '<div class="stop"><div class="embwrap">' + emblem(sc.seal, sc.part) + '</div>' +
       '<div style="min-width:0"><div class="stag">' + PART_ICON[sc.part] + ' ' + part.name + ' · ' + esc(sc.era) + (sc.tag && sc.tag !== sc.era ? ' · ' + esc(sc.tag) : '') + '</div><h2>' + esc(sc.title) + '</h2><div class="stitle">' + (play.step + 1) + '단계 · ' + esc(st.title) + '</div></div></div>' +
@@ -884,7 +909,7 @@
     var ids = doneIds();
     var allDone = ids.length >= CH.length;
     var starTotal = totalStars();
-    if (allDone && !S.certDate) { S.certDate = todayStr(); jset(K.certDate, S.certDate); queueToast('🎉 《수상록》 핵심 ' + CH.length + '편을 모두 완주! 수료증이 열렸어요'); }
+    if (allDone && !S.certDate) { S.certDate = todayStr(); jset(K.certDate, S.certDate); queueToast('🎉 《수상록》 전 ' + CH.length + '편을 모두 완주! 수료증이 열렸어요'); }
     if (allDone && starTotal >= MAXS) queueToast('🏆 ' + MAXS + '/' + MAXS + ' 만점! 나는 무엇을 아는가를 묻는 사람이 되셨어요');
     evaluateBadges();
     renderHub();
@@ -928,7 +953,11 @@
     h += '</div></div>';
 
     var akey = sc.id + '_1';
-    h += '<div class="rbar"><button class="audiobtn" type="button" data-audio-btn="' + sc.id + '" data-audio-step="0" aria-pressed="false" title="' + esc(AUDIO_TEXT[akey] || '') + '">🔊 명대사 듣기</button><p class="audcap">“' + esc(AUDIO_TEXT[akey]) + '”</p></div>';
+    if (typeof AUDIO_TEXT[akey] === 'string') {
+      h += '<div class="rbar"><button class="audiobtn" type="button" data-audio-btn="' + sc.id + '" data-audio-step="0" aria-pressed="false" title="' + esc(AUDIO_TEXT[akey] || '') + '">🔊 명대사 듣기</button><p class="audcap">“' + esc(AUDIO_TEXT[akey]) + '”</p></div>';
+    } else {
+      h += '<div class="rbar"><span class="pictag">🖼 대표 그림과 함께 보는 이야기예요</span></div>';
+    }
     h += '<div class="rblock actual"><div class="rh">📜 몽테뉴가 전하는 실제 이야기</div><p class="rquote' + (hasHanja(sc.actual) ? ' hjp' : '') + '">' + hjHtml(sc.actual) + '</p></div>';
     h += '<div class="rblock lesson"><div class="rh">🖋️ 수상록이 남긴 한 줄</div><p>“' + hjHtml(sc.lesson) + '”</p></div>';
     h += '<div class="rblock apply"><div class="rh">🌿 오늘의 삶에 적용</div><p>' + hjHtml(sc.apply) + '</p></div>';
@@ -970,8 +999,8 @@
     inp.placeholder = DEFAULT_NAME;
     $('certDate').textContent = S.certDate || todayStr();
     $('certSentence').textContent = stars >= MAXS
-      ? '《수상록》 핵심 ' + CH.length + '편을 모두 3★ 만점(' + MAXS + '★)으로 나를 돌아보고 편견을 내려놓는 지혜를 마음에 새겼기에 이 수료증을 드립니다.'
-      : '《수상록》 핵심 ' + CH.length + '편을 모두 완주하여 나를 돌아보고 세상을 너그러이 보는 지혜를 익혔기에 이 수료증을 드립니다.';
+      ? '《수상록》 전 ' + CH.length + '편을 모두 3★ 만점(' + MAXS + '★)으로 나를 돌아보고 편견을 내려놓는 지혜를 마음에 새겼기에 이 수료증을 드립니다.'
+      : '《수상록》 전 ' + CH.length + '편을 모두 완주하여 나를 돌아보고 세상을 너그러이 보는 지혜를 익혔기에 이 수료증을 드립니다.';
     $('certStats').innerHTML =
       '<div><b>' + ids.length + '/' + CH.length + '</b><span>편</span></div>' +
       '<div><b>' + stars + '/' + MAXS + '</b><span>별</span></div>' +

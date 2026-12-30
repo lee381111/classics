@@ -30,7 +30,7 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <div class="hero-txt">
         <span class="hero-kicker"><span class="hero-it">Ἐγχειρίδιον</span> · Ἐπίκτητος · 니코폴리스</span>
         <h1>에픽테토스 어록<br>내 마음의 자유를 지키는 법</h1>
-        <p>《담화록》 4권 구조 · 《엔케이리디온》 53장 목차 · 핵심 16편 · 48★ · 28장 백과 · 28문항 퀴즈 — 니코폴리스의 강의실에서 에게해의 별밤까지</p>
+        <p>《담화록》 4권 구조 · 《엔케이리디온》 53장 완판 · 전 50편 · 150★ · 62장 백과 · 44문항 퀴즈 — 대표 16편의 전용 그림·음성과 완판 34편의 대표 그림을 함께</p>
       </div>
     </div>
     <div class="stats" id="hubStats"></div>
@@ -41,9 +41,13 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
     </div>
     <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
-      <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🏺 통제할 수 있는 것과 없는 것</b><small>제1부 · 5편</small></button>
-      <button type="button" data-part="P2" role="tab" aria-selected="false"><b>⚖️ 욕망과 판단을 다스리는 법</b><small>제2부 · 6편</small></button>
-      <button type="button" data-part="P3" role="tab" aria-selected="false"><b>🌿 흔들리지 않는 삶과 세상의 역할</b><small>제3부 · 5편</small></button>
+      <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🏺 통제할 수 있는 것과 없는 것</b><small>제1부 · 15편</small></button>
+      <button type="button" data-part="P2" role="tab" aria-selected="false"><b>⚖️ 욕망과 판단을 다스리는 법</b><small>제2부 · 18편</small></button>
+      <button type="button" data-part="P3" role="tab" aria-selected="false"><b>🌿 흔들리지 않는 삶과 세상의 역할</b><small>제3부 · 17편</small></button>
+    </div>
+    <div class="chapview" id="chapView" role="tablist" aria-label="편 보기 범위">
+      <button type="button" data-chapmode="all" class="on" role="tab" aria-selected="true">전체 15편</button>
+      <button type="button" data-chapmode="core" role="tab" aria-selected="false">★ 대표 5편</button>
     </div>
     <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
     <p class="camp-one" id="partOne"></p>
@@ -55,10 +59,10 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
   <section id="view-sci" class="view" hidden>
     <div class="camp-head"><h2>📜 에픽테토스 백과</h2><span id="sciProg"></span></div>
     <div class="chips" id="sciChips" role="tablist" aria-label="백과 분류">
-      <button type="button" class="chip on" data-filter="all" role="tab" aria-selected="true">전체 28</button>
-      <button type="button" class="chip" data-filter="P1" role="tab" aria-selected="false">🏺 통제할 수 있는 것과 없는 것 5</button>
-      <button type="button" class="chip" data-filter="P2" role="tab" aria-selected="false">⚖️ 욕망과 판단을 다스리는 법 6</button>
-      <button type="button" class="chip" data-filter="P3" role="tab" aria-selected="false">🌿 흔들리지 않는 삶과 세상의 역할 5</button>
+      <button type="button" class="chip on" data-filter="all" role="tab" aria-selected="true">전체 62</button>
+      <button type="button" class="chip" data-filter="P1" role="tab" aria-selected="false">🏺 통제할 수 있는 것과 없는 것 15</button>
+      <button type="button" class="chip" data-filter="P2" role="tab" aria-selected="false">⚖️ 욕망과 판단을 다스리는 법 18</button>
+      <button type="button" class="chip" data-filter="P3" role="tab" aria-selected="false">🌿 흔들리지 않는 삶과 세상의 역할 17</button>
       <button type="button" class="chip" data-filter="I" role="tab" aria-selected="false">🧭 핵심 개념 12</button>
     </div>
     <div id="sciList" class="mlist"></div>
@@ -68,8 +72,8 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
   <section id="view-quiz" class="view" hidden>
     <div id="quizHome" class="tile">
       <h2>🏆 에픽테토스 퀴즈</h2>
-      <p id="quizSummary">아직 퀴즈를 풀지 않았어요. 《에픽테토스 어록》 핵심 16편과 에픽테토스 백과에서 배운 내용을 28문항으로 확인해 보세요.</p>
-      <button class="bigbtn" id="btnQuizStart" type="button">퀴즈 시작 (28문항)</button>
+      <p id="quizSummary">아직 퀴즈를 풀지 않았어요. 《에픽테토스 어록》 전 50편과 에픽테토스 백과에서 배운 내용을 44문항으로 확인해 보세요.</p>
+      <button class="bigbtn" id="btnQuizStart" type="button">퀴즈 시작 (44문항)</button>
       <button class="bigbtn retry" id="btnQuizWrong" type="button" hidden>🔁 오답만 다시 풀기</button>
     </div>
     <div id="quizPlay"></div>
@@ -92,8 +96,8 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="resetTitle">기록을 0으로 초기화할까요?</h2>
       <div class="why"><b>초기화하면 이렇게 돼요</b>
         <ul>
-          <li>모은 별과 완료한 편(0/16)</li>
-          <li>읽은 에픽테토스 백과 28장과 퀴즈 정답</li>
+          <li>모은 별과 완료한 편(0/50)</li>
+          <li>읽은 에픽테토스 백과 62장과 퀴즈 정답</li>
           <li>모은 배지와 완주 수료증</li>
         </ul>
       </div>
@@ -120,15 +124,15 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <div class="ovscroll">
       <span class="tag">사용설명서</span>
       <h2 id="helpTitle">📖 처음 쓰는 분을 위한 사용설명서</h2>
-      <p class="helplead">에픽테토스(Ἐπίκτητος)의 《담화록(Διατριβαί)》 4권과 《엔케이리디온(Ἐγχειρίδιον)》 53장을 핵심 16편의 두 단계 선택형 이야기로 담았어요. “모든 것 가운데 우리에게 달린 것과 그렇지 않은 것이 있다”는 첫 문장에서 시작해, 욕망과 판단을 다스리는 법, 그리고 클레안테스의 노래로 운명을 따르는 자유까지 — 그리스 도기와 올리브, 테라코타의 빛으로 열여섯 편을 만나요.</p>
+      <p class="helplead">에픽테토스(Ἐπίκτητος)의 《담화록(Διατριβαί)》 4권과 《엔케이리디온(Ἐγχειρίδιον)》 53장 전편을 50편의 두 단계 선택형 이야기로 담았어요. 대표 16편은 전용 그림과 명대사 음성으로, 완판 34편은 대표 그림과 함께 — “모든 것 가운데 우리에게 달린 것과 그렇지 않은 것이 있다”는 첫 문장에서 클레안테스의 노래까지 만나요.</p>
       <section class="hsec">
-        <h3>🪔 3개 부 · 16편 · 48★ <small>《엔케이리디온》 53장 · 《담화록》 4권 구조 목차</small></h3>
+        <h3>🪔 3개 부 · 전 50편 · 150★ <small>《엔케이리디온》 53장 완판 · 《담화록》 4권 구조 목차</small></h3>
         <ul>
-          <li><b>🏺 제1부 · 통제할 수 있는 것과 없는 것 (5편)</b> E01 두 갈래의 세상 — 통제할 수 있는 것과 없는 것 · E02 원하는 대로가 아니라, 되어 가는 대로 · E03 남의 시선이라는 저울 · E04 이길 수 있는 싸움에만 나서는 승리 · E05 무엇에도 기대지 않는 자유</li>
-          <li><b>⚖️ 제2부 · 욕망과 판단을 다스리는 법 (6편)</b> E06 욕망과 회피의 두 마리 말 · E07 항아리도 사람도 있는 그대로 사랑하기 · E08 날 괴롭히는 것은 사물이 아니라 생각 · E09 모든 일에는 두 손잡이가 있다 · E10 쾌락이 부르는 순간, 한 박자 멈추기 · E11 화내기 전에 먼저 묻는 것</li>
-          <li><b>🌿 제3부 · 흔들리지 않는 삶과 세상의 역할 (5편)</b> E12 주어진 배역을 연기하는 법 · E13 잃은 것이 아니라 돌려준 것 · E14 잔치에서 접시가 돌아올 때 · E15 가족과 이웃, 관계가 정하는 나의 의무 · E16 클레안테스의 세 문장 — 운명을 따르는 자유</li>
+          <li><b>🏺 제1부 · 통제할 수 있는 것과 없는 것 (15편)</b> 대표 5편 E01~E05(두 갈래의 세상 · 원하는 대로가 아니라, 되어 가는 대로 · 남의 시선이라는 저울 · 이길 수 있는 싸움에만 나서는 승리 · 무엇에도 기대지 않는 자유)과 완판 10편 E17·E18·E20·E23·E27·E28·E29·E30·E38·E42(일을 시작하기 전에 · 말이 아니라 내 것에 우쭐대라 · 닥치는 일마다 능력을 찾으라 · 까마귀가 울어도 · 앉지 못한 자리 · 남의 항아리가 깨질 때 · 빗나가라고 세운 표적은 없다 · 마음은 남에게 맡기지 말라 · 못을 피하듯 마음의 주권을 조심하라 · 부유함과 사람다움은 다른 말이다)</li>
+          <li><b>⚖️ 제2부 · 욕망과 판단을 다스리는 법 (18편)</b> 대표 6편 E06~E11(욕망과 회피의 두 마리 말 · 항아리도 사람도 있는 그대로 사랑하기 · 날 괴롭히는 것은 사물이 아니라 생각 · 모든 일에는 두 손잡이가 있다 · 쾌락이 부르는 순간, 한 박자 멈추기 · 화내기 전에 먼저 묻는 것)과 완판 12편 E21·E22·E24·E25·E26·E31·E35·E41·E43·E45·E46·E47(진보의 값 · 우는 사람 곁에서 · 모욕은 말이 아니라 생각이 만든다 · 비웃음을 각오하라 · 남을 기쁘게 하려는 순간 · 일의 앞뒤를 헤아린 뒤에 시작하라 · 옳다고 알면 남의 눈을 피하지 말라 · 몸에만 쓰는 정성은 재능 없음의 표시 · 빠르다고 나쁘다 말하지 말라 · 검소함도 뽐내면 허영이 된다 · 이익과 해를 바깥에서 찾지 말라 · 해석이 아니라 삶으로)</li>
+          <li><b>🌿 제3부 · 흔들리지 않는 삶과 세상의 역할 (17편)</b> 대표 5편 E12~E16(주어진 배역을 연기하는 법 · 잃은 것이 아니라 돌려준 것 · 잔치에서 접시가 돌아올 때 · 가족과 이웃, 관계가 정하는 나의 의무 · 클레안테스의 세 문장)과 완판 12편 E19·E32·E33·E34·E36·E37·E39·E40·E44·E48·E49·E50(배 위에서 · 신을 바르게 아는 법 · 점술 앞에서 · 너의 품격을 정하라 · 잔치에서 가장 큰 몫을 고르지 말라 · 힘에 넘는 배역을 맡지 말라 · 재산의 척도는 몸 · 존중을 꾸밈으로만 얻으려 하지 말라 · 철학자라 말하지 말고 그렇게 살라 · 스스로 정한 규칙을 법처럼 지켜라 · 얼마나 더 미룰 것인가 · 철학의 세 주제)</li>
         </ul>
-        <p class="hnote">편마다 2번의 선택이 있고 별은 1~3개예요. 16편을 모두 3★로 받으면 <b>48★ 만점!</b> 《엔케이리디온》 전 53장 가운데 16편이 다루는 19개 장과 《담화록》 4권을 목차에 정직하게 표시했어요.</p>
+        <p class="hnote">편마다 2번의 선택이 있고 별은 1~3개예요. 전 50편을 모두 3★로 받으면 <b>150★ 만점!</b> 《엔케이리디온》 53장 전편이 목차에 ✓ 수록으로 표시돼요 — 대표 16편이 19개 장을, 완판 34편이 나머지 34개 장을 맡습니다. 부 탭 아래 <b>전체 / ★ 대표</b> 단추로 한 부의 모든 편과 음성·전용화 대표 편만 골라 볼 수 있어요.</p>
       </section>
       <section class="hsec">
         <h3>🎮 선택하며 배우는 방법</h3>
@@ -137,22 +141,22 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
           <li><b>바로 결과</b> 선택하면 그 선택의 결과를 한 줄로 보여 줘요. 이어서 더 깊은 2단계 선택이 열려요.</li>
           <li><b>결과 카드</b> 📜 에픽테토스가 전하는 실제 이야기, 🖋️ 에픽테토스가 남긴 한 줄, 🌿 오늘의 삶에 적용, ⭐ 3★ 만점까지 아쉬운 점(또는 ✨ 만점 달성)을 보여 줘요. 네 가지 지표(자유 · 분별 · 평정 · 실천)도 함께 살펴보세요.</li>
           <li><b>📚 관련 편 카드</b> 결과 카드의 버튼을 누르면 그 편의 백과 카드로 바로 이동해요. 마음에 들면 “다시 도전”으로 별을 올려 보세요.</li>
-          <li><b>🖼 그림 · 🔊 명대사 듣기</b> 열여섯 편 모두 전용 고대 그리스 수채화·유화풍 그림과 <b>🔊 명대사 듣기</b>가 있어요(누르면 1단계·2단계 각각의 명대사를 친근한 목소리로 들려줘요). 허브와 장면 화면의 <b>🔊</b> 버튼으로 장면에 들어갈 때 자동으로 들리는 소리를 켜고 끌 수 있어요. 각 장에는 원문 그리스어(Ἐγχειρίδιον·Διατριβαί) 표제가 함께 붙어 있어요.</li>
-          <li><b>🎵 선택별 효과음</b> 선택에 따라 <b>✨ 지혜로운 선택</b>은 맑은 종소리, <b>👌 괜찮은 선택</b>은 가벼운 나무 소리, <b>⚠️ 아쉬운 선택</b>은 낮은 북소리로 다르게 들려요. 결과 카드(1~2★ / 3★ 만점)·퀴즈 정답·오답·48★ 만점 수료증에도 각각 다른 효과음이 나며, <b>🔊</b> 버튼으로 명대사 소리와 효과음을 함께 끌 수 있어요.</li>
+          <li><b>🖼 그림 · 🔊 명대사 듣기</b> 대표 16편(E01~E16)은 전용 고대 그리스 수채화·유화풍 그림과 <b>🔊 명대사 듣기</b>가 있고(단계마다 명대사를 친근한 목소리로 들려줘요), 완판 34편(E17~E50)은 대표 16편의 그림을 다시 쓰는 <b>대표 그림</b> 편이라 음성 버튼이 없어요(가짜 버튼을 두지 않았어요). 허브와 장면 화면의 <b>🔊</b> 버튼으로 자동 재생 소리를 켜고 끌 수 있어요. 모든 편에 원문 그리스어(Ἐγχειρίδιον·Διατριβαί) 표제가 붙어 있어요.</li>
+          <li><b>🎵 선택별 효과음</b> 선택에 따라 <b>✨ 지혜로운 선택</b>은 맑은 종소리, <b>👌 괜찮은 선택</b>은 가벼운 나무 소리, <b>⚠️ 아쉬운 선택</b>은 낮은 북소리로 다르게 들려요. 결과 카드(1~2★ / 3★ 만점)·퀴즈 정답·오답·150★ 만점 수료증에도 각각 다른 효과음이 나며, <b>🔊</b> 버튼으로 명대사 소리와 효과음을 함께 끌 수 있어요.</li>
         </ul>
       </section>
       <section class="hsec">
         <h3>📜 에픽테토스 백과 · 퀴즈 · 배지</h3>
-        <p>에픽테토스 백과 <b>28장</b>(16편 깊이 읽기 16 + 핵심 개념 12)을 <b>전체 28 · 🏺 통제할 수 있는 것과 없는 것 5 · ⚖️ 욕망과 판단을 다스리는 법 6 · 🌿 흔들리지 않는 삶과 세상의 역할 5 · 🧭 개념 12</b> 분류로 골라 읽을 수 있어요. 핵심 개념 12장에는 에픽테토스 · 《담화록》과 아리아노스 · 《엔케이리디온》 · 스토아 철학 · 에프 헤민(우리에게 달린 것) · 프로하이레시스(의지) · 판타시아(인상) · 욕망과 회피 · 아타락시아(평정) · 엘레우테리아(자유) · 카타헤콘(의무) · 운명과 섭리가 담겨 있어요. 퀴즈는 <b>28문항</b>이며, 틀린 문제만 골라 다시 풀 수 있어요. 배지 <b>16개</b>가 편·백과·퀴즈를 하며 하나씩 모여요. 5편·6편·5편을 모두 완료하면 부별 배지가, 16편을 모두 완료하면 <b>에픽테토스 완주</b> 배지가 열리고, 별 24개를 모으면 <b>스물네 별</b>, 별 48개를 모두 모으면 <b>48★ 완벽</b> 배지가 열려요.</p>
+        <p>에픽테토스 백과 <b>62장</b>(50편 깊이 읽기 50 + 핵심 개념 12)을 <b>전체 62 · 🏺 15 · ⚖️ 18 · 🌿 17 · 🧭 개념 12</b> 분류로 골라 읽을 수 있어요. 핵심 개념 12장에는 에픽테토스 · 《담화록》과 아리아노스 · 《엔케이리디온》 · 스토아 철학 · 에프 헤민(우리에게 달린 것) · 프로하이레시스(의지) · 판타시아(인상) · 욕망과 회피 · 아타락시아(평정) · 엘레우테리아(자유) · 카타헤콘(의무) · 운명과 섭리가 담겨 있어요. 퀴즈는 <b>44문항</b>이며, 틀린 문제만 골라 다시 풀 수 있어요. 배지 <b>20개</b>가 편·백과·퀴즈를 하며 하나씩 모여요. 15편·18편·17편을 모두 완료하면 부별 배지가, 대표 16편을 모두 완료하면 <b>대표 16편 완주</b>, 50편을 모두 완료하면 <b>에픽테토스 완주</b> 배지가 열리고, 별 24개를 모으면 <b>스물네 별</b>, 별 75개를 모으면 <b>일흔다섯 별</b>, 별 150개를 모두 모으면 <b>150★ 완벽</b> 배지가 열려요. 백과 30장을 읽으면 <b>백과 서른 장</b>, 퀴즈 20문항을 맞히면 <b>퀴즈 스무 문항</b> 배지도 열려요.</p>
       </section>
       <section class="hsec">
         <h3>📚 《엔케이리디온》 53장 &amp; 《담화록》 4권 구조 목차</h3>
-        <p>허브 위쪽 <b>📚 전 53장 목차</b>를 누르면 맨 위 <b>《담화록》 4권 구조 상자</b>(제1권 30장 · 제2권 26장 · 제3권 26장 · 제4권 13장)를 먼저 보여 주고, 이어서 《엔케이리디온》 전 53장의 목차를 세 묶음(제1~18장 · 제19~36장 · 제37~53장)으로 한눈에 볼 수 있어요. 모든 행에 원문 그리스어 첫 구절·한글 제목·장 칩·<b>뜻:</b> 줄이 있고, 16편이 다루는 19개 장에는 초록색 <b>✓ 수록</b> 표시와 <b>E01 ~ E16</b> 바로가기 버튼이 붙어 있어 목차 어디서든 그 편이 곧바로 열려요. 담화록 4권 상자에도 각 권에 수록된 편의 바로가기 버튼이 있어요.</p>
+        <p>허브 위쪽 <b>📚 전 53장 목차</b>를 누르면 맨 위 <b>《담화록》 4권 구조 상자</b>(제1권 30장 · 제2권 26장 · 제3권 26장 · 제4권 13장)를 먼저 보여 주고, 이어서 《엔케이리디온》 전 53장의 목차를 세 묶음(제1~18장 · 제19~36장 · 제37~53장)으로 한눈에 볼 수 있어요. 모든 행에 원문 그리스어 첫 구절·한글 제목·장 칩·<b>뜻:</b> 줄이 있고, 53장 전부에 초록색 <b>✓ 수록</b> 표시와 <b>E01 ~ E50</b> 바로가기 버튼이 붙어 있어 목차 어디서든 그 편이 곧바로 열려요. 대표 16편 버튼에는 <b>★ 음성·전용화</b>, 완판 34편 버튼에는 <b>대표 그림</b> 표시가 붙어요. 담화록 4권 상자에도 각 권에 수록된 편의 바로가기 버튼이 있어요.</p>
       </section>
       <section class="hsec">
         <h3>🔄 기록 초기화 &amp; 안심 안내</h3>
         <p>편 목록 맨 아래 <b>↻ 기록 초기화</b>를 누르면 별·완료한 편·읽은 백과·퀴즈·배지·수료증이 모두 <b>0</b>으로 돌아가요. 되돌릴 수 없어요.</p>
-        <p>완주하면 <b>🏆 에픽테토스 어록 16편 48★ 완주 수료증</b>이 열려요. 수료자 이름은 처음에 <b>마음의 자유를 지키는 스토아인</b>으로 적혀 있고, 원하는 이름으로 바꿀 수 있어요.</p>
+        <p>완주하면 <b>🏆 에픽테토스 어록 50편 150★ 완주 수료증</b>이 열려요. 수료자 이름은 처음에 <b>마음의 자유를 지키는 스토아인</b>으로 적혀 있고, 원하는 이름으로 바꿀 수 있어요.</p>
         <p><b>100% 오프라인 작동</b> — 인터넷 없이도 언제나 OK! 외부로 보내는 것도, 개인정보를 모으는 것도 없어요.</p>
       </section>
     </div>
@@ -168,7 +172,7 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="tocTitle">📚 에픽테토스 전 53장 목차</h2>
       <p class="tocsum" id="tocSummary"></p>
       <div id="tocList"></div>
-      <p class="tocnote">맨 위 <b>《담화록》 4권 구조 상자</b>에서 제1권(30장) · 제2권(26장) · 제3권(26장) · 제4권(13장)의 뼈대와 각 권에 수록된 편의 바로가기 버튼을 먼저 볼 수 있어요. 이어 《엔케이리디온》 전 53장의 목차를 원문 그리스어 첫 구절·한글 제목·장 칩·<b>뜻:</b> 줄과 함께 실었고, 16편이 다루는 19개 장에는 초록색 <b>✓ 수록</b> 표시와 <b>E01 ~ E16</b> 버튼이 있어 누르면 목차가 닫히고 바로 그 편이 열려요.</p>
+      <p class="tocnote">맨 위 <b>《담화록》 4권 구조 상자</b>에서 제1권(30장) · 제2권(26장) · 제3권(26장) · 제4권(13장)의 뼈대와 각 권에 수록된 편의 바로가기 버튼을 먼저 볼 수 있어요. 이어 《엔케이리디온》 전 53장의 목차를 원문 그리스어 첫 구절·한글 제목·장 칩·<b>뜻:</b> 줄과 함께 실었고, 53장 전부에 초록색 <b>✓ 수록</b> 표시와 <b>E01 ~ E50</b> 버튼이 있어 누르면 목차가 닫히고 바로 그 편이 열려요. 버튼에는 대표 16편은 <b>★ 음성·전용화</b>, 완판 34편은 <b>대표 그림</b> 표시가 붙어요.</p>
     </div>
     <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
   </div>
@@ -182,7 +186,7 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <div class="cert-emblem" aria-hidden="true">
         <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#F0C24E" stroke-width="2.2"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#F0C24E" stroke-width="1" stroke-dasharray="1 3.2"/><text x="24" y="32" text-anchor="middle" font-family="Hahmlet, serif" font-weight="800" font-size="21" fill="#F0C24E">Ω</text></svg>
       </div>
-      <h2 id="certTitle">에픽테토스 어록 16편 48★ 완주 수료증</h2>
+      <h2 id="certTitle">에픽테토스 어록 50편 150★ 완주 수료증</h2>
       <p class="cert-sub">에픽테토스 어록 · 내 마음의 자유를 지키는 법</p>
     </div>
     <div class="cert-body">

@@ -20,7 +20,7 @@
   QUIZ.forEach(function (q) { QUIZ_BY[q.id] = q; });
   BADGES.forEach(function (b) { BADGE_BY[b.id] = b; });
 
-  var SCENE_ALT = {"S01":"암스테르담 렌즈 공방의 아침, 델프트 블루 타일 벽 앞에서 창빛을 렌즈에 모아 보이는 스피노자와 묻는 젊은 상인, 작업대 위 렌즈와 양피지","S02":"공방 마당 저녁, 돌바닥에 굴러가는 사기 주사위와 이를 내려다보는 제자와 스피노자, 정원 담장과 부서진 기와, 황금빛 저녁 햇살","S03":"렌즈 공방 작업대, 종이에 원을 그리고 지우는 스피노자, 따뜻한 차를 건네는 저녁 식탁, 창밖 운하의 반짝임","S04":"등불 아래 책상, 등불을 들어 빛을 비추는 스피노자와 책을 덮은 제자, 밤의 창밖 별과 운하 불빛","S05":"포도나무 그늘 아래 마당, 사과를 각자 들어 보이는 제자들과 사과를 돌려 보는 스피노자, 공방 창가에 적힌 세 줄의 종이","S06":"겨울 저녁 공방 창가, 햇빛을 향해 기울어진 화분 잎과 창가로 화분을 옮겨 주는 스피노자, 따뜻한 등잔 불빛","S07":"바람 부는 창가, 창을 닫는 제자와 찻잔에 비친 얼굴을 가리키는 스피노자, 델프트 블루 타일과 책상 위 등잔","S08":"아침 식탁, 차를 따르며 이야기하는 스피노자와 제자, 감정의 목록이 적힌 양피지와 동그라미 세 개, 창밖 아침 햇살","S09":"마을 광장, 넘어져 우는 아이와 그 옆에서 함께 우는 아이, 지켜보는 스피노자와 제자, 포석과 박공지붕과 포도 넝쿨","S10":"저녁 촛불 앞, 촛불을 손으로 가리는 스피노자와 하소연하는 제자, 벽에 붙은 감정의 이름 목록, 흔들리는 불빛","S11":"마을 장터의 저녁, 물건을 들어 보이는 스피노자와 상인들, 저녁 강가를 걷는 스피노자와 제자, 강물에 비친 노을","S12":"비 오는 날 묘지 곁 길을 걷는 스피노자와 제자, 우산과 젖은 돌길, 장터에서 고개를 젓는 스피노자, 차분한 회색빛 하늘","S13":"공방 등불 아래 물잔을 보는 스피노자와 묻는 제자, 창밖으로 떠오르는 해, 책상 위 양피지와 잉크병","S14":"이른 아침 창문을 여는 스피노자, 해가 떠오르는 운하 너머 지평선, 밤하늘의 별이 총총한 하늘을 함께 올려다보는 두 사람","S15":"봄날 정원의 꽃을 들여다보는 스피노자와 제자, 노을 지는 강가에서 렌즈를 닦으며 웃는 스피노자, 황금빛 마무리"};
+  var SCENE_ALT = {"S01":"암스테르담 렌즈 공방의 아침, 델프트 블루 타일 벽 앞에서 창빛을 렌즈에 모아 보이는 스피노자와 묻는 젊은 상인, 작업대 위 렌즈와 양피지","S02":"공방 마당 저녁, 돌바닥에 굴러가는 사기 주사위와 이를 내려다보는 제자와 스피노자, 정원 담장과 부서진 기와, 황금빛 저녁 햇살","S03":"렌즈 공방 작업대, 종이에 원을 그리고 지우는 스피노자, 따뜻한 차를 건네는 저녁 식탁, 창밖 운하의 반짝임","S04":"등불 아래 책상, 등불을 들어 빛을 비추는 스피노자와 책을 덮은 제자, 밤의 창밖 별과 운하 불빛","S05":"포도나무 그늘 아래 마당, 사과를 각자 들어 보이는 제자들과 사과를 돌려 보는 스피노자, 공방 창가에 적힌 세 줄의 종이","S06":"겨울 저녁 공방 창가, 햇빛을 향해 기울어진 화분 잎과 창가로 화분을 옮겨 주는 스피노자, 따뜻한 등잔 불빛","S07":"바람 부는 창가, 창을 닫는 제자와 찻잔에 비친 얼굴을 가리키는 스피노자, 델프트 블루 타일과 책상 위 등잔","S08":"아침 식탁, 차를 따르며 이야기하는 스피노자와 제자, 감정의 목록이 적힌 양피지와 동그라미 세 개, 창밖 아침 햇살","S09":"마을 광장, 넘어져 우는 아이와 그 옆에서 함께 우는 아이, 지켜보는 스피노자와 제자, 포석과 박공지붕과 포도 넝쿨","S10":"저녁 촛불 앞, 촛불을 손으로 가리는 스피노자와 하소연하는 제자, 벽에 붙은 감정의 이름 목록, 흔들리는 불빛","S11":"마을 장터의 저녁, 물건을 들어 보이는 스피노자와 상인들, 저녁 강가를 걷는 스피노자와 제자, 강물에 비친 노을","S12":"비 오는 날 묘지 곁 길을 걷는 스피노자와 제자, 우산과 젖은 돌길, 장터에서 고개를 젓는 스피노자, 차분한 회색빛 하늘","S13":"공방 등불 아래 물잔을 보는 스피노자와 묻는 제자, 창밖으로 떠오르는 해, 책상 위 양피지와 잉크병","S14":"이른 아침 창문을 여는 스피노자, 해가 떠오르는 운하 너머 지평선, 밤하늘의 별이 총총한 하늘을 함께 올려다보는 두 사람","S15":"봄날 정원의 꽃을 들여다보는 스피노자와 제자, 노을 지는 강가에서 렌즈를 닦으며 웃는 스피노자, 황금빛 마무리","S16":"암스테르담 렌즈 공방의 아침, 델프트 블루 타일 벽 앞에서 창빛을 렌즈에 모아 보이는 스피노자와 묻는 젊은 상인, 작업대 위 렌즈와 양피지","S17":"공방 마당 저녁, 돌바닥에 굴러가는 사기 주사위와 이를 내려다보는 제자와 스피노자, 정원 담장과 부서진 기와, 황금빛 저녁 햇살","S18":"렌즈 공방 작업대, 종이에 원을 그리고 지우는 스피노자, 따뜻한 차를 건네는 저녁 식탁, 창밖 운하의 반짝임","S19":"마을 장터의 저녁, 물건을 들어 보이는 스피노자와 상인들, 저녁 강가를 걷는 스피노자와 제자, 강물에 비친 노을","S20":"이른 아침 창문을 여는 스피노자, 해가 떠오르는 운하 너머 지평선, 밤하늘의 별이 총총한 하늘을 함께 올려다보는 두 사람"};
   var AUDIO_TEXT = {"S01_1":"존재하는 모든 것은 신 안에 있으며, 신 없이는 아무것도 존재할 수 없다.","S01_2":"스스로 존재하고 스스로를 통해 이해되는 것, 그것이 바로 실체다.","S02_1":"자연 안에는 우연한 것은 아무것도 없다.","S02_2":"사람들은 모든 것에 목적이 있다는 편견에서 신을 심판한다.","S03_1":"관념의 질서와 연결은 사물의 질서와 연결과 같다.","S03_2":"인간의 정신은 인간의 신체의 관념이다.","S04_1":"진리를 가진 사람은 자신이 진리를 가진 것을 안다.","S04_2":"의지와 지성은 하나이며 같은 것이다.","S05_1":"사물을 영원의 관점에서 보는 것, 그것이 이성의 본성이다.","S05_2":"인식에는 세 가지가 있다 — 의견과 상상, 이성, 그리고 직관.","S06_1":"각 사물은 가능한 한 자기 존재를 보존하려고 애쓴다.","S06_2":"욕망은 의식된 충동이다.","S07_1":"감정이란 신체의 활동 능력을 키우거나 줄이는 상태다.","S07_2":"정신은 어떤 일에는 작용의 원인이고, 어떤 일에는 수동의 원인이다.","S08_1":"기쁨은 더 큰 완전성으로 이행하는 것이다.","S08_2":"욕망과 기쁨과 슬픔, 이 셋이 모든 감정의 근본이다.","S09_1":"다른 사람이 사랑하는 것을 보면 우리도 사랑하려 하고, 증오하는 것을 보면 증오하려 한다.","S09_2":"모방은 감정을 전염시키고, 우리는 남의 슬픔에 함께 슬퍼진다.","S10_1":"인간의 예속, 곧 감정을 다스리지 못한 채 복종하는 상태를 나는 예속이라 부른다.","S10_2":"수동 감정의 종류는 거의 셀 수 없을 정도로 많다.","S11_1":"선은 우리에게 유익한 것이, 악은 우리에게 해로운 것이다.","S11_2":"사람은 이성의 인도에 따라 살 때 서로에게 가장 유익하다.","S12_1":"자유인은 어떤 것도 죽음보다 덜 생각하며, 그의 지혜는 삶의 명상이다.","S12_2":"자유인은 결코 속임수 없이, 언제나 성실로 행동한다.","S13_1":"수동 감정은 그것에 대해 명확하고 구별된 관념을 가지는 순간 끝난다.","S13_2":"감정은 반대의 더 강한 감정에 의해서만 다스려진다.","S14_1":"직관의 인식에서 필연적으로 신에 대한 지적 사랑이 생긴다.","S14_2":"신에 대한 지적 사랑은 영원하다.","S15_1":"지복은 덕의 보상이 아니라 덕 그 자체다.","S15_2":"모든 고귀한 것은 어려운 만큼 드물다."};
 
   var CAT_NAME = { P1: '신과 자연의 질서', P2: '마음과 감정·기쁨과 슬픔', P3: '이성의 힘과 인간의 자유', I: '핵심 개념' };
@@ -178,7 +178,7 @@
     toastTimer = setTimeout(function () { toastTimer = null; nextToast(); }, 2300);
   }
 
-  /* ── audio (P01~P16: one clean MP3 per step quote, 32 files) ── */
+  /* ── audio (S01~S15: one clean MP3 per step quote, 30 files — S16~S20은 대표 그림·무음성) ── */
   var AUDIO = (function () {
     var el = null, cur = null;
     function ensureMain() {
@@ -400,9 +400,10 @@
       b_all: ids.length >= CH.length,
       b_star8: p3 >= 8,
       b_star24: stars >= 24,
+      b_star40: stars >= 40,
       b_perfect: stars >= MAXS,
-      b_read1: readCount() >= 1, b_read10: readCount() >= 10, b_read28: readCount() >= CARD_N,
-      b_quiz1: qs.solved >= 1, b_quiz14: qs.correct >= Math.ceil(QUIZ_N / 2), b_quiz28: qs.correct >= QUIZ_N,
+      b_read1: readCount() >= 1, b_read10: readCount() >= 10, b_read20: readCount() >= 20, b_read32: readCount() >= CARD_N,
+      b_quiz1: qs.solved >= 1, b_quiz17: qs.correct >= Math.ceil(QUIZ_N / 2), b_quiz33: qs.correct >= QUIZ_N,
       b_concept: conceptRead() >= conceptTotal() && conceptTotal() > 0
     };
     var fresh = [];
@@ -434,7 +435,7 @@
 
   /* ── hub ─────────────────────────────────── */
   function hubMeta(s, st, done) {
-    return '<span class="meta">' + (s.core ? '<span class="ttag voice">★ 음성·전용화</span>' : '') + (s.tag ? '<span class="ttag">' + esc(s.tag) + '</span>' : '') +
+    return '<span class="meta">' + (s.core ? '<span class="ttag voice">★ 음성·전용화</span>' : '<span class="ttag pic">대표 그림</span>') + (s.tag ? '<span class="ttag">' + esc(s.tag) + '</span>' : '') +
       starsHTML(st) +
       (done ? '<span class="done-tag">' + (st === 3 ? '만점 완료' : '완료') + '</span>' : '') +
       '<span class="who">' + esc(s.hero) + '</span>' +
@@ -567,7 +568,7 @@
     }
   }
 
-  /* ── 《에티카》 전 5부 구조 & 목차 (5부 · 15편 수록) ─────────────────── */
+  /* ── 《에티카》 전 5부 구조 & 목차 (5부 · 20편 완판) ─────────────────── */
   function tocStories(t) {
     return (t.stories || []).filter(function (id) { return !!CH_BY[id]; });
   }
@@ -657,9 +658,7 @@
     box.innerHTML = h;
     var sum = $('tocSummary');
     if (sum) {
-      var parts = [];
-      for (var k = 0; k < secs.length; k++) { var st = stats[secs[k].key] || { done: 0, n: 0 }; parts.push(secs[k].name.replace(' · ', ' ') + ' ' + st.done + '/' + st.n); }
-      sum.textContent = '《에티카》 전 5부 구조 목차 · ' + TOC.length + '항목 가운데 ' + TOC.filter(function (t) { return tocStories(t).length; }).length + '항목에 ' + CH.length + '편 수록 · ' + MAXS + '★';
+      sum.textContent = '《에티카》 전 5부 완판 · ' + MAXS + '★ — ' + doneCh + '/' + TOC.length + '항목 수록 · ' + CH.length + '편 도전 · 백과 ' + CARD_N + '장 · 퀴즈 ' + QUIZ_N + '문항';
     }
   }
   function openToc() {
@@ -674,7 +673,7 @@
     var qs = quizStats();
     var wrongN = S.quiz.wrong.length;
     var sum;
-    if (qs.solved === 0) sum = '아직 퀴즈를 풀지 않았어요. 《에티카》 핵심 15편과 에티카 백과에서 배운 내용을 ' + QUIZ_N + '문항으로 확인해 보세요.';
+    if (qs.solved === 0) sum = '아직 퀴즈를 풀지 않았어요. 《에티카》 핵심 ' + CH.length + '편과 에티카 백과에서 배운 내용을 ' + QUIZ_N + '문항으로 확인해 보세요.';
     else sum = '지금까지 ' + qs.solved + '문항 풀이 · 정답 ' + qs.correct + '문항' + (wrongN ? ' · 다시 풀 오답 ' + wrongN + '문항' : ' · 오답 없음!');
     $('quizSummary').textContent = sum;
     var bw = $('btnQuizWrong');
@@ -928,7 +927,9 @@
     h += '</div></div>';
 
     var akey = sc.id + '_1';
-    h += '<div class="rbar"><button class="audiobtn" type="button" data-audio-btn="' + sc.id + '" data-audio-step="0" aria-pressed="false" title="' + esc(AUDIO_TEXT[akey] || '') + '">🔊 명대사 듣기</button><p class="audcap">“' + esc(AUDIO_TEXT[akey]) + '”</p></div>';
+    if (typeof AUDIO_TEXT[akey] === 'string') {
+      h += '<div class="rbar"><button class="audiobtn" type="button" data-audio-btn="' + sc.id + '" data-audio-step="0" aria-pressed="false" title="' + esc(AUDIO_TEXT[akey]) + '">🔊 명대사 듣기</button><p class="audcap">“' + esc(AUDIO_TEXT[akey]) + '”</p></div>';
+    }
     h += '<div class="rblock actual"><div class="rh">📜 스피노자가 전하는 실제 이야기</div><p class="rquote' + (hasHanja(sc.actual) ? ' hjp' : '') + '">' + hjHtml(sc.actual) + '</p></div>';
     h += '<div class="rblock lesson"><div class="rh">🖋️ 스피노자가 남긴 한 줄</div><p>“' + hjHtml(sc.lesson) + '”</p></div>';
     h += '<div class="rblock apply"><div class="rh">🌿 오늘의 삶에 적용</div><p>' + hjHtml(sc.apply) + '</p></div>';
@@ -964,6 +965,7 @@
   function renderCert() {
     var ids = doneIds(), stars = totalStars(), qs = quizStats();
     var name = S.certName || DEFAULT_NAME;
+    $('certTitle').textContent = '에티카 ' + CH.length + '편 ' + MAXS + '★ 완주 수료증';
     $('certWho').textContent = name;
     var inp = $('certName');
     if (inp.value !== (S.certName || '')) inp.value = S.certName || '';
