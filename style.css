@@ -553,6 +553,9 @@ a.hall-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(20, 10,
 .reset-row { display: flex; justify-content: center; margin-top: 14px; }
 .reset-pill { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 700; }
 .foot-note { margin: 12px 4px 0; text-align: center; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.foot-owner { margin: 14px 4px 0; text-align: center; font-family: Hahmlet, "Nanum Myeongjo", serif; font-size: 13px; font-weight: 700; letter-spacing: 0.05em; line-height: 1.5; color: var(--gold-deep); }
+.foot-owner::before { content: ""; display: block; width: 44px; height: 1px; margin: 0 auto 10px; background: var(--gold-bd); opacity: 0.85; }
+.foot-owner span { font-weight: 800; letter-spacing: 0.12em; }
 
 /* ==== 모달 (책 정보 · 사용설명서 · 초기화) ==== */
 .modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; justify-content: center; }
