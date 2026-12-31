@@ -85,7 +85,7 @@
   function hide(el, h) { if (!el) return; if (h) el.hidden = true; else el.hidden = false; }
   /* ── 한자 → 한글 한자음 (모든 한자 밑에 표기 · 두음법칙 반영) ── */
   var HJR = (function () {
-    var src = '一일三삼上상不불且차世세並병中중主주之지乎호乘승九구也야井정人인以이休휴伯백來래偃언免면入입六륙其기冥명冰빙出출刀도刃인分분則즉勝승化화北북匠장厚후去거口구古고可가同동名명君군吾오周주呴구和화哀애哉재唯유喜희喻유在재地지均균坐좌塗도墮타夏하外외夢몽大대天천夫부好호如여妻처子자孰숙安안官관室실害해容용寇구寢침實실寧녕封봉將장尾미山산巨거己기已이帝제庖포弔조形형往왕待대後후得득從종御어徹철心심必필志지忘망怒노恢회惠혜惼편意의應응我아或혹所소手수技기拘구文문方방於어日일明명昔석是시時시曳예有유朝조木목未미栩우梁량樂악歌가正정此차死사氣기水수江강沫말河하況황泉천洴병海해涸학湖호澼벽濕습濟제濠호濡유濮복火화為위無무然연煎전爲위物물猴후猶유獨독生생用용留류異이皆개盆분相상矣의知지神신秋추窮궁筌전箕기篤독精정糟조絖광縣현者자而이耳이聖성聰총聲성職직聽청肢지胡호能능膏고臣신自자至지與여舟주船선若약莊장莫막萬만藏장藥약處처虛허虧휴蛙와蝶접蟲충術술見견解해觸촉言언語어論론謂위讀독財재貴귀踞거身신辯변逍소通통進진遊유道도遙요適적鏡경鑑감間간陸륙集집雖수離리靜정非비順순養양餘여骨골體체魄백魚어鯈수鯤곤鳥조鵬붕鶴학黜출鼓고齊제齋재龍룡龜귀七칠丈장乃내亡망似사傷상儵숙充충全전務무南남友우善선嘗상央앙存존它타宗종尻고師사常상德덕忽홀思사息식情정惡악才재故고曰왈望망沌돈混혼渻성渾혼焉언王왕竅규符부紀기脊척衛위視시試시變변迎영達달鑿착長장雞계食식首수駘태鬥두鳴명騈변拇무馬마蹄제胠거篋협宥유運운刻각繕선性성田전庚경桑상楚초徐서鬼귀陽양寓우讓양盜도跖척說설劍검漁어父부列렬禦어下하內내篇편雜잡丘구久구亂란事사二이五오亦역仁인今금介개伏복何하余여作작使사侈치侯후俗속保보倪예偏편備비儃단兒아八팔公공共공兵병具구冠관冬동函함初초前전剔척加가動동勞로匡광匱궤十십博박卮치危위厭염及급反반取취受수右우吞탄告고味미呼호命명哭곡問문喪상喫끽嗄사嗌익嗚오嗥호嚴엄囊낭四사因인固고國국垂수埴식堊악士사壽수多다失실奪탈女녀始시威위媒매學학宇우守수宙주定정寒한察찰尊존尸시屎시履리左좌巾건市시平평年년幾기庶서弊폐強강影영彼피復복恐공恬념患환悲비惑혹惜석愈유慎신憂우憊비成성戰전扃경抱포指지捧봉掜예探탐揖읍握악揭게搖요擊격擔담攝섭收수效효敖오敗패敢감敬경數수斂렴料료斤근斬참斲착斷단施시旁방旦단旬순易이星성春춘書서曼만月월服복朱주東동枝지案안桔길械기棺관槔고槨곽機기欲욕歲세歸귀每매毛모氏씨民민求구汝여決결治치法법流류浮부淡담淫음深심清청溺닉滅멸滑활漫만灸구烏오燒소爨찬爭쟁狗구狶희獲획獸수玄현玉옥珠주璣기璧벽瓦와甓벽由유畫화疣우疾질病병瘦수發발白백百백皮피盈영盛성盡진監감目목直직眇묘真진瞚순矉빈矩구短단石석碭탕礴박稊제稗패種종穿천突돌竊절立립竭갈端단競경笑소粹수純순終종絕절絺치緘함編편縢등繡수繩승續속罔망罟고美미羞수義의翹교翼익耕경聞문肝간肺폐胸흉脛경臝라致치舉거舍사舛천般반色색芻추苦고草초葛갈葬장蒙몽蓬봉蔽폐蕩탕藉자蘇소蘧거虎호蝸와螻루蟻의蠅승蠻만行행衍연衣의襲습西서規규親친角각詬구誅주誠성諸제譴견譽예豈기象상負부貧빈質질贅췌走주趨추足족踐천車차載재辰진送송逐축連련過과遠원遭조遷천邪사郢영郤극郭곽醜추里리重중鉤구鐍굴門문閉폐開개附부除제陳진雒낙雪설雲운霜상響향領령頭두頸경顰빈風풍飲음駁박駒구高고鬚수鬢빈鬱울魏위鳧부鳶연鼻비齎재齕흘老로令령企기侮모信신倚의傾경先선光광兩량兮혜凶흉利리剛강力력功공勇용千천又우各각合합含함咎구器기圖도土토埏연執집堂당堅견塵진太태奇기奧오妄망妖요妙묘姓성孔공字자寂적富부寡과寥요寵총小소少소尚상尤우居거層층希희廢폐建건式식弓궁弱약張장徒도微미怨원悠유悶민愛애戶호拔발持지挫좌揣췌損손改개政정教교斯사新신既기晩만智지曲곡末말枉왕枯고柔유根근棄기極극槁고樸박次차歙흡止지武무殆태殺살母모毫호汎범沖충淳순淵연滿만烹팽牖유牝빈甚심畏외畜휵當당益익盲맹祥상禍화福복積적空공窪와紛분累루細세經경缺결脆취臺대芸운衆중觀관諾낙谷곡貨화費비賢현起기輕경輻복轂곡轍철辱욕迷미迹적退퇴遂수遺유金금銳예鎮진隅우雄웅雌자難난音음饑기驕교驚경鮮선云운交교享향亭정什십代대伐벌佐좌佳가修수倉창倍배僞위儉검儼엄兆조克극兌태兕시制제割할勢세勤근勿물卻각召소司사吹취嗇색垢구基기塞색壯장夷이夸과奈내奉봉契계奢사妨방嬰영孝효孩해孫손宜의客객宰재家가寄기寶보寸촌專전尺척屈굴屬속川천巧교帶대廣광彌미彰창徑경徙사忌기忠충恃시恍황惚홀惟유愚우慈자慧혜懷회懼구戎융抑억抗항拙졸拱공推추搏박攻공救구散산敦돈敵적旣기早조昏혼昧매普보曠광朘최本본果과柢저棘극楗건榮영橐탁歔허殃앙毒독比비沒몰泊박泣읍注주泰태活활涉섭淸청渙환滋자熙희熱열營영爽상牡모牢뢰犬견狂광狎압獵렵珞락琭록瑕하甘감甲갑畋전疏소登등眞진眾중矜긍示시社사祀사祭제禮례私사稅세稷직窈요窺규筋근策책籌주籥약糞분約약素소結결網망綵채綿면繟천置치羸리聾롱肖초育육脫탈腹복興흥荊형蒞리蓋개蕪무薄박號호被피補보褐갈覆복託탁訥눌詰힐諱휘謀모謫적識식譬비谿계豐풍豫예責책賊적賤천赤적跨과躁조軍군輜치輟철輿여辭사遇우還환邦방郊교鄕향鄰린配배釋석關관阿아陰음隨수隱은隳휴雨우靈령飄표飮음餌이馳치駟사騁빙驟취黑흑仇구仲중任임位위儲저兔토典전冀기凡범刑형刖월劫겁勁경匹필厲려參참喉후喩유堯요壞괴奸간姦간孤고宋송宣선導도府부度도廩늠弒시弗불循순徵징恩은慕모慶경憤분憲헌戮륙扁편折절授수揚양撓요操조放방昭소期기林림柄병株주桀걸桂계桓환椒초櫃궤櫝독權권毅의湣민澤택濫남燭촉牆장獻헌玫매理리瑰괴璞박申신疑의盾순矛모矯교秦진竽우管관綴철罪죄罰벌罷파羽우翠취耒뢰腠주著저蔡채薰훈蘭란蚓인蚯구蛇사蠹두診진詭궤誑광請청貞정買매資자賞상賣매越월輯집逃도逆역途도避피鄭정醉취陷함隙극霧무霽제面면鞅앙韓한題제類류顯현飛비飭칙飾식騎기騰등髓수鬻육鱗린鵲작于우仞인伊이伍오佩패便편俱구倒도借차僻벽儀의儒유償상兄형兼겸削삭劒검助조勸권卒졸史사后후吏리吮연喑음嘿묵圍위垤질壅옹夜야夭요奚해娛오完완寐매審심尹윤屨구屯둔州주席석干간幸행床상庸용弦현彀구彊강役역忍인忤오急급怯겁悍한慢만憎증憚탄懸현扞한拂불拍박掇철擇택據거擧거暈훈曖애曾증最최朋붕材재柙압栗률業업槩개樹수欺기殘잔殷은毋무沉침洗세浴욕湯탕漏루炭탄照조燕연爪조爵작牙아狸리猛맹琢탁疵자痛통的적省성矢시禁금禄록禾화移이稱칭穗수筴책簡간絶절緩완繁번羅라羣군羿예習습耗모肉육背배脣순臨림舜순良량苟구茅모萌맹董동蓄축薦천虜로蚤조血혈衡형要요計계訟송設설誣무課과謁알讎수豹표貪탐貳이賁분赦사赴부踴용躓지輪륜轉전轡비近근逞령造조部부鄉향鄙비醫의量량鈞균銖수錙치闇암雀작雕조雷뇌霆정鞭편韋위顧고飢기餓아驗험黨당鼠서齒치俠협傲오商상工공懾섭戇당挾협磏렴詔조諂첨談담讒참陋루佾일冶야雍옹述술罕한顏안路로季계予여仕사佞녕倦권倩천優우允윤切절叔숙回회堪감夕석奴노寬관巷항廐구弘홍彫조彬빈念념恂순恕서恥치恭공愼신慍온慮려戒계敏민晝주朽후松송柏백溫온烈렬焚분瓢표盼반簞단絞교絢현繪회肆사舊구葸사衰쇠詩시誨회諒량諫간踰유辟벽迅신逝서速속野야降항丑추滕등婁루章장乏핍仰앙俯부原원孟맹就취幼유弟제怍작悅열惻측愧괴振진掌장掩엄柳류浩호源원溝구澮회煖난熊웅眸모禽금科과答답膚부英영逸일飽포傑걸傳전元원兎토刎문即즉厄액句구吳오尼니布포帳장帷유幄악序서廉렴抵저晏안會회朕짐柱주殖식淮회游유準준演연漢한狡교皇황破파碎쇄祖조稽계節절膽담臥와舌설蕭소薪신藺린表표訖흘記기趙조蹤종追추酷혹陣진險험霸패項항頗파願원騅추騷소鮑포鴻홍';
+    var src = '一일三삼上상不불且차世세並병中중主주之지乎호乘승九구也야井정人인以이休휴伯백來래偃언免면入입六륙其기冥명冰빙出출刀도刃인分분則즉勝승化화北북匠장厚후去거口구古고可가同동名명君군吾오周주呴구和화哀애哉재唯유喜희喻유在재地지均균坐좌塗도墮타夏하外외夢몽大대天천夫부好호如여妻처子자孰숙安안官관室실害해容용寇구寢침實실寧녕封봉將장尾미山산巨거己기已이帝제庖포弔조形형往왕待대後후得득從종御어徹철心심必필志지忘망怒노恢회惠혜惼편意의應응我아或혹所소手수技기拘구文문方방於어日일明명昔석是시時시曳예有유朝조木목未미栩우梁량樂악歌가正정此차死사氣기水수江강沫말河하況황泉천洴병海해涸학湖호澼벽濕습濟제濠호濡유濮복火화為위無무然연煎전爲위物물猴후猶유獨독生생用용留류異이皆개盆분相상矣의知지神신秋추窮궁筌전箕기篤독精정糟조絖광縣현者자而이耳이聖성聰총聲성職직聽청肢지胡호能능膏고臣신自자至지與여舟주船선若약莊장莫막萬만藏장藥약處처虛허虧휴蛙와蝶접蟲충術술見견解해觸촉言언語어論론謂위讀독財재貴귀踞거身신辯변逍소通통進진遊유道도遙요適적鏡경鑑감間간陸륙集집雖수離리靜정非비順순養양餘여骨골體체魄백魚어鯈수鯤곤鳥조鵬붕鶴학黜출鼓고齊제齋재龍룡龜귀七칠丈장乃내亡망似사傷상儵숙充충全전務무南남友우善선嘗상央앙存존它타宗종尻고師사常상德덕忽홀思사息식情정惡악才재故고曰왈望망沌돈混혼渻성渾혼焉언王왕竅규符부紀기脊척衛위視시試시變변迎영達달鑿착長장雞계食식首수駘태鬥두鳴명騈변拇무馬마蹄제胠거篋협宥유運운刻각繕선性성田전庚경桑상楚초徐서鬼귀陽양寓우讓양盜도跖척說설劍검漁어父부列렬禦어下하內내篇편雜잡丘구久구亂란事사二이五오亦역仁인今금介개伏복何하余여作작使사侈치侯후俗속保보倪예偏편備비儃단兒아八팔公공共공兵병具구冠관冬동函함初초前전剔척加가動동勞로匡광匱궤十십博박卮치危위厭염及급反반取취受수右우吞탄告고味미呼호命명哭곡問문喪상喫끽嗄사嗌익嗚오嗥호嚴엄囊낭四사因인固고國국垂수埴식堊악士사壽수多다失실奪탈女녀始시威위媒매學학宇우守수宙주定정寒한察찰尊존尸시屎시履리左좌巾건市시平평年년幾기庶서弊폐強강影영彼피復복恐공恬념患환悲비惑혹惜석愈유慎신憂우憊비成성戰전扃경抱포指지捧봉掜예探탐揖읍握악揭게搖요擊격擔담攝섭收수效효敖오敗패敢감敬경數수斂렴料료斤근斬참斲착斷단施시旁방旦단旬순易이星성春춘書서曼만月월服복朱주東동枝지案안桔길械기棺관槔고槨곽機기欲욕歲세歸귀每매毛모氏씨民민求구汝여決결治치法법流류浮부淡담淫음深심清청溺닉滅멸滑활漫만灸구烏오燒소爨찬爭쟁狗구狶희獲획獸수玄현玉옥珠주璣기璧벽瓦와甓벽由유畫화疣우疾질病병瘦수發발白백百백皮피盈영盛성盡진監감目목直직眇묘真진瞚순矉빈矩구短단石석碭탕礴박稊제稗패種종穿천突돌竊절立립竭갈端단競경笑소粹수純순終종絕절絺치緘함編편縢등繡수繩승續속罔망罟고美미羞수義의翹교翼익耕경聞문肝간肺폐胸흉脛경臝라致치舉거舍사舛천般반色색芻추苦고草초葛갈葬장蒙몽蓬봉蔽폐蕩탕藉자蘇소蘧거虎호蝸와螻루蟻의蠅승蠻만行행衍연衣의襲습西서規규親친角각詬구誅주誠성諸제譴견譽예豈기象상負부貧빈質질贅췌走주趨추足족踐천車차載재辰진送송逐축連련過과遠원遭조遷천邪사郢영郤극郭곽醜추里리重중鉤구鐍굴門문閉폐開개附부除제陳진雒낙雪설雲운霜상響향領령頭두頸경顰빈風풍飲음駁박駒구高고鬚수鬢빈鬱울魏위鳧부鳶연鼻비齎재齕흘老로令령企기侮모信신倚의傾경先선光광兩량兮혜凶흉利리剛강力력功공勇용千천又우各각合합含함咎구器기圖도土토埏연執집堂당堅견塵진太태奇기奧오妄망妖요妙묘姓성孔공字자寂적富부寡과寥요寵총小소少소尚상尤우居거層층希희廢폐建건式식弓궁弱약張장徒도微미怨원悠유悶민愛애戶호拔발持지挫좌揣췌損손改개政정教교斯사新신既기晩만智지曲곡末말枉왕枯고柔유根근棄기極극槁고樸박次차歙흡止지武무殆태殺살母모毫호汎범沖충淳순淵연滿만烹팽牖유牝빈甚심畏외畜휵當당益익盲맹祥상禍화福복積적空공窪와紛분累루細세經경缺결脆취臺대芸운衆중觀관諾낙谷곡貨화費비賢현起기輕경輻복轂곡轍철辱욕迷미迹적退퇴遂수遺유金금銳예鎮진隅우雄웅雌자難난音음饑기驕교驚경鮮선云운交교享향亭정什십代대伐벌佐좌佳가修수倉창倍배僞위儉검儼엄兆조克극兌태兕시制제割할勢세勤근勿물卻각召소司사吹취嗇색垢구基기塞색壯장夷이夸과奈내奉봉契계奢사妨방嬰영孝효孩해孫손宜의客객宰재家가寄기寶보寸촌專전尺척屈굴屬속川천巧교帶대廣광彌미彰창徑경徙사忌기忠충恃시恍황惚홀惟유愚우慈자慧혜懷회懼구戎융抑억抗항拙졸拱공推추搏박攻공救구散산敦돈敵적旣기早조昏혼昧매普보曠광朘최本본果과柢저棘극楗건榮영橐탁歔허殃앙毒독比비沒몰泊박泣읍注주泰태活활涉섭淸청渙환滋자熙희熱열營영爽상牡모牢뢰犬견狂광狎압獵렵珞락琭록瑕하甘감甲갑畋전疏소登등眞진眾중矜긍示시社사祀사祭제禮례私사稅세稷직窈요窺규筋근策책籌주籥약糞분約약素소結결網망綵채綿면繟천置치羸리聾롱肖초育육脫탈腹복興흥荊형蒞리蓋개蕪무薄박號호被피補보褐갈覆복託탁訥눌詰힐諱휘謀모謫적識식譬비谿계豐풍豫예責책賊적賤천赤적跨과躁조軍군輜치輟철輿여辭사遇우還환邦방郊교鄕향鄰린配배釋석關관阿아陰음隨수隱은隳휴雨우靈령飄표飮음餌이馳치駟사騁빙驟취黑흑仇구仲중任임位위儲저兔토典전冀기凡범刑형刖월劫겁勁경匹필厲려參참喉후喩유堯요壞괴奸간姦간孤고宋송宣선導도府부度도廩늠弒시弗불循순徵징恩은慕모慶경憤분憲헌戮륙扁편折절授수揚양撓요操조放방昭소期기林림柄병株주桀걸桂계桓환椒초櫃궤櫝독權권毅의湣민澤택濫남燭촉牆장獻헌玫매理리瑰괴璞박申신疑의盾순矛모矯교秦진竽우管관綴철罪죄罰벌罷파羽우翠취耒뢰腠주著저蔡채薰훈蘭란蚓인蚯구蛇사蠹두診진詭궤誑광請청貞정買매資자賞상賣매越월輯집逃도逆역途도避피鄭정醉취陷함隙극霧무霽제面면鞅앙韓한題제類류顯현飛비飭칙飾식騎기騰등髓수鬻육鱗린鵲작于우仞인伊이伍오佩패便편俱구倒도借차僻벽儀의儒유償상兄형兼겸削삭劒검助조勸권卒졸史사后후吏리吮연喑음嘿묵圍위垤질壅옹夜야夭요奚해娛오完완寐매審심尹윤屨구屯둔州주席석干간幸행床상庸용弦현彀구彊강役역忍인忤오急급怯겁悍한慢만憎증憚탄懸현扞한拂불拍박掇철擇택據거擧거暈훈曖애曾증最최朋붕材재柙압栗률業업槩개樹수欺기殘잔殷은毋무沉침洗세浴욕湯탕漏루炭탄照조燕연爪조爵작牙아狸리猛맹琢탁疵자痛통的적省성矢시禁금禄록禾화移이稱칭穗수筴책簡간絶절緩완繁번羅라羣군羿예習습耗모肉육背배脣순臨림舜순良량苟구茅모萌맹董동蓄축薦천虜로蚤조血혈衡형要요計계訟송設설誣무課과謁알讎수豹표貪탐貳이賁분赦사赴부踴용躓지輪륜轉전轡비近근逞령造조部부鄉향鄙비醫의量량鈞균銖수錙치闇암雀작雕조雷뇌霆정鞭편韋위顧고飢기餓아驗험黨당鼠서齒치俠협傲오商상工공懾섭戇당挾협磏렴詔조諂첨談담讒참陋루佾일冶야雍옹述술罕한顏안路로季계予여仕사佞녕倦권倩천優우允윤切절叔숙回회堪감夕석奴노寬관巷항廐구弘홍彫조彬빈念념恂순恕서恥치恭공愼신慍온慮려戒계敏민晝주朽후松송柏백溫온烈렬焚분瓢표盼반簞단絞교絢현繪회肆사舊구葸사衰쇠詩시誨회諒량諫간踰유辟벽迅신逝서速속野야降항丑추滕등婁루章장乏핍仰앙俯부原원孟맹就취幼유弟제怍작悅열惻측愧괴振진掌장掩엄柳류浩호源원溝구澮회煖난熊웅眸모禽금科과答답膚부英영逸일飽포傑걸傳전元원兎토刎문即즉厄액句구吳오尼니布포帳장帷유幄악序서廉렴抵저晏안會회朕짐柱주殖식淮회游유準준演연漢한狡교皇황破파碎쇄祖조稽계節절膽담臥와舌설蕭소薪신藺린表표訖흘記기趙조蹤종追추酷혹陣진險험霸패項항頗파願원騅추騷소鮑포鴻홍宮궁庫고李리校교維유陵릉點점';
     var o = {};
     for (var i = 0; i + 1 < src.length; i += 2) o[src.charAt(i)] = src.charAt(i + 1);
     return o;
@@ -658,6 +658,133 @@
     var sc = ov.querySelector('.ovscroll'); if (sc) sc.scrollTop = 0;
   }
 
+  /* ── 📖 전체 한눈에 보기 (전 15편 30장면 스크롤 읽기, 읽기 전용 뷰 · 저장 키 없음) ─────────────── */
+  var FULL = SJ.FULLREAD || {};
+  var FR_PK = ['P1', 'P2', 'P3'];
+  var TOC_BY = {};
+  TOC.forEach(function (t) { TOC_BY[t.n] = t; });
+  function frSec(pk) {
+    for (var i = 0; i < TOC_SECS.length; i++) { if (TOC_SECS[i].key === pk) return TOC_SECS[i]; }
+    return {};
+  }
+  function frChapLabel(c) {
+    var t = TOC_BY[c.num] || {};
+    return '제' + c.num + '편 · ' + (t.hanja || c.hanja || '');
+  }
+  function frFlowHtml() {
+    var lead = FULL.flowLead || '제왕과 흥망의 기로(제1~5편 · 본기·표·서) → 재상과 전략가(제6~10편 · 세가) → 인간 군상과 처세(제11~15편 · 열전) 세 부 15편의 흐름이에요.';
+    var h = '<section class="frflow" aria-labelledby="frFlowT">' +
+      '<b id="frFlowT">' + esc(FULL.flowTitle || ('전 ' + TOC.length + '편 한눈에 흐름')) + '</b>' +
+      (lead ? '<p class="frflow-lead">' + esc(lead) + '</p>' : '');
+    FR_PK.forEach(function (pk) {
+      var sec = frSec(pk), p = PARTS[pk] || {};
+      var list = TOC.filter(function (t) { return t.sec === pk; });
+      if (!list.length) return;
+      h += '<div class="frfp c' + pk + '">' +
+        '<div class="frfp-h"><b>' + PART_ICON[pk] + ' ' + esc(sec.name || ('제' + pk.slice(1) + '부 · ' + (p.name || ''))) + '</b><small>' + esc(sec.hanja || '') + ' · ' + list.length + '편</small></div>' +
+        (sec.note ? '<p class="frfp-one">' + esc(sec.note) + '</p>' : '') +
+        '<ol>';
+      list.forEach(function (t) {
+        var ids = (t.stories || []).filter(function (id) { return !!CH_BY[id]; });
+        h += '<li><span class="frfp-n">제' + t.n + '편</span>' +
+          '<span class="frfp-t"><b>' + esc(t.ko) + ' ' + esc(t.hanja || '') + '</b> — ' + esc(t.desc || t.mean || '') + '</span>' +
+          (ids.length ? '<span class="frfp-ids">' + ids.map(function (id) { return '<i>' + esc(id) + '</i>'; }).join('') + '</span>' : '') + '</li>';
+      });
+      h += '</ol></div>';
+    });
+    h += '</section>';
+    return h;
+  }
+  function frChapterHtml(c) {
+    var p = PARTS[c.part] || {}, sec = frSec(c.part), t = TOC_BY[c.num] || {};
+    var h = '<article class="frch c' + esc(c.part) + '" id="fr-ch-' + esc(c.id) + '" data-frch="' + esc(c.id) + '">' +
+      '<div class="frch-top"><div class="frch-emb">' + emblem(c.seal, c.part) + '</div><div class="frch-tt">' +
+      '<div class="frbadges"><span class="frbadge bk">' + PART_ICON[c.part] + ' ' + esc(sec.name || (p.name || '')) + '</span>' +
+      '<span class="frbadge ch">' + esc(frChapLabel(c)) + '</span><span class="frbadge id">' + esc(c.id) + '</span></div>' +
+      '<h3>' + esc(c.title) + '</h3><p class="fren">' + hjHtml(c.hanja || '') + '</p></div></div>' +
+      '<p class="frsub' + (hasHanja(c.sub) ? ' hjp' : '') + '">' + hjHtml(c.sub || '') + '</p>' +
+      (t.mean ? '<p class="frmean"><span>뜻</span> ' + hjHtml(t.mean) + '</p>' : '');
+    var qs = (c.steps || []).map(function (st) {
+      return st.quote ? '<blockquote>“' + esc(st.quote) + '”<cite>— ' + esc(st.who || '') + '</cite></blockquote>' : '';
+    }).join('');
+    if (qs) h += '<div class="frq"><b>핵심 원문 인용</b>' + qs + '</div>';
+    var ss = (c.steps || []).map(function (st, si) {
+      return '<div class="frstep"><div class="frstep-t"><span>' + (si + 1) + '단계</span><b>' + esc(st.title || '') + '</b></div>' +
+        '<p>' + esc(st.scene || '') + '</p>' + (st.key ? '<p class="frkey">💡 ' + esc(st.key) + '</p>' : '') + '</div>';
+    }).join('');
+    if (ss) h += '<div class="frsum"><b>상황과 핵심 내용</b>' + ss + '</div>';
+    if (c.actual) h += '<div class="fractual"><b>📜 사기가 전하는 실제 이야기</b><p class="hjp">' + hjHtml(c.actual) + '</p></div>';
+    if (c.lesson || c.apply) {
+      h += '<div class="frlesson"><b>오늘의 교훈</b>' +
+        (c.lesson ? '<p class="frl-main">' + hjHtml(c.lesson) + '</p>' : '') +
+        (c.apply ? '<p class="frl-apply"><span>🌿 오늘의 실천</span>' + hjHtml(c.apply) + '</p>' : '') + '</div>';
+    }
+    h += '<div class="frch-foot"><button class="frgo" type="button" data-opensc="' + esc(c.id) + '">이 편 자세히 열기 →</button></div></article>';
+    return h;
+  }
+  function renderFullRead() {
+    var box = $('frBody'); if (!box) return;
+    var h = '<section class="frhero" aria-labelledby="frTitle">' +
+      '<span class="frkick">' + esc(FULL.kicker || ('📖 전체 한눈에 보기 · ' + CH.length + '편')) + '</span>' +
+      '<h2 id="frTitle">' + esc(FULL.title || '한눈에 읽기') + '</h2>' +
+      (FULL.oneLine ? '<div class="frone"><b>한 줄 핵심</b><p class="hjp">' + hjHtml(FULL.oneLine) + '</p></div>' : '') +
+      (FULL.about ? '<div class="frabout"><b>저자와 배경</b><p class="hjp">' + hjHtml(FULL.about) + '</p></div>' : '') +
+      '</section>';
+    h += frFlowHtml();
+    FR_PK.forEach(function (pk) {
+      var p = PARTS[pk]; if (!p) return;
+      var sec = frSec(pk);
+      var list = CH.filter(function (c) { return c.part === pk; });
+      if (!list.length) return;
+      h += '<section class="frpart c' + pk + '" id="fr-p-' + pk + '" aria-labelledby="fr-p-h-' + pk + '">' +
+        '<header class="frpart-h"><span class="frpart-k">' + PART_ICON[pk] + ' ' + esc(sec.note || p.theme || '') + '</span>' +
+        '<h2 id="fr-p-h-' + pk + '">' + esc(sec.name || ((p.name || '') + ' · ' + (p.theme || ''))) + '</h2>' +
+        '<p>이야기 ' + list.length + '편 · ' + esc(list[0].id) + ' ~ ' + esc(list[list.length - 1].id) + '</p></header>';
+      list.forEach(function (c) { h += frChapterHtml(c); });
+      h += '</section>';
+    });
+    box.innerHTML = h;
+  }
+  function syncFrChips() {
+    var sc = $('fullread'); if (!sc || sc.hidden) return;
+    var bar = sc.querySelector('.frbar');
+    var top = sc.getBoundingClientRect().top + (bar ? bar.offsetHeight : 0) + 24;
+    var cur = FR_PK[0];
+    FR_PK.forEach(function (pk) {
+      var el = document.getElementById('fr-p-' + pk);
+      if (el && el.getBoundingClientRect().top <= top) cur = pk;
+    });
+    var bs = sc.querySelectorAll('[data-frjump]');
+    for (var i = 0; i < bs.length; i++) {
+      var on = bs[i].getAttribute('data-frjump') === 'fr-p-' + cur;
+      bs[i].classList.toggle('on', on);
+      bs[i].setAttribute('aria-current', on ? 'true' : 'false');
+    }
+  }
+  var frTick = false;
+  function onFullScroll() {
+    if (frTick) return; frTick = true;
+    (window.requestAnimationFrame || function (fn) { setTimeout(fn, 16); })(function () { frTick = false; syncFrChips(); });
+  }
+  function frJump(id) {
+    var sc = $('fullread'), el = document.getElementById(id); if (!sc || !el) return;
+    var bar = sc.querySelector('.frbar');
+    var off = (bar ? bar.offsetHeight : 0) + 8;
+    var y = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - off;
+    sc.scrollTop = y < 0 ? 0 : y;
+    syncFrChips();
+  }
+  function openFullRead() {
+    var el = $('fullread'); if (!el) return;
+    if (!el.getAttribute('data-built')) { renderFullRead(); el.setAttribute('data-built', '1'); }
+    el.hidden = false;
+    el.scrollTop = 0;
+    syncFrChips();
+  }
+  function closeFullRead() {
+    var el = $('fullread'); if (el) el.hidden = true;
+  }
+
   /* ── quiz ────────────────────────────────── */
   /* ── quiz ────────────────────────────────── */
   function renderQuiz() {
@@ -1106,9 +1233,14 @@
       (function (b) { b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); }); })(tabs[i]);
     }
 
+    $('frClose').addEventListener('click', closeFullRead);
+    $('frTop').addEventListener('click', function () { var sc = $('fullread'); if (sc) sc.scrollTop = 0; syncFrChips(); });
+    $('fullread').addEventListener('scroll', onFullScroll, { passive: true });
+
     document.addEventListener('click', onDelegated);
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
+      if (!$('fullread').hidden) { closeFullRead(); return; }
       if (!$('certOv').hidden) { closeCert(); return; }
       if (!$('tocOv').hidden) { hideModal('tocOv'); return; }
       if (!$('helpOv').hidden) { hideModal('helpOv'); return; }
@@ -1118,8 +1250,10 @@
   }
 
   function onDelegated(e) {
-    var t = e.target && e.target.closest ? e.target.closest('[data-tab],[data-part],[data-chapmode],[data-open],[data-filter],[data-card-toggle],[data-opensc],[data-gocard],[data-replay],[data-back],[data-playnext],[data-choice],[data-ans],[data-qnext],[data-qagain],[data-qhome],[data-opencert],[data-sound-toggle],[data-audio-btn]') : null;
+    var t = e.target && e.target.closest ? e.target.closest('[data-tab],[data-part],[data-chapmode],[data-open],[data-filter],[data-card-toggle],[data-opensc],[data-gocard],[data-replay],[data-back],[data-playnext],[data-choice],[data-ans],[data-qnext],[data-qagain],[data-qhome],[data-opencert],[data-sound-toggle],[data-audio-btn],[data-openfr],[data-frjump]') : null;
     if (!t) return;
+    if (t.hasAttribute('data-openfr')) { hideModal('tocOv'); openFullRead(); return; }
+    if (t.hasAttribute('data-frjump')) { frJump(t.getAttribute('data-frjump')); return; }
     if (t.hasAttribute('data-sound-toggle')) { toggleSound(); return; }
     if (t.hasAttribute('data-audio-btn')) {
       var asid = t.getAttribute('data-audio-btn');
@@ -1140,6 +1274,7 @@
     if (t.hasAttribute('data-card-toggle')) { toggleCard(t.getAttribute('data-card-toggle')); return; }
     if (t.hasAttribute('data-opensc')) {
       var sid = t.getAttribute('data-opensc');
+      if (!$('fullread').hidden) closeFullRead();
       hideModal('tocOv');
       setTab('hub');
       if (CH_BY[sid]) ui.part = CH_BY[sid].part;
