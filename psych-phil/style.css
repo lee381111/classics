@@ -1,16 +1,16 @@
 /*
-  A look of its own — 심리 · 철학 서재 · 10권 책장 (독립 웹판 · standalone web · 4관)
+  A look of its own — 심리학 서재 · 4권 책장 (독립 웹판 · standalone web · 4관)
 
   The fourth hall of the same digital library: a quiet evening study in deep teal and slate —
   an arched window onto a dusk town, teal-painted shelves of burgundy, sage and gold leather
   volumes, a brass oil lamp on the desk and a luminous outline of a human mind rising from an
-  open book. Ten books wait on a three-tier painted bookshelf (4 + 3 + 3): the first tier is
-  the mind (프로이트 · 아들러 · 제임스 · 르 봉), the second asks of reason and duty
-  (데카르트 · 칸트 · 루소), the third of life and existence (쇼펜하우어 · 니체 · 키르케고르).
-  All ten are complete (16편 · 48★ each · 480★ in all), so every spine carries its 48★ mark
+  open book. Four books wait on one painted tier of the mind (프로이트 · 아들러 · 제임스 · 르 봉).
+  The philosophical six (데카르트 · 칸트 · 루소 · 쇼펜하우어 · 니체 · 키르케고르) moved to
+  3관 《서양 고전 · 철학 서재》.
+  All four are complete (16편 · 48★ each · 192★ in all), so every spine carries its 48★ mark
   and the book sheet's '📖 이 책 열기' button opens the book's own mini-app.
-  A four-hall doorway bar under the hero walks between 1관 동양 고전(21권), 2관 한국 고전(20권),
-  3관 서양 고전(10권) and 4관 심리 · 철학(10권).
+  A four-hall doorway bar under the hero walks between 1관 동양 고전(21권), 2관 한국 고전(23권),
+  3관 서양 고전 · 철학(16권) and 4관 심리학(4권).
   Dark mode: the same study at night — near-black teal (#0B1514) with a soft lamplight glow.
 */
 
@@ -212,6 +212,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 a.hall-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(6, 20, 20, 0.4); }
 @media (hover: hover) {
   a.hall-btn:hover { transform: translateY(-2px); }
+}
+/* 좁은 화면(≤359px): 글자가 잘리지 않게 살짝 줄여 2×2 유지 */
+@media (max-width: 359px) {
+  .hall-nav { gap: 6px; }
+  .hall-nav-4 .hall-btn, .hall-btn { gap: 5px; padding: 7px 6px; }
+  .hall-btn .hn-ico { font-size: 17px; }
+  .hall-btn .hn-txt b { font-size: 12px; }
+  .hall-btn .hn-txt small { font-size: 10px; }
 }
 
 /* ==== 컬렉션 요약 배너 ==== */

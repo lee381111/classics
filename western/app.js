@@ -1,4 +1,4 @@
-/* 서양 고전 서재 · 10권 책장 — app.js (100% 오프라인, 외부 요청 없음) */
+/* 서양 고전 · 철학 서재 · 16권 책장 — app.js (100% 오프라인, 외부 요청 없음) */
 (function () {
   'use strict';
 
@@ -47,11 +47,11 @@
     if (sv === 'shelf' || sv === 'list') state.view = sv;
   } catch (e) {}
 
-  // 오늘 날짜(한국 시간 기준)로 시작하는 오늘의 한 문장 — 100개 중 하루에 하나씩 새로 연다
+  // 오늘 날짜(한국 시간 기준)로 시작하는 오늘의 한 문장 — 148개 중 하루에 하나씩 새로 연다
   var KST_OFFSET = 9 * 3600000;
   state.qi = Math.floor((Date.now() + KST_OFFSET) / 86400000) % (QUOTES.length || 1);
 
-  // 책마다 명구 10개 — 검색이 어느 명구로도 찾을 수 있게 전부 색인에 넣는다
+  // 책마다 명구 8~10개 — 검색이 어느 명구로도 찾을 수 있게 전부 색인에 넣는다
   var quotesBySlug = {};
   QUOTES.forEach(function (q) {
     (quotesBySlug[q.slug] = quotesBySlug[q.slug] || []).push(q);
@@ -312,7 +312,7 @@
     });
     $('linkBox').hidden = true;
     $('linkLabel').textContent = '이 책의 웹 주소 · 길게 눌러 복사하세요';
-    $('linkNote').textContent = '3관 서양 고전 서재 폴더 안에서 이 책이 놓인 상대 주소예요. 웹(GitHub Pages·Netlify·Vercel)에 올렸다면 3관 책장 주소 뒤에 이 경로를 붙여 바로 열 수 있고, 내 컴퓨터에서는 책장의 📖 이 책 펼치기 버튼을 누르면 바로 열려요.';
+    $('linkNote').textContent = '3관 서양 고전 · 철학 서재 폴더 안에서 이 책이 놓인 상대 주소예요. 웹(GitHub Pages·Netlify·Vercel)에 올렸다면 3관 책장 주소 뒤에 이 경로를 붙여 바로 열 수 있고, 내 컴퓨터에서는 책장의 📖 이 책 펼치기 버튼을 누르면 바로 열려요.';
     $('linkText').textContent = b.share || '';
 
     syncTracker(slug);

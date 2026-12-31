@@ -1,278 +1,44 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<title>방법서설 · 나는 생각한다, 고로 존재한다</title>
-<link rel="stylesheet" href="style.css">
-<style id="shelf-back-style">
-/* 독립 웹판 전용: 어느 책에서든 서재 책장으로 돌아가는 작은 플로팅 버튼 */
-.back-shelf-btn{position:fixed;z-index:45;top:calc(10px + env(safe-area-inset-top));right:max(10px,calc((100vw - 880px)/2 + 10px));display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 10px 0 9px;border-radius:999px;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;color:var(--gold-deep);background:var(--gold-bg);border:1px solid var(--gold-bd);box-shadow:0 3px 10px rgba(40,28,8,.22);opacity:.96;transition:transform .12s ease,opacity .15s ease;-webkit-tap-highlight-color:transparent}
-.back-shelf-btn:hover{opacity:1}
-.back-shelf-btn:active{transform:scale(.96)}
-.back-shelf-btn:focus-visible{outline:3px solid var(--gold-bd);outline-offset:2px}
-.back-shelf-btn .bsb-ico{font-size:13px;line-height:1}
-@media (max-width:420px){.back-shelf-btn{height:28px;padding:0 9px 0 8px;font-size:12px}}
-@media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
-/* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
-body:has(#play:not([hidden])) .phead{padding-right:96px}
-/* 전체 한눈에 보기 화면에서는 머리줄 위에 버튼 자리를 비워 겹치지 않게 한다 (sticky bar 위 38px) */
-body:has(#fullread:not([hidden])) .frbar{padding-top:38px}
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=../../../western/books/descartes/index.html">
+<link rel="canonical" href="../../../western/books/descartes/index.html">
+<title>방법서설 — 3관 서양 고전 · 철학 서재로 옮겼어요</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+    font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; line-height: 1.6;
+    background: #EFE2C6; color: #2A1E12; }
+  main { max-width: 420px; width: 100%; background: #FFFBF0; border: 1px solid #D6C29A; border-radius: 18px;
+    padding: 26px 22px 22px; box-shadow: 0 8px 24px rgba(60, 40, 10, 0.16); text-align: center; }
+  .tag { display: inline-block; padding: 4px 11px; border-radius: 999px; background: #6B470A; color: #FBF3DD;
+    font-size: 12.5px; font-weight: 800; letter-spacing: 0.02em; }
+  h1 { margin: 14px 0 6px; font-family: Hahmlet, serif; font-size: 22px; line-height: 1.35; }
+  p { margin: 0 0 18px; font-size: 14.5px; color: #5E503C; word-break: keep-all; }
+  a.go { display: block; min-height: 50px; line-height: 50px; border-radius: 13px; text-decoration: none;
+    font-size: 16px; font-weight: 800; background: linear-gradient(180deg, #8A6524, #6B470A); color: #FFF4D8;
+    box-shadow: 0 2px 0 rgba(40, 24, 6, 0.4); }
+  a.back { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 700; color: #6B470A; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #15100A; color: #F3E7CF; }
+    main { background: #1E1710; border-color: #4A3A22; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
+    p { color: #C9B894; }
+    a.back { color: #E8BC6C; }
+  }
 </style>
 </head>
 <body>
-<a href="../../index.html" class="back-shelf-btn" aria-label="4관 심리 · 철학 서재 책장으로 돌아가기" title="4관 심리 · 철학 서재 책장으로"><span class="bsb-ico" aria-hidden="true">📚</span>4관 서재로</a>
-<div id="app">
-
-  <!-- ══════════ 📜 방법서설 · 나는 생각한다, 고로 존재한다 (허브) ══════════ -->
-  <section id="view-hub" class="view">
-    <div class="hero">
-      <div class="hero-art"><img class="hero-img" src="img/hero.jpg" width="800" height="533" alt="딥 틸 빛 저녁 서재, 책상 위에 펼쳐진 책과 깃펜, 촛불과 금빛 등잔, 창밖으로 세이지 빛 정원과 멀리 보이는 프랑스풍 마을과 교회 첨탑, 천구의와 지구본, 책장 가득한 금빛 제목의 초록·청록 양장본 — 딥 틸과 세이지와 금빛의 유럽 수채화·유화풍 일러스트" decoding="async"></div>
-      <div class="hero-txt">
-        <span class="hero-kicker"><span class="lat-kicker">DISCOURS DE LA MÉTHODE</span> · 르네 데카르트 · 1637년</span>
-        <h1>방법서설<br>나는 생각한다, 고로 존재한다</h1>
-        <p>《방법서설》 전 6부 전체 구조 목차 · 전편 완판 · 16편 이야기 · 48★ · 28장 백과 · 32문항 퀴즈 — 학문에 관한 고찰부터 학문 진보의 조건까지</p>
-      </div>
-    </div>
-    <div class="stats" id="hubStats"></div>
-    <div class="hub-util">
-      <button class="snd-pill" id="btnSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기"><span class="si" aria-hidden="true">🔊</span> <span class="sl">소리 켜짐</span></button>
-      <button class="toc-pill" id="btnToc" type="button" aria-label="방법서설 전 6부 구조와 목차 열기" aria-haspopup="dialog" aria-controls="tocOv"><span aria-hidden="true">📚</span> 전 6부 목차</button>
-      <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
-      <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
-    </div>
-    <!-- 📖 전체 한눈에 보기 + 🔗 무료 원문 전체 읽기 (허브 위쪽 · 고정 링크) -->
-    <div class="hub-read" id="hubRead">
-      <button class="read-big" id="btnFullRead" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread"><span class="rb-t">📖 전체 한눈에 보기</span><small>전 6부 16편 · 28장 백과 요약을 한 번에 스크롤로</small></button>
-      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
-        <a class="srcpill" href="https://www.gutenberg.org/ebooks/59" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 영어</b><small>Project Gutenberg #59</small></a>
-        <a class="srcpill" href="https://www.gutenberg.org/ebooks/13846" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 프랑스어</b><small>Project Gutenberg #13846</small></a>
-      </div>
-      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
-    </div>
-    <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
-      <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>📖 고찰과 네 규칙</b><small>제1부·제2부 · 6편 (M01~M06)</small></button>
-      <button type="button" data-part="P2" role="tab" aria-selected="false"><b>💭 임시 도덕과 코기토</b><small>제3부·제4부 · 5편 (M07~M11)</small></button>
-      <button type="button" data-part="P3" role="tab" aria-selected="false"><b>🌍 자연학과 학문 진보</b><small>제5부·제6부 · 5편 (M12~M16)</small></button>
-    </div>
-    <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
-    <p class="camp-one" id="partOne"></p>
-    <div id="missionList" class="mlist"></div>
-    <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (허브 아래쪽 진입) -->
-    <div class="hub-read hub-read-b" id="hubReadBottom">
-      <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 16편 요약</button>
-      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
-        <a class="srcpill" href="https://www.gutenberg.org/ebooks/59" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 영어</b><small>Project Gutenberg #59</small></a>
-        <a class="srcpill" href="https://www.gutenberg.org/ebooks/13846" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 프랑스어</b><small>Project Gutenberg #13846</small></a>
-      </div>
-      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
-    </div>
-    <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
-  </section>
-
-  <!-- ══════════ 방법서설 백과 ══════════ -->
-  <section id="view-sci" class="view" hidden>
-    <div class="camp-head"><h2>📜 방법서설 백과</h2><span id="sciProg"></span></div>
-    <div class="chips" id="sciChips" role="tablist" aria-label="백과 분류">
-      <button type="button" class="chip on" data-filter="all" role="tab" aria-selected="true">전체 28</button>
-      <button type="button" class="chip" data-filter="P1" role="tab" aria-selected="false">📖 고찰과 네 규칙 6</button>
-      <button type="button" class="chip" data-filter="P2" role="tab" aria-selected="false">💭 임시 도덕과 코기토 5</button>
-      <button type="button" class="chip" data-filter="P3" role="tab" aria-selected="false">🌍 자연학과 학문 진보 5</button>
-      <button type="button" class="chip" data-filter="I" role="tab" aria-selected="false">🧭 핵심 개념 12</button>
-    </div>
-    <div id="sciList" class="mlist"></div>
-  </section>
-
-  <!-- ══════════ 퀴즈 · 배지 ══════════ -->
-  <section id="view-quiz" class="view" hidden>
-    <div id="quizHome" class="tile">
-      <h2>🏆 방법서설 퀴즈</h2>
-      <p id="quizSummary">아직 퀴즈를 풀지 않았어요. 《방법서설》 16편과 방법서설 백과에서 배운 내용을 32문항으로 확인해 보세요.</p>
-      <button class="bigbtn" id="btnQuizStart" type="button">퀴즈 시작 (32문항)</button>
-      <button class="bigbtn retry" id="btnQuizWrong" type="button" hidden>🔁 오답만 다시 풀기</button>
-    </div>
-    <div id="quizPlay"></div>
-    <div class="camp-head"><h2>배지 모음</h2><span id="badgeProg"></span></div>
-    <div class="bgrid" id="badgeGrid"></div>
-  </section>
-</div>
-
-<nav class="tabbar" aria-label="탭">
-  <button type="button" data-tab="hub" class="on"><span>📜</span>방법서설</button>
-  <button type="button" data-tab="sci"><span>📚</span>방법서설 백과</button>
-  <button type="button" data-tab="quiz"><span>🏆</span>퀴즈·배지</button>
-</nav>
-
-<!-- 기록 초기화 확인 (2단계) -->
-<div class="rov" id="resetOv" hidden>
-  <div class="ovcard" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
-    <div class="ovstep" id="resetStep1">
-      <span class="tag">기록 초기화</span>
-      <h2 id="resetTitle">기록을 0으로 초기화할까요?</h2>
-      <div class="why"><b>초기화하면 이렇게 돼요</b>
-        <ul>
-          <li>모은 별과 완료한 편(0/16)</li>
-          <li>읽은 방법서설 백과 28장과 퀴즈 정답</li>
-          <li>모은 배지와 완주 수료증</li>
-        </ul>
-      </div>
-      <div class="ovbtns">
-        <button class="bigbtn acc" id="resetNext" type="button">다음 단계로</button>
-        <button class="bigbtn ghost" id="resetCancel" type="button">취소</button>
-      </div>
-    </div>
-    <div class="ovstep" id="resetStep2" hidden>
-      <span class="tag">마지막 확인</span>
-      <h2>정말 모두 지울까요?</h2>
-      <div class="why"><b>되돌릴 수 없어요</b>별·편·백과·퀴즈·배지·수료증 이름이 모두 0으로 돌아가고 처음부터 다시 시작해요.</div>
-      <div class="ovbtns">
-        <button class="bigbtn acc" id="resetYes" type="button">네, 모두 지웁니다</button>
-        <button class="bigbtn ghost" id="resetNo" type="button">취소</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- 사용설명서 -->
-<div class="rov" id="helpOv" hidden>
-  <div class="ovcard helpcard" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
-    <div class="ovscroll">
-      <span class="tag">사용설명서</span>
-      <h2 id="helpTitle">📖 처음 쓰는 분을 위한 사용설명서</h2>
-      <p class="helplead">《방법서설(Discours de la méthode, 1637)》 — 르네 데카르트가 프랑스어로 펴낸 책의 전 6부를 모두 담은 완판이에요. 학문에 관한 고찰(제1부)에서 시작해 방법의 네 규칙(제2부), 임시 도덕(제3부), 회의와 코기토·신의 존재(제4부), 자연학 — 심장과 동물기계(제5부), 학문 진보의 조건(제6부)까지 — 열여섯 편마다 전용 수채화 그림과 두 단계 선택, 그리고 1단계·2단계 명대사 음성이 들어 있어요.</p>
-      <section class="hsec">
-        <h3>📖 3묶음 · 16편 · 48★ <small>전 6부 완판</small></h3>
-        <ul>
-          <li><b>📖 고찰과 네 규칙 (6편 · 제1부~제2부)</b> M01 어린 날의 배움 — 양식만이 가장 공정하다 · M02 여행과 세상이라는 책 — 생각의 바탕은 관습이다 · M03 첫째 규칙 명증 — 확실치 않은 것은 받아들이지 않는다 · M04 둘째 규칙 분할 — 큰 문제는 작은 조각으로 나눈다 · M05 셋째 규칙 정돈 — 가장 쉬운 것부터 차례로 오른다 · M06 넷째 규칙 검토 — 빠뜨린 것이 없는지 두루 살핀다</li>
-          <li><b>💭 임시 도덕과 코기토 (5편 · 제3부~제4부)</b> M07 임시 도덕 첫째 격률 — 관습을 따르고 중용의 길을 간다 · M08 임시 도덕 둘째와 셋째 격률 — 결정에 굳게 서고, 나를 이긴다 · M09 방법적 회의 — 모든 것을 의심해도 의심하는 나는 남는다 · M10 코기토 — 나는 생각한다, 고로 존재한다 · M11 신의 존재와 완전성 — 의심하는 나보다 완전한 것이 있다</li>
-          <li><b>🌍 자연학과 학문 진보 (5편 · 제5부~제6부)</b> M12 자연학의 첫 원리 — 새 세계를 상상해 법칙을 세운다 · M13 심장과 피 — 몸은 살아 있는 기계다 · M14 동물기계와 이성 — 짐승은 기계, 사람은 생각하는 영혼 · M15 실험의 필요 — 앎을 삶에 쓸 수 있으려면 · M16 학문 진보의 조건 — 앎을 실천으로, 인류의 이익으로</li>
-        </ul>
-        <p class="hnote">편마다 2번의 선택이 있고 별은 1~3개예요. 16편을 모두 3★로 받으면 <b>48★ 만점!</b> 《방법서설》 전 6부를 모두 채워, 영문 부 표제와 부의 차례를 목차에 정직하게 밝혔어요.</p>
-      </section>
-      <section class="hsec">
-        <h3>🎮 선택하며 배우는 방법</h3>
-        <ul>
-          <li><b>1단계 장면</b> 이야기와 명대사를 읽고, “나라면 어떻게 할까?” 세 가지 선택지 가운데 하나를 눌러요.</li>
-          <li><b>바로 결과</b> 선택하면 그 선택의 결과를 한 줄로 보여 줘요. 이어서 더 깊은 2단계 선택이 열려요.</li>
-          <li><b>결과 카드</b> 📜 데카르트가 전하는 실제 이야기(영문 원문과 풀이), 🖋️ 방법서설이 남긴 한 줄, 🌿 오늘의 삶에 적용, ⭐ 3★ 만점까지 아쉬운 점(또는 ✨ 만점 달성)을 보여 줘요. 네 가지 지표(회의 · 명석 · 이성 · 실천)도 함께 살펴보세요.</li>
-          <li><b>📚 관련 편 카드</b> 결과 카드의 버튼을 누르면 그 편의 백과 카드로 바로 이동해요. 마음에 들면 “다시 도전”으로 별을 올려 보세요.</li>
-          <li><b>🖼 그림 · 🔊 명대사 듣기</b> 열여섯 편 모두 전용 수채화 그림과 <b>🔊 명대사 듣기</b>가 있어요(누르면 1단계·2단계 각각의 명대사를 친근한 목소리로 들려줘요). 허브와 장면 화면의 <b>🔊</b> 버튼으로 장면에 들어갈 때 자동으로 들리는 소리를 켜고 끌 수 있어요.</li>
-          <li><b>🎵 선택별 효과음</b> 선택에 따라 <b>✨ 명석한 선택</b>은 맑은 청동 종과 오음 아르페지오, <b>👌 괜찮은 선택</b>은 가벼운 대나무 소리, <b>⚠️ 아쉬운 선택</b>은 낮은 북소리로 다르게 들려요. 결과 카드(1~2★ / 3★ 만점)·퀴즈 정답·오답·48★ 만점 수료증에도 각각 다른 효과음이 나며, <b>🔊</b> 버튼으로 명대사 소리와 효과음을 함께 끌 수 있어요.</li>
-        </ul>
-      </section>
-      <section class="hsec">
-        <h3>📜 방법서설 백과 · 퀴즈 · 배지</h3>
-        <p>방법서설 백과 <b>28장</b>(16편 깊이 읽기 16 + 핵심 개념 12)을 <b>전체 28 · 📖 고찰과 네 규칙 6 · 💭 임시 도덕과 코기토 5 · 🌍 자연학과 학문 진보 5 · 🧭 개념 12</b> 분류로 골라 읽을 수 있어요. 핵심 개념 12장에는 코기토 · 방법적 회의 · 양식 · 명증의 규칙 · 분할의 규칙 · 정돈의 규칙 · 검토의 규칙 · 임시 도덕 · 나를 이기기 · 신의 존재 · 동물기계 · 실천 철학이 담겨 있어요. 퀴즈는 <b>32문항</b>이며, 틀린 문제만 골라 다시 풀 수 있어요. 배지 <b>16개</b>가 편·백과·퀴즈를 하며 하나씩 모여요. 6편·5편·5편을 모두 완료하면 묶음별 배지가, 16편을 모두 완료하면 <b>전 16편 완주</b> 배지가 열리고, 별 24개를 모으면 <b>스물네 별</b>, 별 48개를 모두 모으면 <b>48★ 완벽</b> 배지가 열려요. 백과 28장을 모두 읽으면 <b>방법서설 박사</b>, 퀴즈 32문항을 모두 맞히면 <b>퀴즈 만점</b> 배지도 열려요.</p>
-      </section>
-      <section class="hsec">
-        <h3>📚 전 6부 구조 &amp; 목차</h3>
-        <p>허브 위쪽 <b>📚 전 6부 목차</b>를 누르면 맨 위 <b>전 6부 구조 상자</b>에서 제1부(2편) · 제2부(4편) · 제3부(2편) · 제4부(3편) · 제5부(3편) · 제6부(2편)를 먼저 보여 주고, 이어서 전 6부 모두의 목차 6항목을 한눈에 볼 수 있어요. 모든 행에 영문 부 표제·부 칩·<b>뜻:</b> 줄이 있고, 수록한 16편 모두에 초록색 <b>✓ 수록</b> 표시와 <b>M01 ~ M16</b> 바로가기 버튼이 붙어 있어 목차 어디서든 그 편이 곧바로 열려요.</p>
-      </section>
-      <section class="hsec">
-        <h3>🔄 기록 초기화 &amp; 안심 안내</h3>
-        <p>편 목록 맨 아래 <b>↻ 기록 초기화</b>를 누르면 별·완료한 편·읽은 백과·퀴즈·배지·수료증이 모두 <b>0</b>으로 돌아가요. 되돌릴 수 없어요.</p>
-        <p>완주하면 <b>🏆 방법서설 16편 48★ 완주 수료증</b>이 열려요. 수료자 이름은 처음에 <b>생각하는 사람</b>으로 적혀 있고, 원하는 이름으로 바꿀 수 있어요.</p>
-        <p><b>100% 오프라인 작동</b> — 인터넷 없이도 언제나 OK! 외부로 보내는 것도, 개인정보를 모으는 것도 없어요.</p>
-      </section>
-    </div>
-    <div class="ovbtns"><button class="bigbtn acc" id="helpClose" type="button">확인</button></div>
-  </div>
-</div>
-
-<!-- 《방법서설》 전 6부 구조 & 목차 -->
-<div class="rov" id="tocOv" hidden>
-  <div class="ovcard helpcard toccard" role="dialog" aria-modal="true" aria-labelledby="tocTitle">
-    <div class="ovscroll">
-      <span class="tag">《방법서설》 전 6부</span>
-      <h2 id="tocTitle">📚 방법서설 전 6부 목차</h2>
-      <p class="tocsum" id="tocSummary"></p>
-      <div id="tocList"></div>
-      <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (목차에서 바로) -->
-      <div class="toc-read" id="tocRead">
-        <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 16편 요약</button>
-        <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
-          <a class="srcpill" href="https://www.gutenberg.org/ebooks/59" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 영어</b><small>Project Gutenberg #59</small></a>
-          <a class="srcpill" href="https://www.gutenberg.org/ebooks/13846" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 프랑스어</b><small>Project Gutenberg #13846</small></a>
-        </div>
-        <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
-      </div>
-      <p class="tocnote">맨 위 <b>전 6부 구조 상자</b>에서 <b>제1부 학문에 관한 고찰 · 제2부 방법의 네 규칙 · 제3부 임시 도덕 · 제4부 회의와 코기토 · 제5부 자연학 · 제6부 학문 진보의 조건</b> 여섯 부를 먼저 볼 수 있어요. 이어 전 6부의 목차 6항목 전부를 영문 부 표제·부 칩·<b>뜻:</b> 줄과 함께 실었고, 16편 모두에 초록색 <b>✓ 수록</b> 표시와 <b>M01 ~ M16</b> 바로가기 버튼이 있어 누르면 목차가 닫히고 바로 그 편이 열려요.</p>
-    </div>
-    <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
-  </div>
-</div>
-
-<!-- 완주 수료증 -->
-<div class="rov" id="certOv" role="dialog" aria-modal="true" aria-labelledby="certTitle" hidden>
-  <canvas id="certFx" aria-hidden="true"></canvas>
-  <div class="ovcard certcard">
-    <div class="cert-head">
-      <div class="cert-emblem" aria-hidden="true">
-        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#F0C24E" stroke-width="2.2"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#F0C24E" stroke-width="1" stroke-dasharray="1 3.2"/><text x="24" y="31" text-anchor="middle" font-family="Bodoni Moda, Hahmlet, serif" font-weight="800" font-size="21" fill="#F0C24E">A</text></svg>
-      </div>
-      <h2 id="certTitle">방법서설 16편 48★ 완주 수료증</h2>
-      <p class="cert-sub">방법서설 · 나는 생각한다, 고로 존재한다</p>
-    </div>
-    <div class="cert-body">
-      <p class="cert-give">이 수료증은 아래에 이름을 적은 분께 드립니다</p>
-      <div class="cert-who" id="certWho">생각하는 사람</div>
-      <p class="cert-sentence" id="certSentence"></p>
-      <div class="cert-stats" id="certStats"></div>
-      <div class="cert-foot">
-        <div class="cert-date"><span>달성 날짜</span><b id="certDate"></b></div>
-        <div class="cert-seal" aria-hidden="true">DESCARTES<i>방법서설</i></div>
-      </div>
-    </div>
-    <div class="cert-edit">
-      <label for="certName">수료자 이름</label>
-      <input id="certName" type="text" maxlength="20" placeholder="이름이나 별명을 입력하세요" autocomplete="off" enterkeyhint="done">
-      <span class="cert-hint">입력한 이름은 이 미니앱에만 저장돼요.</span>
-    </div>
-    <p class="cert-note" id="certNote"></p>
-    <div class="ovbtns certbtns"><button class="bigbtn acc" id="certClose" type="button">닫기</button></div>
-  </div>
-</div>
-
-<!-- 장면 플레이 (전체 화면) -->
-<section id="play" hidden aria-label="방법서설 편 선택">
-  <header class="phead">
-    <button class="back" id="pBack" type="button">← 편 목록</button>
-    <div class="ttl" id="pTitle"></div>
-    <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
-  </header>
-  <div class="pbody" id="pBody"></div>
-</section>
-
-<!-- 📖 전체 한눈에 보기 (전 6부 · 16편 스크롤 읽기 · 읽기 전용) -->
-<section id="fullread" hidden aria-label="방법서설 전체 한눈에 보기">
-  <div class="frbar" id="frBar">
-    <div class="frhead">
-      <button class="frbtn" id="frClose" type="button" aria-label="전체 한눈에 보기 닫기">← 닫기</button>
-      <div class="frttl">📖 전체 한눈에 보기</div>
-      <button class="frbtn" id="frTop" type="button" aria-label="맨 위로 올라가기">↑ 맨 위</button>
-    </div>
-    <nav class="frchips" id="frChips" aria-label="묶음별 바로 가기">
-      <button type="button" data-frjump="fr-p-P1" class="on" aria-current="true">📖 고찰과 네 규칙</button>
-      <button type="button" data-frjump="fr-p-P2" aria-current="false">💭 임시 도덕과 코기토</button>
-      <button type="button" data-frjump="fr-p-P3" aria-current="false">🌍 자연학과 학문 진보</button>
-    </nav>
-  </div>
-  <div class="frbody" id="frBody"></div>
-  <!-- 🔗 무료 공개 원문 전체 읽기 (실제 확인된 HTTP 200 · 퍼블릭 도메인 주소만) -->
-  <section class="frsrc" id="frSrc" aria-labelledby="frSrcT">
-    <h3 id="frSrcT">🔗 무료 원문 전체 읽기 <small>외부 사이트 · 새 창</small></h3>
-    <p>《방법서설》은 1637년에 나온 책으로 저작권 보호기간이 끝나 누구나 원문 전체를 무료로 읽을 수 있어요. 아래 주소는 원문 전체가 무료로 공개된 곳이에요.</p>
-    <a class="frsrc-a" href="https://www.gutenberg.org/ebooks/59" target="_blank" rel="noopener noreferrer"><b>🔗 영어 원문 전체 읽기</b><small>Project Gutenberg #59 · Discourse on the Method (John Veitch 옮김)</small></a>
-    <a class="frsrc-a" href="https://www.gutenberg.org/ebooks/13846" target="_blank" rel="noopener noreferrer"><b>🔗 프랑스어 원문 전체 읽기</b><small>Project Gutenberg #13846 · Discours de la méthode (Victor Cousin 엮음)</small></a>
-    <a class="frsrc-a" href="https://fr.wikisource.org/wiki/Discours_de_la_m%C3%A9thode/%C3%89dition_Adam_et_Tannery" target="_blank" rel="noopener noreferrer"><b>🔗 프랑스어 1637년 원문 · 위키문헌</b><small>Wikisource · Discours de la méthode, Édition Adam et Tannery</small></a>
-    <p class="fr-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
-  </section>
-</section>
-
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-
-<script src="data.js"></script>
-<script src="app.js"></script>
+<main>
+  <span class="tag">📚 서재가 옮겨졌어요</span>
+  <h1>《방법서설》은<br>3관 서양 고전 · 철학 서재로 옮겼어요</h1>
+  <p>4관 《심리 · 철학 서재》가 <b>심리학 서재(4권)</b>로 새 단장하면서, 데카르트의 《방법서설》은 <b>3관 서양 고전 · 철학 서재(16권)</b>에 새로 꽂혔어요. 잠시 뒤 그 책이 바로 열려요.</p>
+  <a class="go" href="../../../western/books/descartes/index.html">📖 《방법서설》 펼치기</a><br>
+  <a class="back" href="../../../western/index.html">📚 3관 서양 고전 · 철학 서재 책장으로 →</a>
+  <br><a class="back" href="../../index.html">🧠 4관 심리학 서재 책장으로 →</a>
+</main>
+<script>location.replace('../../../western/books/descartes/index.html');</script>
 </body>
 </html>

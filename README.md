@@ -1,7 +1,7 @@
-# 📚 고전 4관 통합 서재 — 1관 동양 21권 + 2관 한국 23권 + 3관 서양 10권 + 4관 심리·철학 10권 (64권 · 4,953★)
+# 📚 고전 4관 통합 서재 — 1관 동양 21권 + 2관 한국 23권 + 3관 서양 고전·철학 16권 + 4관 심리학 4권 (64권 · 4,953★)
 
-동양 고전 21권(1관), 한국 고전 23권(2관), 서양 고전 10권(3관), 심리·철학 10권(4관) — 책장 네 개를 통째로 담은 **독립 웹 배포용** 묶음입니다.
-총 **64권 · 4,953★** 분량(1관 1,791★ + 2관 1,716★ + 3관 966★ + 4관 480★). 인터넷 연결 없이 **100% 오프라인**으로 열리고 이 폴더를 그대로 웹에 올리면 주소 하나로 가족·지인도 64권을 모두 펼쳐 볼 수 있어요.
+동양 고전 21권(1관), 한국 고전 23권(2관), 서양 고전·철학 16권(3관), 심리학 4권(4관) — 책장 네 개를 통째로 담은 **독립 웹 배포용** 묶음입니다.
+총 **64권 · 4,953★** 분량(1관 1,791★ + 2관 1,716★ + 3관 1,254★ + 4관 192★). 인터넷 연결 없이 **100% 오프라인**으로 열리고 이 폴더를 그대로 웹에 올리면 주소 하나로 가족·지인도 64권을 모두 펼쳐 볼 수 있어요.
 
 ## 📦 들어 있는 것
 
@@ -9,10 +9,10 @@
   (6단 책장·목록 보기, 검색·분류, 오늘의 한 문장 210개, 독서 기록, 21권 · 1,791★)
 - **2관 한국 고전 서재** — `korean/index.html` · `korean/style.css` · `korean/app.js` · `korean/data.js` · `korean/img/hero.jpg`
   (4단 책장·목록 보기, 검색·분류, 오늘의 한 문장 230개, 독서 기록, 23권 · 1,716★)
-- **3관 서양 고전 서재** — `western/index.html` · `western/style.css` · `western/app.js` · `western/data.js` · `western/img/hero.jpg`
-  (4단 책장·목록 보기, 검색·분류, 오늘의 한 문장 100개, 독서 기록, 10권 · 966★)
-- **4관 심리 · 철학 서재** — `psych-phil/index.html` · `psych-phil/style.css` · `psych-phil/app.js` · `psych-phil/data.js` · `psych-phil/img/hero.jpg`
-  (3단 책장·목록 보기, 검색·분류, 오늘의 한 문장 80개, 독서 기록, 10권 · 480★)
+- **3관 서양 고전 · 철학 서재** — `western/index.html` · `western/style.css` · `western/app.js` · `western/data.js` · `western/img/hero.jpg`
+  (5단 책장·목록 보기, 검색·분류, 오늘의 한 문장 148개, 독서 기록, 16권 · 1,254★)
+- **4관 심리학 서재** — `psych-phil/index.html` · `psych-phil/style.css` · `psych-phil/app.js` · `psych-phil/data.js` · `psych-phil/img/hero.jpg`
+  (한 단 책장·목록 보기, 검색·분류, 오늘의 한 문장 32개, 독서 기록, 4권 · 192★)
 - **서재 이동** — 1관 ↔ 2관 ↔ 3관 ↔ 4관 2×2 문 버튼으로 같은 탭에서 바로 오갈 수 있어요.
 
 ### 1관 · 동양 고전 21권 (`books/`)
@@ -71,10 +71,11 @@
 | `korean/books/cheonggu/` | 청구야담 | 48★ |
 | **2관 합계** | **23권** | **1,716★** |
 
-### 3관 · 서양 고전 10권 (`western/books/`)
+### 3관 · 서양 고전·철학 16권 (`western/books/`)
 
 | 폴더 | 책 | 분량 |
 |---|---|---|
+| `western/books/odyssey/` | 오디세이아 | 96★ |
 | `western/books/apology/` | 소크라테스의 변명·크리톤 | 36★ |
 | `western/books/republic/` | 국가 | 90★ |
 | `western/books/nicomachean/` | 니코마코스 윤리학 | 54★ |
@@ -82,12 +83,17 @@
 | `western/books/meditations/` | 명상록 | 36★ |
 | `western/books/prince/` | 군주론 | 78★ |
 | `western/books/essays/` | 수상록 | 321★ |
+| `western/books/descartes/` | 방법서설 | 48★ |
 | `western/books/ethics/` | 에티카 (윤리학) | 60★ |
+| `western/books/rousseau/` | 에밀 | 48★ |
+| `western/books/kant/` | 실천이성비판 | 48★ |
 | `western/books/on-liberty/` | 자유론 | 45★ |
-| `western/books/odyssey/` | 오디세이아 | 96★ |
-| **3관 합계** | **10권** | **966★** |
+| `western/books/kierkegaard/` | 죽음에 이르는 병 | 48★ |
+| `western/books/schopenhauer/` | 인생론 | 48★ |
+| `western/books/nietzsche/` | 차라투스트라는 이렇게 말했다 | 48★ |
+| **3관 합계** | **16권** | **1,254★** |
 
-### 4관 · 심리 · 철학 10권 (`psych-phil/books/`)
+### 4관 · 심리학 4권 (`psych-phil/books/`)
 
 | 폴더 | 책 | 분량 |
 |---|---|---|
@@ -95,15 +101,11 @@
 | `psych-phil/books/adler/` | 삶의 의미 | 48★ |
 | `psych-phil/books/james/` | 심리학의 원리 | 48★ |
 | `psych-phil/books/lebon/` | 군중심리 | 48★ |
-| `psych-phil/books/descartes/` | 방법서설 | 48★ |
-| `psych-phil/books/kant/` | 실천이성비판 | 48★ |
-| `psych-phil/books/rousseau/` | 에밀 | 48★ |
-| `psych-phil/books/schopenhauer/` | 인생론 | 48★ |
-| `psych-phil/books/nietzsche/` | 차라투스트라는 이렇게 말했다 | 48★ |
-| `psych-phil/books/kierkegaard/` | 죽음에 이르는 병 | 48★ |
-| **4관 합계** | **10권** | **480★** |
+| **4관 합계** | **4권** | **192★** |
 
-- **전체 합계**: 파일 **3378개** · 풀면 약 122.8MB
+> 4관에서 3관으로 옮긴 6권(데카르트·칸트·루소·쇼펜하우어·니체·키르케고르)의 옛 주소 `psych-phil/books/<책>/`는 `western/books/<책>/`로 자동 이동하는 안내 페이지로 남아 있어요.
+
+- **전체 합계**: 파일 **3384개** · 풀면 약 122.9MB
 - 그림·음성(MP3)·글 모두 폴더 안에 들어 있어 **외부 요청 0건**, 인터넷 없이 100% 동작해요.
 
 ## 🚀 1. GitHub Pages로 올리기

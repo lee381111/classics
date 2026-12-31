@@ -1,15 +1,16 @@
 /*
-  A look of its own — 서양 고전 서재 · 10권 책장 (독립 웹판 · standalone web)
+  A look of its own — 서양 고전 · 철학 서재 · 16권 책장 (독립 웹판 · standalone web · 3관)
 
   The third hall of the same digital library: a warm classical Western reading room —
   an arched window onto the Aegean, marble column and Socrates bust, walnut shelves of
-  leather-bound classics. Ten books in their own binding colors (slate blue, terracotta,
-  olive, amber, imperial purple, crimson, taupe, indigo, pine, azure) on a four-tier shelf.
-  A three-hall doorway bar under the hero walks between 1관 동양 고전(21권),
-  2관 한국 고전(13권) and 3관 서양 고전(10권).
-  Layout: four real shelf tiers (3 + 2 + 3 + 2); upright spines with vertical titles,
+  leather-bound classics. Sixteen books in their own binding colors on a five-tier shelf
+  (4 + 2 + 4 + 3 + 3): Greek epic and philosophy, the Stoa, modern reflection, freedom and
+  duty, and existential life-wisdom.
+  A four-hall doorway bar under the hero walks between 1관 동양 고전(21권),
+  2관 한국 고전(23권), 3관 서양 고전 · 철학(16권) and 4관 심리학(4권).
+  Layout: five real shelf tiers (4 + 2 + 4 + 3 + 3); upright spines with vertical titles,
   original-script (Greek/Latin) strip, star count, red ribbon for 읽는 중, gold 完 seal for 완독,
-  ★ for 즐겨찾기. List view lays the same ten books out as reading cards.
+  ★ for 즐겨찾기. List view lays the same sixteen books out as reading cards.
   Dark mode: the same library at night — deep walnut (#15100A) with a soft amber lamp glow.
 */
 
@@ -79,7 +80,7 @@
   }
 }
 
-/* ==== 열 권 책등 색 (spine + cover) — 서양 고전의 양장본 빛깔 ==== */
+/* ==== 열여섯 권 책등 색 (spine + cover) — 서양 고전·철학의 양장본 빛깔 ==== */
 .sp-apology, .cov-apology { --sa: #3A6288; --sb: #284868; --sc: #152C42; --sac: #F2D591; }
 .sp-republic, .cov-republic { --sa: #8A4A2A; --sb: #663319; --sc: #44200D; --sac: #F4D07C; }
 .sp-nicomachean, .cov-nicomachean { --sa: #5A6A2E; --sb: #414F20; --sc: #2A3412; --sac: #F2D591; }
@@ -90,6 +91,12 @@
 .sp-ethics, .cov-ethics { --sa: #3E3A78; --sb: #2A2858; --sc: #171636; --sac: #F0D48A; }
 .sp-on-liberty, .cov-on-liberty { --sa: #2E5A46; --sb: #1E4031; --sc: #10251C; --sac: #F2D591; }
 .sp-odyssey, .cov-odyssey { --sa: #2F6A86; --sb: #204D63; --sc: #12313F; --sac: #F2D591; }
+.sp-descartes, .cov-descartes { --sa: #3E5C76; --sb: #2B4358; --sc: #172838; --sac: #EBD29B; }
+.sp-kant, .cov-kant { --sa: #46545F; --sb: #303C45; --sc: #1C242B; --sac: #EBD29B; }
+.sp-rousseau, .cov-rousseau { --sa: #5B6C3C; --sb: #425028; --sc: #2A3418; --sac: #EFD99E; }
+.sp-schopenhauer, .cov-schopenhauer { --sa: #5C3E62; --sb: #412A47; --sc: #28182D; --sac: #EBD29B; }
+.sp-nietzsche, .cov-nietzsche { --sa: #7C5A22; --sb: #5A4014; --sc: #38270A; --sac: #F6E0A6; }
+.sp-kierkegaard, .cov-kierkegaard { --sa: #274B54; --sb: #18343C; --sc: #0C1E24; --sac: #EBD29B; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -348,21 +355,14 @@ a.hall-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(20, 10,
   box-shadow: inset 0 2px 0 rgba(255, 225, 170, 0.45), 0 7px 12px rgba(25, 14, 5, 0.45);
 }
 .spines { justify-content: center; }
-.tier[data-shelf="1"] .spine, .tier[data-shelf="2"] .spine, .tier[data-shelf="3"] .spine { max-width: 112px; }
-.tier[data-shelf="1"] .sp-long .sp-name, .tier[data-shelf="2"] .sp-long .sp-name, .tier[data-shelf="3"] .sp-long .sp-name { font-size: 17px; letter-spacing: 0.06em; }
-.tier[data-shelf="1"] .sp-long, .tier[data-shelf="2"] .sp-long, .tier[data-shelf="3"] .sp-long { gap: 5px; }
-.tier[data-shelf="4"] .spine { max-width: 150px; }
-.tier[data-shelf="4"] .sp-long .sp-name { font-size: 17px; letter-spacing: 0.08em; }
-.tier[data-shelf="4"] .sp-long { gap: 5px; }
-
-/* 3관: 그리스·라틴 원문 띠가 긴 책등은 글자를 살짝 줄여 별점이 아래 장식띠에 닿지 않게 한다 */
-.tier[data-shelf="1"] .spine { gap: 4px; }
-.tier[data-shelf="1"] .sp-name { font-size: 16px; letter-spacing: 0.08em; }
-.tier[data-shelf="1"] .sp-long .sp-name { font-size: 14.5px; letter-spacing: 0.04em; }
-.tier[data-shelf="1"] .sp-hanja { font-size: 9px; padding: 4px 3px; }
-.tier[data-shelf="2"] .spine { gap: 4px; }
-.tier[data-shelf="2"] .sp-name { font-size: 16.5px; letter-spacing: 0.08em; }
-.tier[data-shelf="2"] .sp-hanja { font-size: 9.5px; padding: 4px 3px; }
+/* 3관: 5단 16권 — 어느 단이든 책등 폭을 같게 하고, 원문 띠가 긴 책등은 글자를 살짝 줄여 별점이 아래 장식띠에 닿지 않게 한다 */
+.tier .spine { max-width: 112px; gap: 4px; }
+.tier .sp-name { font-size: 16px; letter-spacing: 0.08em; }
+.tier .sp-long .sp-name { font-size: 14.5px; letter-spacing: 0.04em; }
+.tier .sp-hanja { font-size: 9.5px; padding: 4px 3px; }
+.tier .sp-xlong .sp-name { font-size: 12px; letter-spacing: 0; }
+.tier .sp-xlong { gap: 3px; }
+.tier .sp-xlong .sp-hanja { font-size: 8.5px; padding: 3px 2px; }
 
 /* ==== 책등 (spine) ==== */
 .spine {
