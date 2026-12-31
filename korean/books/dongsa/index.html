@@ -17,6 +17,8 @@
 @media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
 /* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
 body:has(#play:not([hidden])) .phead{padding-right:96px}
+/* 전체 한눈에 보기 화면에서는 머리줄 위에 버튼 자리를 비워 겹치지 않게 한다 (sticky bar 위 38px) */
+body:has(#fullread:not([hidden])) .frbar{padding-top:38px}
 </style>
 </head>
 <body>
@@ -40,6 +42,22 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
       <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
     </div>
+    <!-- 📖 전체 한눈에 보기 + 🔗 무료 원문 전체 읽기 (허브 위쪽 · 고정 링크) -->
+    <div class="hub-read" id="hubRead">
+      <button class="read-big" id="btnFullRead" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread"><span class="rb-t">📖 전체 한눈에 보기</span><small>전 16편 · 3부 16편 요약을 한 번에 스크롤로</small></button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://db.itkc.or.kr/dir/item?itemId=BT#/dir/node?dataId=ITKC_BT_1366A" target="_blank" rel="noopener noreferrer"><b>🔗 한글 번역 · 한국고전종합DB</b><small>고전번역서 《동사강목》 · 43편</small></a>
+        <a class="srcpill" href="https://db.itkc.or.kr/dir/item?itemId=GO#/dir/node?dataId=ITKC_GO_1366A" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 한국고전종합DB</b><small>고전원문 《동사강목》 · 43편</small></a>
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/%E6%9D%B1%E5%8F%B2%E7%B6%B1%E7%9B%AE" target="_blank" rel="noopener noreferrer"><b>🔗 위키문헌 《동사강목》</b><small>중국어 위키문헌 · 전 17권+부록</small></a>
+        <a class="srcpill" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=GK05916_00" target="_blank" rel="noopener noreferrer"><b>🔗 규장각 奎5916 · 20책</b><small>필사본 20권 20책 · 원문 이미지</small></a>
+        <a class="srcpill" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=GN00912_00" target="_blank" rel="noopener noreferrer"><b>🔗 규장각 海士 필 34 · 7책</b><small>정사자 필사본 7책 · 원문 이미지</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00060948204_1_%E6%9D%B1%E5%8F%B2%E7%B6%B1%E7%9B%AE.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 자필초본 1책</b><small>국립중앙도서관 · 225쪽 PDF</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00060948204_2_%E6%9D%B1%E5%8F%B2%E7%B6%B1%E7%9B%AE.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 자필초본 2책</b><small>국립중앙도서관 · 165쪽 PDF</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00060948204_3_%E6%9D%B1%E5%8F%B2%E7%B6%B1%E7%9B%AE.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 자필초본 3책</b><small>국립중앙도서관 · 207쪽 PDF</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00047968075_1_%E6%9D%B1%E5%8F%B2%E7%B6%B1%E7%9B%AE_-_%E5%B9%B7%E9%99%84%E9%8C%84.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 《동사강목》 부록 1책</b><small>병부록 不分卷 5冊 · 84쪽 PDF</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
       <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>⛰️ 상고의 뿌리 — 단군·기자·삼한</b><small>제1부 · 5편 (D01~D05)</small></button>
       <button type="button" data-part="P2" role="tab" aria-selected="false"><b>⚔️ 삼국의 격돌과 통일</b><small>제2부 · 6편 (D06~D11)</small></button>
@@ -48,6 +66,23 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
     <p class="camp-one" id="partOne"></p>
     <div id="missionList" class="mlist"></div>
+
+    <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (허브 아래쪽 진입) -->
+    <div class="hub-read hub-read-b" id="hubReadBottom">
+      <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 16편 요약</button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://db.itkc.or.kr/dir/item?itemId=BT#/dir/node?dataId=ITKC_BT_1366A" target="_blank" rel="noopener noreferrer"><b>🔗 한글 번역 · 한국고전종합DB</b><small>고전번역서 《동사강목》 · 43편</small></a>
+        <a class="srcpill" href="https://db.itkc.or.kr/dir/item?itemId=GO#/dir/node?dataId=ITKC_GO_1366A" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 한국고전종합DB</b><small>고전원문 《동사강목》 · 43편</small></a>
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/%E6%9D%B1%E5%8F%B2%E7%B6%B1%E7%9B%AE" target="_blank" rel="noopener noreferrer"><b>🔗 위키문헌 《동사강목》</b><small>중국어 위키문헌 · 전 17권+부록</small></a>
+        <a class="srcpill" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=GK05916_00" target="_blank" rel="noopener noreferrer"><b>🔗 규장각 奎5916 · 20책</b><small>필사본 20권 20책 · 원문 이미지</small></a>
+        <a class="srcpill" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=GN00912_00" target="_blank" rel="noopener noreferrer"><b>🔗 규장각 海士 필 34 · 7책</b><small>정사자 필사본 7책 · 원문 이미지</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00060948204_1_%E6%9D%B1%E5%8F%B2%E7%B6%B1%E7%9B%AE.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 자필초본 1책</b><small>국립중앙도서관 · 225쪽 PDF</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00060948204_2_%E6%9D%B1%E5%8F%B2%E7%B6%B1%E7%9B%AE.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 자필초본 2책</b><small>국립중앙도서관 · 165쪽 PDF</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00060948204_3_%E6%9D%B1%E5%8F%B2%E7%B6%B1%E7%9B%AE.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 자필초본 3책</b><small>국립중앙도서관 · 207쪽 PDF</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00047968075_1_%E6%9D%B1%E5%8F%B2%E7%B6%B1%E7%9B%AE_-_%E5%B9%B7%E9%99%84%E9%8C%84.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 《동사강목》 부록 1책</b><small>병부록 不分卷 5冊 · 84쪽 PDF</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
   </section>
 
@@ -168,6 +203,22 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="tocTitle">📚 동사강목 전 16편 완판 목차</h2>
       <p class="tocsum" id="tocSummary"></p>
       <div id="tocList"></div>
+      <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (목차에서 바로) -->
+      <div class="toc-read" id="tocRead">
+        <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 16편 요약</button>
+        <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://db.itkc.or.kr/dir/item?itemId=BT#/dir/node?dataId=ITKC_BT_1366A" target="_blank" rel="noopener noreferrer"><b>🔗 한글 번역 · 한국고전종합DB</b><small>고전번역서 《동사강목》 · 43편</small></a>
+          <a class="srcpill" href="https://db.itkc.or.kr/dir/item?itemId=GO#/dir/node?dataId=ITKC_GO_1366A" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 한국고전종합DB</b><small>고전원문 《동사강목》 · 43편</small></a>
+          <a class="srcpill" href="https://zh.wikisource.org/wiki/%E6%9D%B1%E5%8F%B2%E7%B6%B1%E7%9B%AE" target="_blank" rel="noopener noreferrer"><b>🔗 위키문헌 《동사강목》</b><small>중국어 위키문헌 · 전 17권+부록</small></a>
+          <a class="srcpill" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=GK05916_00" target="_blank" rel="noopener noreferrer"><b>🔗 규장각 奎5916 · 20책</b><small>필사본 20권 20책 · 원문 이미지</small></a>
+          <a class="srcpill" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=GN00912_00" target="_blank" rel="noopener noreferrer"><b>🔗 규장각 海士 필 34 · 7책</b><small>정사자 필사본 7책 · 원문 이미지</small></a>
+          <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00060948204_1_%E6%9D%B1%E5%8F%B2%E7%B6%B1%E7%9B%AE.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 자필초본 1책</b><small>국립중앙도서관 · 225쪽 PDF</small></a>
+          <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00060948204_2_%E6%9D%B1%E5%8F%B2%E7%B6%B1%E7%9B%AE.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 자필초본 2책</b><small>국립중앙도서관 · 165쪽 PDF</small></a>
+          <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00060948204_3_%E6%9D%B1%E5%8F%B2%E7%B6%B1%E7%9B%AE.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 자필초본 3책</b><small>국립중앙도서관 · 207쪽 PDF</small></a>
+          <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00047968075_1_%E6%9D%B1%E5%8F%B2%E7%B6%B1%E7%9B%AE_-_%E5%B9%B7%E9%99%84%E9%8C%84.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 《동사강목》 부록 1책</b><small>병부록 不分卷 5冊 · 84쪽 PDF</small></a>
+        </div>
+        <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+      </div>
       <p class="tocnote">맨 위 <b>16편 구조 상자</b>에서 <b>제1부 5편 · 제2부 6편 · 제3부 5편</b>을 먼저 볼 수 있어요. 이어 제1편부터 제16편까지 16편 전부를 한자·편차 칩·<b>뜻:</b> 줄과 편별 요약 줄로 실었고, 16편 모두에 초록색 <b>✓ 수록</b> 표시가 붙어 <b>16/16 완판</b>이에요. 각 편은 <b>D01 단군조선, 첫 겨레의 나라 ▶ ~ D16 공민왕의 반원 개혁과 고려 말의 정통 ▶</b> 버튼으로 바로 열려요. 편제는 《동사강목》의 정통의 흐름을 따라 새로 붙였어요.</p>
     </div>
     <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
@@ -213,6 +264,39 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
   </header>
   <div class="pbody" id="pBody"></div>
+</section>
+
+
+<!-- 📖 전체 한눈에 보기 (전 16편 스크롤 읽기 · 읽기 전용) -->
+<section id="fullread" hidden aria-label="동사강목 전체 한눈에 보기">
+  <div class="frbar" id="frBar">
+    <div class="frhead">
+      <button class="frbtn" id="frClose" type="button" aria-label="전체 한눈에 보기 닫기">← 닫기</button>
+      <div class="frttl">📖 전체 한눈에 보기</div>
+      <button class="frbtn" id="frTop" type="button" aria-label="맨 위로 올라가기">↑ 맨 위</button>
+    </div>
+    <nav class="frchips" id="frChips" aria-label="부별 바로 가기">
+      <button type="button" data-frjump="fr-p-P1" class="on" aria-current="true">⛰️ 1부 5편</button>
+      <button type="button" data-frjump="fr-p-P2" aria-current="false">⚔️ 2부 6편</button>
+      <button type="button" data-frjump="fr-p-P3" aria-current="false">🏯 3부 5편</button>
+    </nav>
+  </div>
+  <div class="frbody" id="frBody"></div>
+  <!-- 🔗 무료 공개 원문 전체 읽기 (실제 확인된 HTTP 200 · 무료 원문 주소만) -->
+  <section class="frsrc" id="frSrc" aria-labelledby="frSrcT">
+    <h3 id="frSrcT">🔗 무료 원문 전체 읽기 <small>외부 사이트 · 새 창</small></h3>
+    <p>《동사강목》은 안정복이 1778년(정조 2)에 완성한 강목체 통사로, 저작권 보호기간이 끝나 누구나 원문을 무료로 볼 수 있어요. 아래 주소는 한국고전종합DB에 공개된 고전번역서(한글 번역)·고전원문(한문 원문), 중국어 위키문헌의 《東史綱目》 전권, 규장각에 공개된 필사본 2종(奎5916 · 海士 필 34), 그리고 위키미디어 공용에 공개된 국립중앙도서관 소장 자필초본 3책(225·165·207쪽)과 《幷附錄》 제1책(84쪽) PDF를 담았어요.</p>
+    <a class="frsrc-a" href="https://db.itkc.or.kr/dir/item?itemId=BT#/dir/node?dataId=ITKC_BT_1366A" target="_blank" rel="noopener noreferrer"><b>🔗 《동사강목》 한글 번역 전체 읽기 · 한국고전종합DB 고전번역서</b><small>동사 편면에 씀·서·범례·도상·도하·제1상~제17하·부록 상권(상·중·하)·부록 하권 — 43편 전체 (무료)</small></a>
+    <a class="frsrc-a" href="https://db.itkc.or.kr/dir/item?itemId=GO#/dir/node?dataId=ITKC_GO_1366A" target="_blank" rel="noopener noreferrer"><b>🔗 《동사강목》 한문 원문 전체 읽기 · 한국고전종합DB 고전원문</b><small>題東史篇面·序·凡例·圖 上下·第一[上]~第十七[下]·附卷上(上·中·下)·附卷下 — 43편 한문 원문 (무료)</small></a>
+    <a class="frsrc-a" href="https://zh.wikisource.org/wiki/%E6%9D%B1%E5%8F%B2%E7%B6%B1%E7%9B%AE" target="_blank" rel="noopener noreferrer"><b>🔗 《東史綱目》 전권 원문 · 중국어 위키문헌</b><small>題東史篇面·序·凡例·圖·第一~第十七·附卷上·下 — 중국어 위키문헌에 실린 《東史綱目》 전권 (퍼블릭 도메인)</small></a>
+    <a class="frsrc-a" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=GK05916_00" target="_blank" rel="noopener noreferrer"><b>🔗 필사본 20권 20책 · 규장각 《동사강목》 奎5916</b><small>奎5916 · 20卷 20冊 · 筆寫本(27.7×18.8cm) · 首卷이 제18책 · 규장각 소장본 원문 이미지</small></a>
+    <a class="frsrc-a" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=GN00912_00" target="_blank" rel="noopener noreferrer"><b>🔗 필사본(정사자) 7책 · 규장각 《동사강목》 海士 필 34</b><small>海士 필 34 · 零本 7冊 · 筆寫本(精寫字) · 正祖~純祖間(1777~1834) · 해군사관학교 기탁본 (원문 이미지)</small></a>
+    <a class="frsrc-a" href="https://commons.wikimedia.org/wiki/File:CNTS-00060948204_1_%E6%9D%B1%E5%8F%B2%E7%B6%B1%E7%9B%AE.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 《東史綱目》 자필초본 제1책 · 위키미디어 공용</b><small>국립중앙도서관 소장 《東史綱目》 寫本(自筆草本) · M古 2205-1 · 3책 가운데 제1책 225쪽 (퍼블릭 도메인)</small></a>
+    <a class="frsrc-a" href="https://commons.wikimedia.org/wiki/File:CNTS-00060948204_2_%E6%9D%B1%E5%8F%B2%E7%B6%B1%E7%9B%AE.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 《東史綱目》 자필초본 제2책 · 위키미디어 공용</b><small>국립중앙도서관 소장 《東史綱目》 寫本(自筆草本) · M古 2205-1 · 3책 가운데 제2책 165쪽 (퍼블릭 도메인)</small></a>
+    <a class="frsrc-a" href="https://commons.wikimedia.org/wiki/File:CNTS-00060948204_3_%E6%9D%B1%E5%8F%B2%E7%B6%B1%E7%9B%AE.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 《東史綱目》 자필초본 제3책 · 위키미디어 공용</b><small>국립중앙도서관 소장 《東史綱目》 寫本(自筆草本) · M古 2205-1 · 3책 가운데 제3책 207쪽 (퍼블릭 도메인)</small></a>
+    <a class="frsrc-a" href="https://commons.wikimedia.org/wiki/File:CNTS-00047968075_1_%E6%9D%B1%E5%8F%B2%E7%B6%B1%E7%9B%AE_-_%E5%B9%B7%E9%99%84%E9%8C%84.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 《東史綱目》 幷附錄 제1책 · 위키미디어 공용</b><small>국립중앙도서관 소장 《東史綱目 : 幷附錄》 筆寫本 不分卷 5冊 · M古 211-1 가운데 제1책 84쪽 (퍼블릭 도메인)</small></a>
+    <p class="fr-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+  </section>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
