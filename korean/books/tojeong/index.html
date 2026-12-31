@@ -17,6 +17,8 @@
 @media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
 /* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
 body:has(#play:not([hidden])) .phead{padding-right:96px}
+/* 전체 한눈에 보기 화면에서는 머리줄 위에 버튼 자리를 비워 겹치지 않게 한다 (sticky bar 위 38px) */
+body:has(#fullread:not([hidden])) .frbar{padding-top:38px}
 </style>
 </head>
 <body>
@@ -40,6 +42,20 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
       <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
     </div>
+    <!-- 📖 전체 한눈에 보기 + 🔗 무료 원문 전체 읽기 (허브 위쪽 · 고정 링크) -->
+    <div class="hub-read" id="hubRead">
+      <button class="read-big" id="btnFullRead" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread"><span class="rb-t">📖 전체 한눈에 보기</span><small>144괘 8갈래 흐름 · 3부 15편 + 129괘 요약을 한 번에 스크롤로</small></button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://jsg.aks.ac.kr/dir/view?dataId=ARC_kh2_je_a_vsu_C9A%5E9A_000" target="_blank" rel="noopener noreferrer"><b>🔗 장서각 PC9A-9A</b><small>디지털아카이브 MF-PDF · 1책</small></a>
+        <a class="srcpill" href="https://jsg.aks.ac.kr/dir/view?dataId=LIB_169193" target="_blank" rel="noopener noreferrer"><b>🔗 장서각 PC9A-10</b><small>筆寫本 1책 · 원문 PDF</small></a>
+        <a class="srcpill" href="https://jsg.aks.ac.kr/dir/view?dataId=LIB_169191" target="_blank" rel="noopener noreferrer"><b>🔗 장서각 PC9A-10B</b><small>壬申(1932) 筆寫本 · 9張</small></a>
+        <a class="srcpill" href="https://jsg.aks.ac.kr/dir/view?dataId=LIB_169190" target="_blank" rel="noopener noreferrer"><b>🔗 장서각 PC9A-10C</b><small>筆寫本 1冊 9張 · 원문 PDF</small></a>
+        <a class="srcpill" href="https://jsg.aks.ac.kr/dir/view?dataId=LIB_169189" target="_blank" rel="noopener noreferrer"><b>🔗 장서각 PC9A-10D</b><small>土亭秘訣 · 其他要鑑 합본</small></a>
+        <a class="srcpill" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=KD00023_00" target="_blank" rel="noopener noreferrer"><b>🔗 규장각 義派古 23</b><small>筆寫本 1冊 · 원문 이미지</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00076808100_-%E5%9C%9F%E4%BA%AD%E7%A7%98%E8%A8%A3-.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 공용 PDF · 68쪽</b><small>국립중앙도서관 소장 筆寫本</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
       <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>📜 144괘 원리</b><small>제1부 · 5편 (T01~T05)</small></button>
       <button type="button" data-part="P2" role="tab" aria-selected="false"><b>🍂 사계절 처세</b><small>제2부 · 5편 (T06~T10)</small></button>
@@ -49,6 +65,21 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
     <p class="camp-one" id="partOne"></p>
     <div id="missionList" class="mlist"></div>
+
+    <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (허브 아래쪽 진입) -->
+    <div class="hub-read hub-read-b" id="hubReadBottom">
+      <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 144괘 요약</button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://jsg.aks.ac.kr/dir/view?dataId=ARC_kh2_je_a_vsu_C9A%5E9A_000" target="_blank" rel="noopener noreferrer"><b>🔗 장서각 PC9A-9A</b><small>디지털아카이브 MF-PDF · 1책</small></a>
+        <a class="srcpill" href="https://jsg.aks.ac.kr/dir/view?dataId=LIB_169193" target="_blank" rel="noopener noreferrer"><b>🔗 장서각 PC9A-10</b><small>筆寫本 1책 · 원문 PDF</small></a>
+        <a class="srcpill" href="https://jsg.aks.ac.kr/dir/view?dataId=LIB_169191" target="_blank" rel="noopener noreferrer"><b>🔗 장서각 PC9A-10B</b><small>壬申(1932) 筆寫本 · 9張</small></a>
+        <a class="srcpill" href="https://jsg.aks.ac.kr/dir/view?dataId=LIB_169190" target="_blank" rel="noopener noreferrer"><b>🔗 장서각 PC9A-10C</b><small>筆寫本 1冊 9張 · 원문 PDF</small></a>
+        <a class="srcpill" href="https://jsg.aks.ac.kr/dir/view?dataId=LIB_169189" target="_blank" rel="noopener noreferrer"><b>🔗 장서각 PC9A-10D</b><small>土亭秘訣 · 其他要鑑 합본</small></a>
+        <a class="srcpill" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=KD00023_00" target="_blank" rel="noopener noreferrer"><b>🔗 규장각 義派古 23</b><small>筆寫本 1冊 · 원문 이미지</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00076808100_-%E5%9C%9F%E4%BA%AD%E7%A7%98%E8%A8%A3-.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 공용 PDF · 68쪽</b><small>국립중앙도서관 소장 筆寫本</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
   </section>
 
@@ -172,6 +203,20 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="tocTitle">📚 토정비결 144괘 구조 &amp; 목차</h2>
       <p class="tocsum" id="tocSummary"></p>
       <div id="tocList"></div>
+      <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (목차에서 바로) -->
+      <div class="toc-read" id="tocRead">
+        <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 144괘 요약</button>
+        <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://jsg.aks.ac.kr/dir/view?dataId=ARC_kh2_je_a_vsu_C9A%5E9A_000" target="_blank" rel="noopener noreferrer"><b>🔗 장서각 PC9A-9A</b><small>디지털아카이브 MF-PDF · 1책</small></a>
+          <a class="srcpill" href="https://jsg.aks.ac.kr/dir/view?dataId=LIB_169193" target="_blank" rel="noopener noreferrer"><b>🔗 장서각 PC9A-10</b><small>筆寫本 1책 · 원문 PDF</small></a>
+          <a class="srcpill" href="https://jsg.aks.ac.kr/dir/view?dataId=LIB_169191" target="_blank" rel="noopener noreferrer"><b>🔗 장서각 PC9A-10B</b><small>壬申(1932) 筆寫本 · 9張</small></a>
+          <a class="srcpill" href="https://jsg.aks.ac.kr/dir/view?dataId=LIB_169190" target="_blank" rel="noopener noreferrer"><b>🔗 장서각 PC9A-10C</b><small>筆寫本 1冊 9張 · 원문 PDF</small></a>
+          <a class="srcpill" href="https://jsg.aks.ac.kr/dir/view?dataId=LIB_169189" target="_blank" rel="noopener noreferrer"><b>🔗 장서각 PC9A-10D</b><small>土亭秘訣 · 其他要鑑 합본</small></a>
+          <a class="srcpill" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=KD00023_00" target="_blank" rel="noopener noreferrer"><b>🔗 규장각 義派古 23</b><small>筆寫本 1冊 · 원문 이미지</small></a>
+          <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00076808100_-%E5%9C%9F%E4%BA%AD%E7%A7%98%E8%A8%A3-.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 공용 PDF · 68쪽</b><small>국립중앙도서관 소장 筆寫本</small></a>
+        </div>
+        <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+      </div>
       <p class="tocnote">맨 위 <b>144괘 구조 상자</b>에서 <b>상괘 8(건·태·리·진·손·감·간·곤)</b>을 먼저 볼 수 있어요. 이어 111~863의 144괘 전체를 번호·괘사 8자(한자와 독음)·<b>뜻:</b> 줄·세 겹 풀이로 실었고, 144행 모두에 초록색 <b>✓ 수록</b> 표시와 바로가기 버튼이 있어요 — 대표 15편은 <b>T01~T15 편</b>으로, 나머지 129괘는 <b>G112~G863 괘 카드</b>로 어느 괘에서든 바로 열려요. 괘는 태세수·월건수·일진수로 상괘 8·중괘 6·하괘 3을 얻어 8×6×3=144가지가 되며, 111에서 시작해 863에서 끝나요. 괘사는 옛 필사본에서 전해 오는 한문 구절이고, 뜻풀이는 전통 세시풍속과 고전 인문학 교양의 눈으로 새로 쓴 것이에요. 미래를 맞히는 점술이 아니라 오늘의 마음을 비추는 거울로 읽어 주세요.</p>
     </div>
     <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
@@ -217,6 +262,38 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
   </header>
   <div class="pbody" id="pBody"></div>
+</section>
+
+
+<!-- 📖 전체 한눈에 보기 (《토정비결》 144괘 · 상괘 8갈래 흐름 + 3부 15편 + 129괘 요약 카드 · 읽기 전용) -->
+<section id="fullread" hidden aria-label="토정비결 전체 한눈에 보기">
+  <div class="frbar" id="frBar">
+    <div class="frhead">
+      <button class="frbtn" id="frClose" type="button" aria-label="전체 한눈에 보기 닫기">← 닫기</button>
+      <div class="frttl">📖 전체 한눈에 보기</div>
+      <button class="frbtn" id="frTop" type="button" aria-label="맨 위로 올라가기">↑ 맨 위</button>
+    </div>
+    <nav class="frchips" id="frChips" aria-label="부별 바로 가기">
+      <button type="button" data-frjump="fr-p-P1" class="on" aria-current="true">📜 144괘 원리</button>
+      <button type="button" data-frjump="fr-p-P2" aria-current="false">🍂 사계절 처세</button>
+      <button type="button" data-frjump="fr-p-P3" aria-current="false">🌱 교양과 마음</button>
+      <button type="button" data-frjump="fr-p-P4" aria-current="false">🔮 144괘 전체</button>
+    </nav>
+  </div>
+  <div class="frbody" id="frBody"></div>
+  <!-- 🔗 무료 공개 원문 전체 읽기 (실제 확인된 HTTP 200 · 무료 원문 주소만) -->
+  <section class="frsrc" id="frSrc" aria-labelledby="frSrcT">
+    <h3 id="frSrcT">🔗 무료 원문 전체 읽기 <small>외부 사이트 · 새 창</small></h3>
+    <p>《토정비결(土亭秘訣)》은 조선 중기의 처사 토정 이지함(土亭 李之菡, 1517~1578)의 이름을 빌려 전해 오는 새해 신수 책으로, 태어난 해·달·일에 태세수·월건수·일진수를 더해 8·6·3으로 나눈 나머지로 상괘 8 · 중괘 6 · 하괘 3을 뽑아 144괘(111~863) 가운데 한 괘를 얻고, 한 해의 길흉을 열두 달로 풀이해요. 조선시대 필사본이라 저작권 보호기간이 끝나 누구나 무료로 볼 수 있고, 아래 주소는 한국학중앙연구원 장서각(디지털장서각) 소장 《토정비결》 필사본 다섯 가지의 원문 PDF·서지, 서울대 규장각 소장 《토정비결》 義派古 23의 원문 이미지, 국립중앙도서관 소장본을 영인한 위키미디어 공용 PDF예요. 한국어 위키문헌과 中文 위키문헌에는 아직 《토정비결》 문서가 없어(404) 위키문헌 대신 이곳들을 실었어요. 원문은 한문 필사본이니, 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 옮겨 읽어 보세요.</p>
+    <a class="frsrc-a" href="https://jsg.aks.ac.kr/dir/view?dataId=ARC_kh2_je_a_vsu_C9A%5E9A_000" target="_blank" rel="noopener noreferrer"><b>🔗 디지털장서각 《토정비결(土亭秘訣)》 PC9A-9A — 이지함 원저</b><small>한국학중앙연구원 장서각 소장 《토정비결(土亭秘訣)》 PC9A-9A — 이지함(조선) 원저, 漢文 고도서, 不分卷 1冊. 디지털아카이브 MF-PDF 원문 이미지와 서지 정보 (무료)</small></a>
+    <a class="frsrc-a" href="https://jsg.aks.ac.kr/dir/view?dataId=LIB_169193" target="_blank" rel="noopener noreferrer"><b>🔗 디지털장서각 土亭秘訣 PC9A-10 — 筆寫本 1冊</b><small>장서각 소장 土亭秘訣 PC9A-10 — 筆寫本 1冊(22.5×16.5cm), 子部 術數類. 디지털장서각 원문 PDF(3.9MB)와 서지 정보 (무료)</small></a>
+    <a class="frsrc-a" href="https://jsg.aks.ac.kr/dir/view?dataId=LIB_169191" target="_blank" rel="noopener noreferrer"><b>🔗 디지털장서각 土亭秘訣 PC9A-10B — 壬申(1932) 筆寫本</b><small>장서각 소장 土亭秘訣 PC9A-10B — 壬申(1932) 筆寫本 1冊 9張(32.1×30.9cm). 디지털장서각 원문 PDF(2.7MB) (무료)</small></a>
+    <a class="frsrc-a" href="https://jsg.aks.ac.kr/dir/view?dataId=LIB_169190" target="_blank" rel="noopener noreferrer"><b>🔗 디지털장서각 [土亭秘訣] PC9A-10C — 筆寫本 1冊 9張</b><small>장서각 소장 [土亭秘訣] PC9A-10C — 筆寫本 1冊 9張(30.7×19.8cm). 디지털장서각 원문 PDF(3.1MB) (무료)</small></a>
+    <a class="frsrc-a" href="https://jsg.aks.ac.kr/dir/view?dataId=LIB_169189" target="_blank" rel="noopener noreferrer"><b>🔗 디지털장서각 土亭秘訣 PC9A-10D — 土亭秘訣(幷)其他要鑑</b><small>장서각 소장 土亭秘訣 PC9A-10D — 筆寫本 1冊(17.5×17.5cm), 《토정비결》에 《기타요감》을 함께 묶은 책. 디지털장서각 원문 PDF(11.6MB) (무료)</small></a>
+    <a class="frsrc-a" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=KD00023_00" target="_blank" rel="noopener noreferrer"><b>🔗 규장각 원문검색서비스 · 《土亭秘訣》 義派古 23</b><small>서울대 규장각한국학연구원 소장 《土亭秘訣》 義派古 23 — 筆寫本 1冊(22.0×20.0cm), 정근식 기증(2017). 규장각 원문검색서비스에서 원문 이미지 열람 (무료)</small></a>
+    <a class="frsrc-a" href="https://commons.wikimedia.org/wiki/File:CNTS-00076808100_-%E5%9C%9F%E4%BA%AD%E7%A7%98%E8%A8%A3-.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 공용 PDF · 《土亭秘訣》 (68쪽)</b><small>국립중앙도서관 소장 《土亭秘訣》 필사본(춘호재 구장) — 1冊 · 68쪽 · 32.66MB 영인 PDF (퍼블릭 도메인)</small></a>
+    <p class="fr-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+  </section>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
