@@ -17,6 +17,8 @@
 @media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
 /* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
 body:has(#play:not([hidden])) .phead{padding-right:96px}
+/* 전체 한눈에 보기 화면에서는 머리줄 위에 버튼 자리를 비워 겹치지 않게 한다 (sticky bar 위 38px) */
+body:has(#fullread:not([hidden])) .frbar{padding-top:38px}
 </style>
 </head>
 <body>
@@ -40,6 +42,17 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
       <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
     </div>
+    <!-- 📖 전체 한눈에 보기 + 🔗 무료 원문 전체 읽기 (허브 위쪽 · 고정 링크) -->
+    <div class="hub-read" id="hubRead">
+      <button class="read-big" id="btnFullRead" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread"><span class="rb-t">📖 전체 한눈에 보기</span><small>전 5편 · 16편 요약을 한 번에 스크롤로</small></button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/5427" target="_blank" rel="noopener noreferrer"><b>🔗 영어 원문 전체 · Emile</b><small>Gutenberg #5427 · Barbara Foxley 옮김 · Book I~V</small></a>
+        <a class="srcpill" href="https://fr.wikisource.org/wiki/%C3%89mile,_ou_De_l%E2%80%99%C3%A9ducation/%C3%89dition_1782" target="_blank" rel="noopener noreferrer"><b>🔗 프랑스어 원문 전체 · 1782년 판</b><small>Wikisource · 서문 + Livre I~V</small></a>
+        <a class="srcpill" href="https://archive.org/details/mileoudeldu00rous" target="_blank" rel="noopener noreferrer"><b>🔗 프랑스어 완역본 스캔 · 1866년</b><small>Archive.org · Garnier · 662쪽</small></a>
+        <a class="srcpill" href="https://archive.org/details/h1762mileou01rous" target="_blank" rel="noopener noreferrer"><b>🔗 1762년 초판 스캔 · 제1권</b><small>Archive.org · Néaulme · Tome premier</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="seg" role="tablist" aria-label="편 선택" id="partSeg">
       <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🌱 유아기 — 자연이 첫 스승</b><small>제1편 · 3편 (M01~M03)</small></button>
       <button type="button" data-part="P2" role="tab" aria-selected="false"><b>🌿 아동기 — 자유와 감각의 시간</b><small>제2편 · 4편 (M04~M07)</small></button>
@@ -50,6 +63,18 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
     <p class="camp-one" id="partOne"></p>
     <div id="missionList" class="mlist"></div>
+
+    <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (허브 아래쪽 진입) -->
+    <div class="hub-read hub-read-b" id="hubReadBottom">
+      <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 16편 요약</button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/5427" target="_blank" rel="noopener noreferrer"><b>🔗 영어 원문 전체 · Emile</b><small>Gutenberg #5427 · Barbara Foxley 옮김 · Book I~V</small></a>
+        <a class="srcpill" href="https://fr.wikisource.org/wiki/%C3%89mile,_ou_De_l%E2%80%99%C3%A9ducation/%C3%89dition_1782" target="_blank" rel="noopener noreferrer"><b>🔗 프랑스어 원문 전체 · 1782년 판</b><small>Wikisource · 서문 + Livre I~V</small></a>
+        <a class="srcpill" href="https://archive.org/details/mileoudeldu00rous" target="_blank" rel="noopener noreferrer"><b>🔗 프랑스어 완역본 스캔 · 1866년</b><small>Archive.org · Garnier · 662쪽</small></a>
+        <a class="srcpill" href="https://archive.org/details/h1762mileou01rous" target="_blank" rel="noopener noreferrer"><b>🔗 1762년 초판 스캔 · 제1권</b><small>Archive.org · Néaulme · Tome premier</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
   </section>
 
@@ -174,6 +199,17 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="tocTitle">📚 에밀 전 5편 목차</h2>
       <p class="tocsum" id="tocSummary"></p>
       <div id="tocList"></div>
+      <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (목차에서 바로) -->
+      <div class="toc-read" id="tocRead">
+        <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 16편 요약</button>
+        <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/5427" target="_blank" rel="noopener noreferrer"><b>🔗 영어 원문 전체 · Emile</b><small>Gutenberg #5427 · Barbara Foxley 옮김 · Book I~V</small></a>
+          <a class="srcpill" href="https://fr.wikisource.org/wiki/%C3%89mile,_ou_De_l%E2%80%99%C3%A9ducation/%C3%89dition_1782" target="_blank" rel="noopener noreferrer"><b>🔗 프랑스어 원문 전체 · 1782년 판</b><small>Wikisource · 서문 + Livre I~V</small></a>
+          <a class="srcpill" href="https://archive.org/details/mileoudeldu00rous" target="_blank" rel="noopener noreferrer"><b>🔗 프랑스어 완역본 스캔 · 1866년</b><small>Archive.org · Garnier · 662쪽</small></a>
+          <a class="srcpill" href="https://archive.org/details/h1762mileou01rous" target="_blank" rel="noopener noreferrer"><b>🔗 1762년 초판 스캔 · 제1권</b><small>Archive.org · Néaulme · Tome premier</small></a>
+        </div>
+        <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+      </div>
       <p class="tocnote">맨 위 <b>전 5편 구조 상자</b>에서 <b>제1편 유아기 · 제2편 아동기 · 제3편 소년기 · 제4편 청년기 · 제5편 소피와 사회 속의 삶</b> 다섯 편을 먼저 볼 수 있어요. 이어 《에밀》 전 5편의 흐름 가운데 열여섯 편의 목차 16항목 전부를 프랑스어 원전 표제·편 칩·<b>뜻:</b> 줄과 함께 실었고, 16편 모두에 초록색 <b>✓ 수록</b> 표시와 <b>M01 ~ M16</b> 바로가기 버튼이 있어 누르면 목차가 닫히고 바로 그 편이 열려요.</p>
     </div>
     <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
@@ -219,6 +255,36 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
   </header>
   <div class="pbody" id="pBody"></div>
+</section>
+
+
+<!-- 📖 전체 한눈에 보기 (전 5편 16편 스크롤 읽기 · 읽기 전용) -->
+<section id="fullread" hidden aria-label="에밀 전체 한눈에 보기">
+  <div class="frbar" id="frBar">
+    <div class="frhead">
+      <button class="frbtn" id="frClose" type="button" aria-label="전체 한눈에 보기 닫기">← 닫기</button>
+      <div class="frttl">📖 전체 한눈에 보기</div>
+      <button class="frbtn" id="frTop" type="button" aria-label="맨 위로 올라가기">↑ 맨 위</button>
+    </div>
+    <nav class="frchips" id="frChips" aria-label="편별 바로 가기">
+      <button type="button" data-frjump="fr-p-P1" class="on" aria-current="true">🌱 제1편</button>
+      <button type="button" data-frjump="fr-p-P2" aria-current="false">🌿 제2편</button>
+      <button type="button" data-frjump="fr-p-P3" aria-current="false">🧭 제3편</button>
+      <button type="button" data-frjump="fr-p-P4" aria-current="false">🔥 제4편</button>
+      <button type="button" data-frjump="fr-p-P5" aria-current="false">🌹 제5편</button>
+    </nav>
+  </div>
+  <div class="frbody" id="frBody"></div>
+  <!-- 🔗 무료 공개 원문 전체 읽기 (실제 확인된 HTTP 200 · 무료 원문 주소만) -->
+  <section class="frsrc" id="frSrc" aria-labelledby="frSrcT">
+    <h3 id="frSrcT">🔗 무료 원문 전체 읽기 <small>외부 사이트 · 새 창</small></h3>
+    <p>《에밀, 또는 교육에 관한 것(Émile, ou De l’éducation)》은 장 자크 루소(Jean-Jacques Rousseau, 1712~1778)가 1762년에 펴낸 교육론이에요. 지은이가 1778년에 세상을 떠나 사후 70년이 지난 1848년부터 한국·유럽에서 저작권 보호기간이 끝났고, 아래 주소는 모두 가입 없이 무료로 열람할 수 있는 퍼블릭 도메인 원문이에요. 영어판(Gutenberg #5427, Barbara Foxley 옮김)은 Book I~V 전 5편이 한 권에 실려 있고, 프랑스어 원문은 위키문헌 1782년 판에서 서문과 Livre I~V 각 편의 전문으로, 1866년 가르니에(Garnier) 판에서는 전 5편이 한 권(662쪽)에 담긴 스캔으로 볼 수 있어요. 1762년 초판은 네 권(Tome I~IV)으로 나뉘어 있어 그중 제1권 스캔을 걸었어요.</p>
+    <a class="frsrc-a" href="https://www.gutenberg.org/ebooks/5427" target="_blank" rel="noopener noreferrer"><b>🔗 영어 원문 전체 읽기 · Emile (Book I~V)</b><small>Project Gutenberg #5427 · Barbara Foxley 옮김 · 2004년 공개 · 전 5편</small></a>
+    <a class="frsrc-a" href="https://fr.wikisource.org/wiki/%C3%89mile,_ou_De_l%E2%80%99%C3%A9ducation/%C3%89dition_1782" target="_blank" rel="noopener noreferrer"><b>🔗 프랑스어 원문 전체 읽기 · Émile, ou De l’éducation (1782년 판)</b><small>Wikisource · 서문과 Livre I~V, 각 편의 전문 페이지로 이어져요</small></a>
+    <a class="frsrc-a" href="https://archive.org/details/mileoudeldu00rous" target="_blank" rel="noopener noreferrer"><b>🔗 프랑스어 완역본 스캔 · Émile, ou de l’éducation (1866년, Garnier)</b><small>Archive.org · 662쪽 한 권에 Livre I~V 전체 · OCR 전문 읽기 가능</small></a>
+    <a class="frsrc-a" href="https://archive.org/details/h1762mileou01rous" target="_blank" rel="noopener noreferrer"><b>🔗 1762년 초판 스캔 · Émile, ou De l’éducation (Tome premier)</b><small>Archive.org · La Haye, J. Néaulme · 1762년 · 초판 4권 가운데 제1권</small></a>
+    <p class="fr-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+  </section>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
