@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var CB = window.CB4 || { BOOKS: [], SHELVES: [], CATS: [], QUOTES: [] };
+  var CB = window.CB4 || { BOOKS: [], SHELVES: [], CATS: [], QUOTES: [], TOTAL_STARS: 0 };
   var BOOKS = CB.BOOKS || [];
   var QUOTES = CB.QUOTES || [];
   var CATS = CB.CATS || [];
@@ -20,6 +20,8 @@
   function lsSet(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
   function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
 
+  var VALID_ST = { todo: 1, reading: 1, done: 1 };
+  var ST_TEXT = { todo: '읽기 전', reading: '읽는 중', done: '완독' };
   var MEMO_MAX = 200;
 
   var state = {
@@ -27,12 +29,15 @@
     filter: 'all',
     q: '',
     qi: 0,
+    status: {},
     fav: {},
     memo: {},
     current: null
   };
 
   BOOKS.forEach(function (b) {
+    var st = lsGet('cb4.status.' + b.slug);
+    state.status[b.slug] = VALID_ST[st] ? st : 'todo';
     state.fav[b.slug] = lsGet('cb4.fav.' + b.slug) === '1';
     state.memo[b.slug] = lsGet('cb4.memo.' + b.slug) || '';
   });
@@ -85,40 +90,60 @@
 
   /* ---------- 책 한 권의 표시(책등 · 카드) 동기화 ---------- */
   function spineLabel(b) {
-    var bits = ['준비 중'];
-    if (state.fav[b.slug]) bits.push('관심 책');
-    return b.spine + ' · ' + b.sub + ' (' + bits.join(', ') + ') — 책 정보 열기';
+    var bits = [];
+    var st = state.status[b.slug];
+    if (st === 'reading') bits.push('읽는 중');
+    if (st === 'done') bits.push('완독');
+    if (state.fav[b.slug]) bits.push('즐겨찾기');
+    return b.spine + ' · ' + b.sub + (bits.length ? ' (' + bits.join(', ') + ')' : '') + ' — 책 정보 열기';
   }
 
   function syncBook(slug) {
     var b = bySlug[slug];
     if (!b) return;
+    var st = state.status[slug];
     var fav = !!state.fav[slug];
 
     var spine = document.querySelector('.spine[data-book="' + slug + '"]');
     if (spine) {
+      spine.setAttribute('data-status', st);
       spine.setAttribute('data-fav', fav ? '1' : '0');
       spine.setAttribute('aria-label', spineLabel(b));
     }
 
     var card = document.querySelector('.book-card[data-book="' + slug + '"]');
     if (card) {
+      var tag = card.querySelector('[data-status-tag]');
+      if (tag) {
+        if (st === 'todo') {
+          tag.hidden = true;
+          tag.textContent = '';
+          tag.removeAttribute('data-st');
+        } else {
+          tag.hidden = false;
+          tag.setAttribute('data-st', st);
+          tag.textContent = st === 'reading' ? '📕 읽는 중' : '✅ 완독';
+        }
+      }
       var favTag = card.querySelector('[data-fav-tag]');
       if (favTag) favTag.hidden = !fav;
+      var tags = card.querySelector('.bc-tags');
+      if (tags) tags.hidden = (st === 'todo' && !fav);
     }
   }
 
-  /* ---------- 서재 준비 현황 ---------- */
+  /* ---------- 나의 독서 현황 ---------- */
   function renderProgress() {
-    var fav = 0;
+    var done = 0, reading = 0, fav = 0;
     BOOKS.forEach(function (b) {
+      if (state.status[b.slug] === 'done') done++;
+      else if (state.status[b.slug] === 'reading') reading++;
       if (state.fav[b.slug]) fav++;
     });
-    els.progText.textContent = '총 ' + BOOKS.length + '권 · 준비 중 ' + BOOKS.length +
-      '권 · ★ 관심 책 ' + fav + '권';
-    els.progTrack.setAttribute('aria-valuenow', String(fav));
-    els.progTrack.setAttribute('aria-valuetext', BOOKS.length + '권 중 ' + fav + '권 관심 책');
-    els.progFill.style.width = (BOOKS.length ? (fav / BOOKS.length) * 100 : 0) + '%';
+    els.progText.textContent = '총 ' + BOOKS.length + '권 · 완독 ' + done + '권 · 읽는 중 ' + reading + '권 · 즐겨찾기 ' + fav + '권';
+    els.progTrack.setAttribute('aria-valuenow', String(done));
+    els.progTrack.setAttribute('aria-valuetext', BOOKS.length + '권 중 ' + done + '권 완독');
+    els.progFill.style.width = (BOOKS.length ? (done / BOOKS.length) * 100 : 0) + '%';
   }
 
   /* ---------- 오늘의 한 문장 ---------- */
@@ -155,6 +180,8 @@
   function matchesFilter(b) {
     var f = state.filter;
     if (CAT_KEYS[f]) return b.cat === f;
+    if (f === 'reading') return state.status[b.slug] === 'reading';
+    if (f === 'done') return state.status[b.slug] === 'done';
     if (f === 'fav') return !!state.fav[b.slug];
     return true;
   }
@@ -243,12 +270,17 @@
     lastFocus = null;
   }
 
-  /* ---------- 책 소개 모달 ---------- */
+  /* ---------- 책 정보 모달 ---------- */
   function syncTracker(slug) {
+    var st = state.status[slug];
+    qsa('#bmStatus button').forEach(function (btn) {
+      var on = btn.getAttribute('data-status') === st;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
     var fav = !!state.fav[slug];
     var fb = $('bmFav');
     fb.setAttribute('aria-pressed', fav ? 'true' : 'false');
-    fb.textContent = fav ? '★ 관심 책으로 담았어요 ✓' : '★ 관심 책으로 담기';
+    fb.textContent = fav ? '★ 즐겨찾기됨 ✓' : '★ 즐겨찾기';
     var memo = state.memo[slug] || '';
     var ta = $('bmMemo');
     if (ta.value !== memo) ta.value = memo;
@@ -266,7 +298,7 @@
     var oh = $('bmOrigShort');
     oh.textContent = b.origShort;
     oh.className = 'bm-hj' + (b.origShort.length > 12 ? ' hj-s' : (b.origShort.length > 8 ? ' hj-m' : ''));
-    $('bmCat').textContent = b.catLabel + ' · 제' + b.shelf + '단 · 준비 중';
+    $('bmCat').textContent = b.catLabel + ' · 제' + b.shelf + '단';
     $('bmTitle').textContent = b.title + ' · ' + b.sub;
     $('bmOrigRead').textContent = b.origRead;
     $('bmMeta').textContent = b.author + ' · ' + b.era;
@@ -287,11 +319,19 @@
     try { $('bmClose').focus({ preventScroll: true }); } catch (e) {}
   }
 
-  /* ---------- 준비 중 안내 ---------- */
-  function showLinkBox(slug, title) {
-    $('linkLabel').textContent = title;
-    $('linkText').textContent = (bySlug[slug] && bySlug[slug].note) || '';
-    $('linkBox').hidden = false;
+  /* ---------- 주소 보기 (앱 WebView에서는 자동 복사가 막혀 있어 길게 눌러 복사할 수 있는 글자로 보여 준다) ---------- */
+  function showLinkBox(text) {
+    var box = $('linkBox');
+    var lt = $('linkText');
+    lt.textContent = text;
+    box.hidden = false;
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(lt);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (e) {}
   }
 
   /* ---------- 이벤트: 책장 · 목록 ---------- */
@@ -302,7 +342,7 @@
 
   els.listView.addEventListener('click', function (e) {
     if (!e.target || !e.target.closest) return;
-    if (e.target.closest('a')) return; // 카드 안의 링크는 브라우저가 직접 처리
+    if (e.target.closest('a')) return; // 책 페이지로 가는 로컬 링크(books/<slug>/index.html)는 브라우저가 직접 처리
     var d = e.target.closest('[data-act="detail"]');
     if (d) {
       openBook(d.getAttribute('data-book'));
@@ -373,8 +413,26 @@
     openBook(q.slug);
   });
 
-  /* ---------- 이벤트: 책 소개 모달 내부 ---------- */
+  /* ---------- 이벤트: 책 정보 모달 내부 ---------- */
   $('bmClose').addEventListener('click', closeModal);
+
+  qsa('#bmStatus button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var slug = state.current;
+      if (!slug) return;
+      var st = btn.getAttribute('data-status');
+      if (!VALID_ST[st]) return;
+      state.status[slug] = st;
+      lsSet('cb4.status.' + slug, st);
+      syncTracker(slug);
+      syncBook(slug);
+      renderProgress();
+      applyFilters();
+      if (st === 'done') toast('✅ 완독 — 책등에 금빛 ✓ 도장을 찍었어요!');
+      else if (st === 'reading') toast('📕 읽는 중 — 책등에 빨간 책갈피를 꽂았어요!');
+      else toast('읽기 전으로 되돌렸어요.');
+    });
+  });
 
   $('bmFav').addEventListener('click', function () {
     var slug = state.current;
@@ -387,7 +445,7 @@
     syncBook(slug);
     renderProgress();
     applyFilters();
-    toast(next ? '★ 관심 책에 담았어요.' : '관심 책에서 뺐어요.');
+    toast(next ? '★ 즐겨찾기에 담았어요.' : '즐겨찾기에서 뺐어요.');
   });
 
   $('bmMemo').addEventListener('input', function () {
@@ -407,10 +465,8 @@
 
   qsa('.copy-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var slot = btn.closest('.open-slot');
-      var slug = slot ? slot.getAttribute('data-book') : null;
-      showLinkBox(slug, btn.getAttribute('data-note-title') || '준비 중 안내');
-      toast('🔗 아래 안내를 확인해요.');
+      showLinkBox(btn.getAttribute('data-copy') || '');
+      toast('🔗 아래 주소를 길게 눌러 복사해요.');
     });
   });
 
@@ -423,8 +479,10 @@
   $('resetNo').addEventListener('click', closeModal);
   $('resetYes').addEventListener('click', function () {
     BOOKS.forEach(function (b) {
+      lsDel('cb4.status.' + b.slug);
       lsDel('cb4.fav.' + b.slug);
       lsDel('cb4.memo.' + b.slug);
+      state.status[b.slug] = 'todo';
       state.fav[b.slug] = false;
       state.memo[b.slug] = '';
       syncBook(b.slug);
@@ -433,7 +491,7 @@
     renderProgress();
     resetFilters();
     closeModal();
-    toast('모든 관심 기록을 지웠어요.');
+    toast('모든 독서 기록을 지웠어요.');
   });
 
   qsa('.modal-back').forEach(function (back) {

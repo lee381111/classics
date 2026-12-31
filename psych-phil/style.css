@@ -7,9 +7,9 @@
   open book. Ten books wait on a three-tier painted bookshelf (4 + 3 + 3): the first tier is
   the mind (프로이트 · 아들러 · 제임스 · 르 봉), the second asks of reason and duty
   (데카르트 · 칸트 · 루소), the third of life and existence (쇼펜하우어 · 니체 · 키르케고르).
-  All ten are '준비 중' — not built yet — so every spine and card carries a quiet 준비 중 badge
-  and the book sheet previews each book while it is being prepared (준비 중).
-  A four-hall doorway bar under the hero walks between 1관 동양 고전(21권), 2관 한국 고전(13권),
+  All ten are complete (16편 · 48★ each · 480★ in all), so every spine carries its 48★ mark
+  and the book sheet's '📖 이 책 열기' button opens the book's own mini-app.
+  A four-hall doorway bar under the hero walks between 1관 동양 고전(21권), 2관 한국 고전(20권),
   3관 서양 고전(10권) and 4관 심리 · 철학(10권).
   Dark mode: the same study at night — near-black teal (#0B1514) with a soft lamplight glow.
 */
@@ -438,23 +438,31 @@ a.hall-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(6, 20, 
   border-radius: 3px;
   background: rgba(0, 0, 0, 0.22);
 }
-.sp-ready {
-  margin-top: auto;
-  padding: 2px 6px;
-  border: 1px solid rgba(240, 214, 156, 0.55);
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.28);
-  color: var(--sac);
-  font-size: 9.5px;
-  font-weight: 800;
-  line-height: 1.35;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
+.sp-star { margin-top: auto; font-family: Pretendard, sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; color: #F5E3B4; opacity: 0.95; white-space: nowrap; }
 .sp-fav { display: none; position: absolute; left: 6px; top: 16px; font-size: 12px; line-height: 1; color: #FFD86B; text-shadow: 0 0 6px rgba(255, 200, 60, 0.85); }
 .spine[data-fav="1"] .sp-fav { display: block; }
-.sp-asked { display: none; position: absolute; left: 6px; top: 32px; font-size: 11px; line-height: 1; color: #F3D58A; text-shadow: 0 0 6px rgba(255, 200, 60, 0.6); }
-.spine[data-asked="1"] .sp-asked { display: block; }
+.sp-ribbon { display: none; position: absolute; top: 0; right: 8px; width: 11px; height: 30px; background: #D8452F; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4); }
+.spine[data-status="reading"] .sp-ribbon { display: block; }
+.sp-seal {
+  display: none;
+  position: absolute;
+  right: 6px;
+  bottom: 14px;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--sac);
+  border-radius: 50%;
+  background: rgba(6, 30, 30, 0.62);
+  color: var(--sac);
+  font-family: Pretendard, sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 1;
+  box-shadow: 0 0 8px rgba(255, 210, 110, 0.35);
+}
+.spine[data-status="done"] .sp-seal { display: flex; }
 
 /* ==== 목록 보기: 카드 ==== */
 .list-view { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
@@ -495,9 +503,9 @@ a.hall-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(6, 20, 
 .bc-scope { margin: 4px 0 0; font-size: 12px; font-weight: 700; color: var(--gold-deep); }
 .bc-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
 .bc-tags span { font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
-.bc-ready { background: var(--gold-bg); color: var(--gold-deep); border: 1px solid var(--gold-bd); }
+.bc-status[data-st="reading"] { background: var(--red-bg); color: var(--red); }
+.bc-status[data-st="done"] { background: var(--ok-bg); color: var(--ok-tx); }
 .bc-fav { background: var(--gold-bg); color: var(--gold-deep); border: 1px solid var(--gold-bd); }
-.bc-asked { background: var(--red-bg); color: var(--red); border: 1px solid transparent; }
 .bc-actions { grid-column: 1 / -1; display: flex; gap: 8px; }
 .bc-detail { flex: 1; min-width: 0; min-height: 44px; padding: 0 6px; border-radius: 12px; border: 1px solid var(--line); background: var(--soft); color: var(--ink); font-size: 13px; font-weight: 700; white-space: nowrap; }
 .bc-open {
@@ -628,8 +636,6 @@ a.hall-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(6, 20, 
 .bm-question { margin: 0; font-family: Hahmlet, serif; font-size: 15px; font-weight: 700; line-height: 1.55; word-break: keep-all; }
 .bm-subhead { margin: 14px 0 3px; font-family: Hahmlet, serif; font-size: 14px; font-weight: 800; color: var(--gold-deep); }
 .bm-desc { margin: 0; font-size: 14px; line-height: 1.62; word-break: keep-all; }
-.bm-ready-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
-.bm-ready-note .bc-ready { display: inline-block; margin-right: 3px; padding: 1px 7px; font-size: 11px; vertical-align: 1px; }
 
 .open-slots { margin-top: 12px; }
 .open-slot { display: flex; flex-direction: column; gap: 8px; }
@@ -676,9 +682,15 @@ a.hall-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(6, 20, 
 
 .tracker { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
 .tracker h3 { margin: 0 0 10px; font-family: Hahmlet, serif; font-size: 16px; font-weight: 800; }
-.fav-btn { width: 100%; min-height: 46px; margin-top: 0; border: 1px solid var(--gold-bd); border-radius: 12px; background: var(--card); color: var(--gold-deep); font-size: 14px; font-weight: 800; }
+.tk-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tk-label { flex: none; font-size: 13px; font-weight: 700; color: var(--muted); }
+.status-seg { flex: 1; min-width: 196px; display: flex; gap: 3px; padding: 3px; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; }
+.status-seg button { flex: 1; min-height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: 13.5px; font-weight: 700; }
+.status-seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 4px rgba(6, 20, 20, 0.22); }
+.status-seg button[data-status="reading"][aria-pressed="true"] { background: var(--red-bg); color: var(--red); }
+.status-seg button[data-status="done"][aria-pressed="true"] { background: var(--ok-bg); color: var(--ok-tx); }
+.fav-btn { width: 100%; min-height: 46px; margin-top: 10px; border: 1px solid var(--gold-bd); border-radius: 12px; background: var(--card); color: var(--gold-deep); font-size: 14px; font-weight: 800; }
 .fav-btn[aria-pressed="true"] { background: var(--gold-bg); border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
-.tk-asked { margin: 8px 0 0; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--red); word-break: keep-all; }
 .memo-label { display: block; margin: 14px 0 6px; font-size: 13.5px; font-weight: 800; }
 #bmMemo { width: 100%; min-height: 74px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card2); color: var(--ink); font: inherit; font-size: 15px; line-height: 1.5; resize: vertical; }
 #bmMemo::placeholder { color: var(--muted); opacity: 0.8; }
