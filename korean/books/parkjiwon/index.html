@@ -17,6 +17,8 @@
 @media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
 /* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
 body:has(#play:not([hidden])) .phead{padding-right:96px}
+/* 전체 한눈에 보기 화면에서는 머리줄 위에 버튼 자리를 비워 겹치지 않게 한다 (sticky bar 위 38px) */
+body:has(#fullread:not([hidden])) .frbar{padding-top:38px}
 </style>
 </head>
 <body>
@@ -40,6 +42,25 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
       <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
     </div>
+    <!-- 📖 전체 한눈에 보기 + 🔗 무료 원문 전체 읽기 (허브 위쪽 · 고정 링크) -->
+    <div class="hub-read" id="hubRead">
+      <button class="read-big" id="btnFullRead" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread"><span class="rb-t">📖 전체 한눈에 보기</span><small>전 16편 · 3부 16편 요약을 한 번에 스크롤로</small></button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%97%B0%EC%95%94%EC%A7%91/%EC%A0%9C8%EA%B6%8C_%EB%B3%84%EC%A7%91" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 연암집 제8권</b><small>위키문헌 — 방경각외전 7편</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%97%B0%EC%95%94%EC%A7%91/%EC%A0%9C1%EA%B6%8C" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 연암집 제1권</b><small>위키문헌 — 열녀함양박씨전 포함</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%97%B4%ED%95%98%EC%9D%BC%EA%B8%B0/%EC%98%A5%EA%B0%91%EC%95%BC%ED%99%94" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 옥갑야화</b><small>위키문헌 — 허생전 전문</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%97%B4%ED%95%98%EC%9D%BC%EA%B8%B0/%EA%B4%80%EB%82%B4%EC%A0%95%EC%82%AC" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 관내정사</b><small>위키문헌 — 호질 전문</small></a>
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/%E7%87%95%E5%B7%96%E9%9B%86/%E5%8D%B708" target="_blank" rel="noopener noreferrer"><b>🔗 燕巖集 卷08 · 中文 위키문헌</b><small>放璚閣外傳 한문 원문</small></a>
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/%E7%86%B1%E6%B2%B3%E6%97%A5%E8%A8%98/%E5%8D%B718" target="_blank" rel="noopener noreferrer"><b>🔗 熱河日記 卷18 · 中文 위키문헌</b><small>玉匣夜話 — 허생전</small></a>
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/%E7%86%B1%E6%B2%B3%E6%97%A5%E8%A8%98/%E5%8D%B704" target="_blank" rel="noopener noreferrer"><b>🔗 熱河日記 卷04 · 中文 위키문헌</b><small>關內程史 — 호질</small></a>
+        <a class="srcpill" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=GA00003_00" target="_blank" rel="noopener noreferrer"><b>🔗 원문 이미지 · 규장각 奎古3</b><small>《연암집》 17권 6책 · 1932년 활자본</small></a>
+        <a class="srcpill" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=GK07175_00" target="_blank" rel="noopener noreferrer"><b>🔗 원문 이미지 · 규장각 奎7175</b><small>《열하일기》 26권 10책 · 1783년 필사본</small></a>
+        <a class="srcpill" href="https://jsg.aks.ac.kr/dir/view?dataId=JSG_K2-4531" target="_blank" rel="noopener noreferrer"><b>🔗 원문 이미지 · 디지털장서각</b><small>열하일기 K2-4531 · 26권 12책 필사본</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00047971552_1_%E7%87%95%E5%B7%96%E9%9B%86.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 원본 PDF · 위키미디어 공용</b><small>《연암집》 1932년 1책 227쪽</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00047974332_1_%E7%87%95%E5%B7%96%E9%9B%86.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 원본 PDF · 위키미디어 공용</b><small>《연암집》 1900년 1책 167쪽</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
       <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🎭 양반과 허례를 꼬집다</b><small>제1부 · 5편 (U01~U05)</small></button>
       <button type="button" data-part="P2" role="tab" aria-selected="false"><b>🪶 사람의 값, 노동과 재주</b><small>제2부 · 6편 (U06~U11)</small></button>
@@ -48,6 +69,26 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
     <p class="camp-one" id="partOne"></p>
     <div id="missionList" class="mlist"></div>
+
+    <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (허브 아래쪽 진입) -->
+    <div class="hub-read hub-read-b" id="hubReadBottom">
+      <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 16편 요약</button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%97%B0%EC%95%94%EC%A7%91/%EC%A0%9C8%EA%B6%8C_%EB%B3%84%EC%A7%91" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 연암집 제8권</b><small>위키문헌 — 방경각외전 7편</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%97%B0%EC%95%94%EC%A7%91/%EC%A0%9C1%EA%B6%8C" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 연암집 제1권</b><small>위키문헌 — 열녀함양박씨전 포함</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%97%B4%ED%95%98%EC%9D%BC%EA%B8%B0/%EC%98%A5%EA%B0%91%EC%95%BC%ED%99%94" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 옥갑야화</b><small>위키문헌 — 허생전 전문</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%97%B4%ED%95%98%EC%9D%BC%EA%B8%B0/%EA%B4%80%EB%82%B4%EC%A0%95%EC%82%AC" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 관내정사</b><small>위키문헌 — 호질 전문</small></a>
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/%E7%87%95%E5%B7%96%E9%9B%86/%E5%8D%B708" target="_blank" rel="noopener noreferrer"><b>🔗 燕巖集 卷08 · 中文 위키문헌</b><small>放璚閣外傳 한문 원문</small></a>
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/%E7%86%B1%E6%B2%B3%E6%97%A5%E8%A8%98/%E5%8D%B718" target="_blank" rel="noopener noreferrer"><b>🔗 熱河日記 卷18 · 中文 위키문헌</b><small>玉匣夜話 — 허생전</small></a>
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/%E7%86%B1%E6%B2%B3%E6%97%A5%E8%A8%98/%E5%8D%B704" target="_blank" rel="noopener noreferrer"><b>🔗 熱河日記 卷04 · 中文 위키문헌</b><small>關內程史 — 호질</small></a>
+        <a class="srcpill" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=GA00003_00" target="_blank" rel="noopener noreferrer"><b>🔗 원문 이미지 · 규장각 奎古3</b><small>《연암집》 17권 6책 · 1932년 활자본</small></a>
+        <a class="srcpill" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=GK07175_00" target="_blank" rel="noopener noreferrer"><b>🔗 원문 이미지 · 규장각 奎7175</b><small>《열하일기》 26권 10책 · 1783년 필사본</small></a>
+        <a class="srcpill" href="https://jsg.aks.ac.kr/dir/view?dataId=JSG_K2-4531" target="_blank" rel="noopener noreferrer"><b>🔗 원문 이미지 · 디지털장서각</b><small>열하일기 K2-4531 · 26권 12책 필사본</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00047971552_1_%E7%87%95%E5%B7%96%E9%9B%86.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 원본 PDF · 위키미디어 공용</b><small>《연암집》 1932년 1책 227쪽</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00047974332_1_%E7%87%95%E5%B7%96%E9%9B%86.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 원본 PDF · 위키미디어 공용</b><small>《연암집》 1900년 1책 167쪽</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
   </section>
 
@@ -168,6 +209,25 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="tocTitle">📚 박지원 전 16편 완판 목차</h2>
       <p class="tocsum" id="tocSummary"></p>
       <div id="tocList"></div>
+      <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (목차에서 바로) -->
+      <div class="toc-read" id="tocRead">
+        <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 16편 요약</button>
+        <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%97%B0%EC%95%94%EC%A7%91/%EC%A0%9C8%EA%B6%8C_%EB%B3%84%EC%A7%91" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 연암집 제8권</b><small>위키문헌 — 방경각외전 7편</small></a>
+          <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%97%B0%EC%95%94%EC%A7%91/%EC%A0%9C1%EA%B6%8C" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 연암집 제1권</b><small>위키문헌 — 열녀함양박씨전 포함</small></a>
+          <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%97%B4%ED%95%98%EC%9D%BC%EA%B8%B0/%EC%98%A5%EA%B0%91%EC%95%BC%ED%99%94" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 옥갑야화</b><small>위키문헌 — 허생전 전문</small></a>
+          <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%97%B4%ED%95%98%EC%9D%BC%EA%B8%B0/%EA%B4%80%EB%82%B4%EC%A0%95%EC%82%AC" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 관내정사</b><small>위키문헌 — 호질 전문</small></a>
+          <a class="srcpill" href="https://zh.wikisource.org/wiki/%E7%87%95%E5%B7%96%E9%9B%86/%E5%8D%B708" target="_blank" rel="noopener noreferrer"><b>🔗 燕巖集 卷08 · 中文 위키문헌</b><small>放璚閣外傳 한문 원문</small></a>
+          <a class="srcpill" href="https://zh.wikisource.org/wiki/%E7%86%B1%E6%B2%B3%E6%97%A5%E8%A8%98/%E5%8D%B718" target="_blank" rel="noopener noreferrer"><b>🔗 熱河日記 卷18 · 中文 위키문헌</b><small>玉匣夜話 — 허생전</small></a>
+          <a class="srcpill" href="https://zh.wikisource.org/wiki/%E7%86%B1%E6%B2%B3%E6%97%A5%E8%A8%98/%E5%8D%B704" target="_blank" rel="noopener noreferrer"><b>🔗 熱河日記 卷04 · 中文 위키문헌</b><small>關內程史 — 호질</small></a>
+          <a class="srcpill" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=GA00003_00" target="_blank" rel="noopener noreferrer"><b>🔗 원문 이미지 · 규장각 奎古3</b><small>《연암집》 17권 6책 · 1932년 활자본</small></a>
+          <a class="srcpill" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=GK07175_00" target="_blank" rel="noopener noreferrer"><b>🔗 원문 이미지 · 규장각 奎7175</b><small>《열하일기》 26권 10책 · 1783년 필사본</small></a>
+          <a class="srcpill" href="https://jsg.aks.ac.kr/dir/view?dataId=JSG_K2-4531" target="_blank" rel="noopener noreferrer"><b>🔗 원문 이미지 · 디지털장서각</b><small>열하일기 K2-4531 · 26권 12책 필사본</small></a>
+          <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00047971552_1_%E7%87%95%E5%B7%96%E9%9B%86.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 원본 PDF · 위키미디어 공용</b><small>《연암집》 1932년 1책 227쪽</small></a>
+          <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00047974332_1_%E7%87%95%E5%B7%96%E9%9B%86.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 원본 PDF · 위키미디어 공용</b><small>《연암집》 1900년 1책 167쪽</small></a>
+        </div>
+        <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+      </div>
       <p class="tocnote">맨 위 <b>16편 구조 상자</b>에서 <b>제1부 5편 · 제2부 6편 · 제3부 5편</b>을 먼저 볼 수 있어요. 이어 제1편부터 제16편까지 16편 전부를 작품 한자명·편차 칩·<b>뜻:</b> 줄과 편별 요약 줄로 실었고, 16편 모두에 초록색 <b>✓ 수록</b> 표시가 붙어 <b>16/16 완판</b>이에요. 각 편은 <b>U01 양반을 팔아 관곡을 갚다 ▶ ~ U16 변씨와의 재회, 그리고 이완 장군 ▶</b> 버튼으로 바로 열려요. 작품명은 《연암집》 별집 방경각외전과 《열하일기》를 따랐어요.</p>
     </div>
     <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
@@ -213,6 +273,42 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
   </header>
   <div class="pbody" id="pBody"></div>
+</section>
+
+
+<!-- 📖 전체 한눈에 보기 (전 16편 스크롤 읽기 · 읽기 전용) -->
+<section id="fullread" hidden aria-label="박지원 한문단편선 전체 한눈에 보기">
+  <div class="frbar" id="frBar">
+    <div class="frhead">
+      <button class="frbtn" id="frClose" type="button" aria-label="전체 한눈에 보기 닫기">← 닫기</button>
+      <div class="frttl">📖 전체 한눈에 보기</div>
+      <button class="frbtn" id="frTop" type="button" aria-label="맨 위로 올라가기">↑ 맨 위</button>
+    </div>
+    <nav class="frchips" id="frChips" aria-label="부별 바로 가기">
+      <button type="button" data-frjump="fr-p-P1" class="on" aria-current="true">🎭 양반과 허례를 꼬집다</button>
+      <button type="button" data-frjump="fr-p-P2" aria-current="false">🪶 사람의 값, 노동과 재주</button>
+      <button type="button" data-frjump="fr-p-P3" aria-current="false">💰 허생과 시장의 지혜</button>
+    </nav>
+  </div>
+  <div class="frbody" id="frBody"></div>
+  <!-- 🔗 무료 공개 원문 전체 읽기 (실제 확인된 HTTP 200 · 무료 원문 주소만) -->
+  <section class="frsrc" id="frSrc" aria-labelledby="frSrcT">
+    <h3 id="frSrcT">🔗 무료 원문 전체 읽기 <small>외부 사이트 · 새 창</small></h3>
+    <p>《박지원 한문단편선》에 실린 작품은 연암 박지원(1737~1805)이 지은 한문단편 열 작품이에요. 《연암집》 제8권 방경각외전의 양반전·마장전·민옹전·예덕선생전·광문자전·김신선전·우상전, 《열하일기》 관내정사의 호질과 옥갑야화의 허생전, 그리고 《연암집》 제1권 연상각선본의 열녀함양박씨전까지 — 저작권 보호기간이 끝나 누구나 원문을 무료로 볼 수 있어요. 아래 주소는 한국어·중국어 위키문헌의 한문 원문 전체와 규장각·장서각·위키미디어 공용에 공개된 판본 원문 이미지·PDF예요. 위키문헌에는 한글 번역 없이 한문 원문으로 실려 있으니, 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글을 함께 볼 수 있어요.</p>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%EC%97%B0%EC%95%94%EC%A7%91/%EC%A0%9C8%EA%B6%8C_%EB%B3%84%EC%A7%91" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 위키문헌 《연암집》 제8권 별집 — 방경각외전 한문 원문</b><small>방경각외전 전문: 자서와 양반전·마장전·민옹전·예덕선생전·광문자전·김신선전·우상전 (무료)</small></a>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%EC%97%B0%EC%95%94%EC%A7%91/%EC%A0%9C1%EA%B6%8C" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 위키문헌 《연암집》 제1권 — 연상각선본 상 (열녀함양박씨전)</b><small>연상각선본 상 — 烈女咸陽朴氏傳(열녀함양박씨전) 전문 포함 (무료)</small></a>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%EC%97%B4%ED%95%98%EC%9D%BC%EA%B8%B0/%EC%98%A5%EA%B0%91%EC%95%BC%ED%99%94" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 위키문헌 《열하일기》 옥갑야화 — 허생전 한문 원문</b><small>옥갑야화 전문 — 許生(허생전) 이야기 원문 전체 (무료)</small></a>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%EC%97%B4%ED%95%98%EC%9D%BC%EA%B8%B0/%EA%B4%80%EB%82%B4%EC%A0%95%EC%82%AC" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 위키문헌 《열하일기》 관내정사 — 호질 한문 원문</b><small>관내정사 — 虎叱(호질) 대목 전문 (무료)</small></a>
+    <a class="frsrc-a" href="https://zh.wikisource.org/wiki/%E7%87%95%E5%B7%96%E9%9B%86/%E5%8D%B708" target="_blank" rel="noopener noreferrer"><b>🔗 중국어 위키문헌 《燕巖集》 卷08 — 放璚閣外傳</b><small>燕巖集 권8 방경각외전 한문 원문 — 兩班傳·馬駔傳·穢德先生傳·金神仙傳·虞裳傳 등 (무료)</small></a>
+    <a class="frsrc-a" href="https://zh.wikisource.org/wiki/%E7%86%B1%E6%B2%B3%E6%97%A5%E8%A8%98/%E5%8D%B718" target="_blank" rel="noopener noreferrer"><b>🔗 중국어 위키문헌 《熱河日記》 卷18 — 玉匣夜話(허생전)</b><small>熱河日記 권18 옥갑야화 — 許生 이야기 한문 원문 (무료)</small></a>
+    <a class="frsrc-a" href="https://zh.wikisource.org/wiki/%E7%86%B1%E6%B2%B3%E6%97%A5%E8%A8%98/%E5%8D%B704" target="_blank" rel="noopener noreferrer"><b>🔗 중국어 위키문헌 《熱河日記》 卷04 — 關內程史(호질)</b><small>熱河日記 권4 관내정사 — 虎叱(호질) 대목 포함 한문 원문 (무료)</small></a>
+    <a class="frsrc-a" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=GA00003_00" target="_blank" rel="noopener noreferrer"><b>🔗 규장각 원문검색서비스 《燕巖集》 奎古3 — 1932년 신식활자본 17권 6책</b><small>권8 별집(放璚閣外傳)과 권11~15(熱河日記) 수록 — 규장각 소장본 원문 이미지 열람 (무료)</small></a>
+    <a class="frsrc-a" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=GK07175_00" target="_blank" rel="noopener noreferrer"><b>🔗 규장각 원문검색서비스 《熱河日記》 奎7175 — 1783년 필사본 26권 10책</b><small>권4 관내정사(虎叱)와 권21 옥갑야화(허생전) 수록 — 규장각 소장본 원문 이미지 열람 (무료)</small></a>
+    <a class="frsrc-a" href="https://jsg.aks.ac.kr/dir/view?dataId=JSG_K2-4531" target="_blank" rel="noopener noreferrer"><b>🔗 디지털장서각 《열하일기》 K2-4531 — 26권 12책 필사본</b><small>한국학중앙연구원 장서각 소장 — 해제와 원문 이미지·MF-PDF 열람 (무료)</small></a>
+    <a class="frsrc-a" href="https://commons.wikimedia.org/wiki/File:CNTS-00047971552_1_%E7%87%95%E5%B7%96%E9%9B%86.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 공용 PDF 《燕巖集》 제1책 — 1932년 연활자본</b><small>국립중앙도서관 소장 17권 6책 중 제1책 227쪽 영인 PDF (퍼블릭 도메인)</small></a>
+    <a class="frsrc-a" href="https://commons.wikimedia.org/wiki/File:CNTS-00047974332_1_%E7%87%95%E5%B7%96%E9%9B%86.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 공용 PDF 《燕巖集》 제1책 — 1900년 전사자 활자본</b><small>김택영 편 원집 6권 2책(1900년, 全史字 금속활자본) 중 제1책 167쪽 영인 PDF (퍼블릭 도메인)</small></a>
+    <p class="fr-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+  </section>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
