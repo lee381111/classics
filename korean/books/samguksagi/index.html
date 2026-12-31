@@ -17,6 +17,8 @@
 @media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
 /* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
 body:has(#play:not([hidden])) .phead{padding-right:96px}
+/* 전체 한눈에 보기 화면에서는 머리줄 위에 버튼 자리를 비워 겹치지 않게 한다 (sticky bar 위 38px) */
+body:has(#fullread:not([hidden])) .frbar{padding-top:38px}
 </style>
 </head>
 <body>
@@ -40,6 +42,19 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
       <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
     </div>
+    <!-- 📖 전체 한눈에 보기 + 🔗 무료 원문 전체 읽기 (허브 위쪽 · 고정 링크) -->
+    <div class="hub-read" id="hubRead">
+      <button class="read-big" id="btnFullRead" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread"><span class="rb-t">📖 전체 한눈에 보기</span><small>전 50권 · 16편 요약을 한 번에 스크롤로</small></button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EC%82%BC%EA%B5%AD%EC%82%AC%EA%B8%B0" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 · 위키문헌</b><small>번역:삼국사기 — 진삼국사기표·권별 번역 목차</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EC%82%BC%EA%B5%AD%EC%82%AC%EA%B8%B0/%EA%B6%8C01" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 · 신라본기 제1권</b><small>번역:삼국사기/권01 — 전문 번역</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EC%82%BC%EA%B5%AD%EC%82%AC%EA%B8%B0/%EC%A7%84%EC%82%BC%EA%B5%AD%EC%82%AC%EA%B8%B0%ED%91%9C" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 · 진삼국사기표</b><small>번역:삼국사기/진삼국사기표 — 표문 전문</small></a>
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 三國史記</b><small>중국어 위키문헌 — 전 50권 목차</small></a>
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98/%E5%8D%B701" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 卷01 新羅本紀</b><small>三國史記/卷01 — 제1권 원문</small></a>
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98/%E9%80%B2%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98%E8%A1%A8" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 進三國史記表</b><small>三國史記/進三國史記表 — 표문 한문</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
       <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🏯 나라를 세우고 넓히다</b><small>제1부 · 6편 (S01~S06)</small></button>
       <button type="button" data-part="P2" role="tab" aria-selected="false"><b>⚔️ 위기와 결단</b><small>제2부 · 5편 (S07~S11)</small></button>
@@ -48,6 +63,20 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
     <p class="camp-one" id="partOne"></p>
     <div id="missionList" class="mlist"></div>
+
+    <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (허브 아래쪽 진입) -->
+    <div class="hub-read hub-read-b" id="hubReadBottom">
+      <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 16편 요약</button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EC%82%BC%EA%B5%AD%EC%82%AC%EA%B8%B0" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 · 위키문헌</b><small>번역:삼국사기 — 진삼국사기표·권별 번역 목차</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EC%82%BC%EA%B5%AD%EC%82%AC%EA%B8%B0/%EA%B6%8C01" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 · 신라본기 제1권</b><small>번역:삼국사기/권01 — 전문 번역</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EC%82%BC%EA%B5%AD%EC%82%AC%EA%B8%B0/%EC%A7%84%EC%82%BC%EA%B5%AD%EC%82%AC%EA%B8%B0%ED%91%9C" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 · 진삼국사기표</b><small>번역:삼국사기/진삼국사기표 — 표문 전문</small></a>
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 三國史記</b><small>중국어 위키문헌 — 전 50권 목차</small></a>
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98/%E5%8D%B701" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 卷01 新羅本紀</b><small>三國史記/卷01 — 제1권 원문</small></a>
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98/%E9%80%B2%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98%E8%A1%A8" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 進三國史記表</b><small>三國史記/進三國史記表 — 표문 한문</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
   </section>
 
@@ -168,6 +197,19 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="tocTitle">📚 삼국사기 50권 전체 목차</h2>
       <p class="tocsum" id="tocSummary"></p>
       <div id="tocList"></div>
+      <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (목차에서 바로) -->
+      <div class="toc-read" id="tocRead">
+        <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 16편 요약</button>
+        <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EC%82%BC%EA%B5%AD%EC%82%AC%EA%B8%B0" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 · 위키문헌</b><small>번역:삼국사기 — 진삼국사기표·권별 번역 목차</small></a>
+          <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EC%82%BC%EA%B5%AD%EC%82%AC%EA%B8%B0/%EA%B6%8C01" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 · 신라본기 제1권</b><small>번역:삼국사기/권01 — 전문 번역</small></a>
+          <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EC%82%BC%EA%B5%AD%EC%82%AC%EA%B8%B0/%EC%A7%84%EC%82%BC%EA%B5%AD%EC%82%AC%EA%B8%B0%ED%91%9C" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 · 진삼국사기표</b><small>번역:삼국사기/진삼국사기표 — 표문 전문</small></a>
+          <a class="srcpill" href="https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 三國史記</b><small>중국어 위키문헌 — 전 50권 목차</small></a>
+          <a class="srcpill" href="https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98/%E5%8D%B701" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 卷01 新羅本紀</b><small>三國史記/卷01 — 제1권 원문</small></a>
+          <a class="srcpill" href="https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98/%E9%80%B2%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98%E8%A1%A8" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 進三國史記表</b><small>三國史記/進三國史記表 — 표문 한문</small></a>
+        </div>
+        <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+      </div>
       <p class="tocnote">맨 위 <b>50권 구조 상자</b>에서 <b>본기 28권(신라 12·고구려 10·백제 6) · 연표 3권 · 지 9권 · 열전 10권</b>을 먼저 볼 수 있어요. 이어 50권 전 권을 한자·권 칩·<b>뜻:</b> 줄과 권별 요약 줄로 실었고, 50권 모두에 초록색 <b>✓ 수록</b> 표시가 있어요. 16편은 <b>S01 진삼국사표 ▶ ~ S16 박제상과 도미 부부 ▶</b> 버튼으로 바로 열려요. 편명과 권수는 《삼국사기》 원전 목차를 따랐고, 진삼국사표는 《동문선》 권44에 실려 전하는 글을 권1 머리에 두었어요.</p>
     </div>
     <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
@@ -213,6 +255,36 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
   </header>
   <div class="pbody" id="pBody"></div>
+</section>
+
+
+<!-- 📖 전체 한눈에 보기 (전 16편 스크롤 읽기 · 읽기 전용) -->
+<section id="fullread" hidden aria-label="삼국사기 전체 한눈에 보기">
+  <div class="frbar" id="frBar">
+    <div class="frhead">
+      <button class="frbtn" id="frClose" type="button" aria-label="전체 한눈에 보기 닫기">← 닫기</button>
+      <div class="frttl">📖 전체 한눈에 보기</div>
+      <button class="frbtn" id="frTop" type="button" aria-label="맨 위로 올라가기">↑ 맨 위</button>
+    </div>
+    <nav class="frchips" id="frChips" aria-label="부별 바로 가기">
+      <button type="button" data-frjump="fr-p-P1" class="on" aria-current="true">🏯 나라를 세우고 넓히다</button>
+      <button type="button" data-frjump="fr-p-P2" aria-current="false">⚔️ 위기와 결단</button>
+      <button type="button" data-frjump="fr-p-P3" aria-current="false">📜 사람을 남기다</button>
+    </nav>
+  </div>
+  <div class="frbody" id="frBody"></div>
+  <!-- 🔗 무료 공개 원문 전체 읽기 (실제 확인된 HTTP 200 · 무료 원문 주소만) -->
+  <section class="frsrc" id="frSrc" aria-labelledby="frSrcT">
+    <h3 id="frSrcT">🔗 무료 원문 전체 읽기 <small>외부 사이트 · 새 창</small></h3>
+    <p>《삼국사기》는 고려 인종 23년(1145) 김부식이 펴낸 기전체 정사로, 저작권 보호기간이 끝나 누구나 원문 전체를 무료로 읽을 수 있어요. 아래 주소는 한문 원문 전 50권(중국어 위키문헌)과 한국어 번역(한국어 위키문헌)이 무료로 공개된 곳이에요. 한국어 위키문헌 번역은 진삼국사기표와 권01이 전문 번역되어 있고, 나머지 권은 번역이 진행 중이에요.</p>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EC%82%BC%EA%B5%AD%EC%82%AC%EA%B8%B0" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 전체 목차 · 위키문헌</b><small>번역:삼국사기 — 진삼국사기표·신라·고구려·백제본기·연표·지·열전 권별 번역 (무료)</small></a>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EC%82%BC%EA%B5%AD%EC%82%AC%EA%B8%B0/%EA%B6%8C01" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 전체 읽기 · 신라본기 제1권</b><small>번역:삼국사기/권01 — 박혁거세부터 일성이사금까지, 한국어 전문 번역 (무료)</small></a>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EC%82%BC%EA%B5%AD%EC%82%AC%EA%B8%B0/%EC%A7%84%EC%82%BC%EA%B5%AD%EC%82%AC%EA%B8%B0%ED%91%9C" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 전체 읽기 · 진삼국사기표</b><small>번역:삼국사기/진삼국사기표 — 김부식이 올린 표문, 한국어 전문 (무료)</small></a>
+    <a class="frsrc-a" href="https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 전체 읽기 · 위키문헌 三國史記</b><small>三國史記 — 전 50권 원문 목차(本紀·年表·志·列傳)와 卷01~卷50 (무료)</small></a>
+    <a class="frsrc-a" href="https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98/%E5%8D%B701" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 전체 읽기 · 卷01 新羅本紀</b><small>三國史記/卷01 — 新羅本紀 第一 원문 (무료)</small></a>
+    <a class="frsrc-a" href="https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98/%E9%80%B2%E4%B8%89%E5%9C%8B%E5%8F%B2%E8%A8%98%E8%A1%A8" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 전체 읽기 · 進三國史記表</b><small>三國史記/進三國史記表 — 1145년 김부식의 표문 한문 원문 (무료)</small></a>
+    <p class="fr-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+  </section>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
