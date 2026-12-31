@@ -17,6 +17,8 @@
 @media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
 /* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
 body:has(#play:not([hidden])) .phead{padding-right:96px}
+/* 전체 한눈에 보기 화면에서는 머리줄 위에 버튼 자리를 비워 겹치지 않게 한다 (sticky bar 위 38px) */
+body:has(#fullread:not([hidden])) .frbar{padding-top:38px}
 </style>
 </head>
 <body>
@@ -40,6 +42,17 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
       <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
     </div>
+    <!-- 📖 전체 한눈에 보기 + 🔗 무료 원문 전체 읽기 (허브 위쪽 · 고정 링크) -->
+    <div class="hub-read" id="hubRead">
+      <button class="read-big" id="btnFullRead" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread"><span class="rb-t">📖 전체 한눈에 보기</span><small>전 10항목 · 16편 요약을 한 번에 스크롤로</small></button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/10741" target="_blank" rel="noopener noreferrer"><b>🔗 영어 원문 · The Wisdom of Life</b><small>Gutenberg #10741 · 들어가며~제4장</small></a>
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/10715" target="_blank" rel="noopener noreferrer"><b>🔗 영어 원문 · Counsels and Maxims</b><small>Gutenberg #10715 · 제5~6장</small></a>
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/47406" target="_blank" rel="noopener noreferrer"><b>🔗 독일어 원문 전체</b><small>Gutenberg #47406 · 전 6장</small></a>
+        <a class="srcpill" href="https://archive.org/details/schopenhauersaph00scho" target="_blank" rel="noopener noreferrer"><b>🔗 독일어 인쇄본 · 1917년</b><small>Archive.org · Insel-Verlag · 239쪽</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
       <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🕯️ 인격이 곧 행복</b><small>제1부 · 5편 (M01~M05)</small></button>
       <button type="button" data-part="P2" role="tab" aria-selected="false"><b>💰 가진 것과 보이는 것</b><small>제2부 · 5편 (M06~M10)</small></button>
@@ -48,6 +61,18 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
     <p class="camp-one" id="partOne"></p>
     <div id="missionList" class="mlist"></div>
+
+    <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (허브 아래쪽 진입) -->
+    <div class="hub-read hub-read-b" id="hubReadBottom">
+      <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 16편 요약</button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/10741" target="_blank" rel="noopener noreferrer"><b>🔗 영어 원문 · The Wisdom of Life</b><small>Gutenberg #10741 · 들어가며~제4장</small></a>
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/10715" target="_blank" rel="noopener noreferrer"><b>🔗 영어 원문 · Counsels and Maxims</b><small>Gutenberg #10715 · 제5~6장</small></a>
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/47406" target="_blank" rel="noopener noreferrer"><b>🔗 독일어 원문 전체</b><small>Gutenberg #47406 · 전 6장</small></a>
+        <a class="srcpill" href="https://archive.org/details/schopenhauersaph00scho" target="_blank" rel="noopener noreferrer"><b>🔗 독일어 인쇄본 · 1917년</b><small>Archive.org · Insel-Verlag · 239쪽</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
   </section>
 
@@ -168,6 +193,17 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="tocTitle">📚 인생론 전 10항목 목차</h2>
       <p class="tocsum" id="tocSummary"></p>
       <div id="tocList"></div>
+      <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (목차에서 바로) -->
+      <div class="toc-read" id="tocRead">
+        <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 16편 요약</button>
+        <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/10741" target="_blank" rel="noopener noreferrer"><b>🔗 영어 원문 · The Wisdom of Life</b><small>Gutenberg #10741 · 들어가며~제4장</small></a>
+          <a class="srcpill" href="https://www.gutenberg.org/ebooks/10715" target="_blank" rel="noopener noreferrer"><b>🔗 영어 원문 · Counsels and Maxims</b><small>Gutenberg #10715 · 제5~6장</small></a>
+          <a class="srcpill" href="https://www.gutenberg.org/ebooks/47406" target="_blank" rel="noopener noreferrer"><b>🔗 독일어 원문 전체</b><small>Gutenberg #47406 · 전 6장</small></a>
+          <a class="srcpill" href="https://archive.org/details/schopenhauersaph00scho" target="_blank" rel="noopener noreferrer"><b>🔗 독일어 인쇄본 · 1917년</b><small>Archive.org · Insel-Verlag · 239쪽</small></a>
+        </div>
+        <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+      </div>
       <p class="tocnote">맨 위 <b>전 10항목 구조 상자</b>에서 <b>제1부 인격이 곧 행복 · 제2부 가진 것과 보이는 것 · 제3부 고독과 삶의 지혜</b> 세 부를 먼저 볼 수 있어요. 이어 전 10항목의 목차 전부를 영문 항목 표제·항 칩·<b>뜻:</b> 줄과 함께 실었고, 16편 모두에 초록색 <b>✓ 수록</b> 표시와 <b>M01 ~ M16</b> 바로가기 버튼이 있어 누르면 목차가 닫히고 바로 그 편이 열려요.</p>
     </div>
     <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
@@ -213,6 +249,34 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
   </header>
   <div class="pbody" id="pBody"></div>
+</section>
+
+
+<!-- 📖 전체 한눈에 보기 (전 10항목 16편 스크롤 읽기 · 읽기 전용) -->
+<section id="fullread" hidden aria-label="인생론 전체 한눈에 보기">
+  <div class="frbar" id="frBar">
+    <div class="frhead">
+      <button class="frbtn" id="frClose" type="button" aria-label="전체 한눈에 보기 닫기">← 닫기</button>
+      <div class="frttl">📖 전체 한눈에 보기</div>
+      <button class="frbtn" id="frTop" type="button" aria-label="맨 위로 올라가기">↑ 맨 위</button>
+    </div>
+    <nav class="frchips" id="frChips" aria-label="부별 바로 가기">
+      <button type="button" data-frjump="fr-p-P1" class="on" aria-current="true">🕯️ 제1부</button>
+      <button type="button" data-frjump="fr-p-P2" aria-current="false">💰 제2부</button>
+      <button type="button" data-frjump="fr-p-P3" aria-current="false">🌲 제3부</button>
+    </nav>
+  </div>
+  <div class="frbody" id="frBody"></div>
+  <!-- 🔗 무료 공개 원문 전체 읽기 (실제 확인된 HTTP 200 · 무료 원문 주소만) -->
+  <section class="frsrc" id="frSrc" aria-labelledby="frSrcT">
+    <h3 id="frSrcT">🔗 무료 원문 전체 읽기 <small>외부 사이트 · 새 창</small></h3>
+    <p>《인생론(Aphorismen zur Lebensweisheit)》은 아르투어 쇼펜하우어(Arthur Schopenhauer, 1788~1860)가 1851년 만년의 저작집 《파레르가와 파랄리포메나》에 실은 삶의 지침서예요. 지은이가 1860년에 세상을 떠나 사후 70년이 지난 1930년부터 한국·유럽에서 저작권 보호기간이 끝났고, 아래 주소는 모두 가입 없이 무료로 열람할 수 있는 퍼블릭 도메인 원문이에요. 독일어 원문(Gutenberg #47406, 1913년 판)에는 들어가며부터 제6장까지 전 6장이 다 실려 있고, 영어판은 앞부 《The Wisdom of Life》(#10741, 들어가며~제4장)와 뒷부 《Counsels and Maxims》(#10715, 제5~6장) 두 권으로 나뉘어 있어요.</p>
+    <a class="frsrc-a" href="https://www.gutenberg.org/ebooks/10741" target="_blank" rel="noopener noreferrer"><b>🔗 영어 원문 전체 읽기 · The Wisdom of Life (들어가며~제4장)</b><small>Project Gutenberg #10741 · T. Bailey Saunders 옮김 · 2004년 공개</small></a>
+    <a class="frsrc-a" href="https://www.gutenberg.org/ebooks/10715" target="_blank" rel="noopener noreferrer"><b>🔗 영어 원문 전체 읽기 · Counsels and Maxims (제5~6장)</b><small>Project Gutenberg #10715 · T. Bailey Saunders 옮김 · General Rules부터 The Ages of Life까지</small></a>
+    <a class="frsrc-a" href="https://www.gutenberg.org/ebooks/47406" target="_blank" rel="noopener noreferrer"><b>🔗 독일어 원문 전체 읽기 · Aphorismen zur Lebensweisheit (전 6장)</b><small>Project Gutenberg #47406 · 1913년 판본 · 이 앱이 인용한 독일어 원문</small></a>
+    <a class="frsrc-a" href="https://archive.org/details/schopenhauersaph00scho" target="_blank" rel="noopener noreferrer"><b>🔗 독일어 인쇄본 스캔 · Schopenhauers Aphorismen zur Lebensweisheit (1917)</b><small>Archive.org · Insel-Verlag Leipzig · 239쪽 · 6. bis 10. Tausend</small></a>
+    <p class="fr-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+  </section>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
