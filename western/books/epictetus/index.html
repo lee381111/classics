@@ -17,6 +17,8 @@
 @media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
 /* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
 body:has(#play:not([hidden])) .phead{padding-right:96px}
+/* 전체 한눈에 보기 화면에서는 머리줄 위에 버튼 자리를 비워 겹치지 않게 한다 (sticky bar 위 38px) */
+body:has(#fullread:not([hidden])) .frbar{padding-top:38px}
 </style>
 </head>
 <body>
@@ -40,6 +42,17 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
       <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
     </div>
+    <!-- 📖 전체 한눈에 보기 + 🔗 무료 원문 전체 읽기 (허브 위쪽 · 고정 링크) -->
+    <div class="hub-read" id="hubRead">
+      <button class="read-big" id="btnFullRead" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread"><span class="rb-t">📖 전체 한눈에 보기</span><small>전 50편 · 100장면 요약을 한 번에 스크롤로</small></button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://otteok.com/enchiridion/1/" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 한국어</b><small>오떡닷컴 · 엥케이리디온 53장</small></a>
+        <a class="srcpill" href="https://el.wikisource.org/wiki/%CE%95%CE%B3%CF%87%CE%B5%CE%B9%CF%81%CE%AF%CE%B4%CE%B9%CE%BF%CE%BD" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 그리스어</b><small>위키문헌 · Ἐγχειρίδιον 53장</small></a>
+        <a class="srcpill" href="https://en.wikisource.org/wiki/Epictetus,_the_Discourses_as_reported_by_Arrian,_the_Manual,_and_Fragments" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 · 위키문헌</b><small>《담화록》 4권 + Manual 53장</small></a>
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/45109" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 · Gutenberg</b><small>The Enchiridion · Higginson</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
       <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🏺 통제할 수 있는 것과 없는 것</b><small>제1부 · 15편</small></button>
       <button type="button" data-part="P2" role="tab" aria-selected="false"><b>⚖️ 욕망과 판단을 다스리는 법</b><small>제2부 · 18편</small></button>
@@ -52,6 +65,18 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
     <p class="camp-one" id="partOne"></p>
     <div id="missionList" class="mlist"></div>
+
+    <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (허브 아래쪽 진입) -->
+    <div class="hub-read hub-read-b" id="hubReadBottom">
+      <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 50편 요약</button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://otteok.com/enchiridion/1/" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 한국어</b><small>오떡닷컴 · 엥케이리디온 53장</small></a>
+        <a class="srcpill" href="https://el.wikisource.org/wiki/%CE%95%CE%B3%CF%87%CE%B5%CE%B9%CF%81%CE%AF%CE%B4%CE%B9%CE%BF%CE%BD" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 그리스어</b><small>위키문헌 · Ἐγχειρίδιον 53장</small></a>
+        <a class="srcpill" href="https://en.wikisource.org/wiki/Epictetus,_the_Discourses_as_reported_by_Arrian,_the_Manual,_and_Fragments" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 · 위키문헌</b><small>《담화록》 4권 + Manual 53장</small></a>
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/45109" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 · Gutenberg</b><small>The Enchiridion · Higginson</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
   </section>
 
@@ -172,6 +197,17 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="tocTitle">📚 에픽테토스 전 53장 목차</h2>
       <p class="tocsum" id="tocSummary"></p>
       <div id="tocList"></div>
+      <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (목차에서 바로) -->
+      <div class="toc-read" id="tocRead">
+        <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 50편 요약</button>
+        <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://otteok.com/enchiridion/1/" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 한국어</b><small>오떡닷컴 · 엥케이리디온 53장</small></a>
+          <a class="srcpill" href="https://el.wikisource.org/wiki/%CE%95%CE%B3%CF%87%CE%B5%CE%B9%CF%81%CE%AF%CE%B4%CE%B9%CE%BF%CE%BD" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 그리스어</b><small>위키문헌 · Ἐγχειρίδιον 53장</small></a>
+          <a class="srcpill" href="https://en.wikisource.org/wiki/Epictetus,_the_Discourses_as_reported_by_Arrian,_the_Manual,_and_Fragments" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 · 위키문헌</b><small>《담화록》 4권 + Manual 53장</small></a>
+          <a class="srcpill" href="https://www.gutenberg.org/ebooks/45109" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 · Gutenberg</b><small>The Enchiridion · Higginson</small></a>
+        </div>
+        <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+      </div>
       <p class="tocnote">맨 위 <b>《담화록》 4권 구조 상자</b>에서 제1권(30장) · 제2권(26장) · 제3권(26장) · 제4권(13장)의 뼈대와 각 권에 수록된 편의 바로가기 버튼을 먼저 볼 수 있어요. 이어 《엔케이리디온》 전 53장의 목차를 원문 그리스어 첫 구절·한글 제목·장 칩·<b>뜻:</b> 줄과 함께 실었고, 53장 전부에 초록색 <b>✓ 수록</b> 표시와 <b>E01 ~ E50</b> 버튼이 있어 누르면 목차가 닫히고 바로 그 편이 열려요. 버튼에는 대표 16편은 <b>★ 음성·전용화</b>, 완판 34편은 <b>대표 그림</b> 표시가 붙어요.</p>
     </div>
     <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
@@ -217,6 +253,34 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
   </header>
   <div class="pbody" id="pBody"></div>
+</section>
+
+
+<!-- 📖 전체 한눈에 보기 (전 50편 · 엔케이리디온 53장 스크롤 읽기 · 읽기 전용) -->
+<section id="fullread" hidden aria-label="에픽테토스 어록 전체 한눈에 보기">
+  <div class="frbar" id="frBar">
+    <div class="frhead">
+      <button class="frbtn" id="frClose" type="button" aria-label="전체 한눈에 보기 닫기">← 닫기</button>
+      <div class="frttl">📖 전체 한눈에 보기</div>
+      <button class="frbtn" id="frTop" type="button" aria-label="맨 위로 올라가기">↑ 맨 위</button>
+    </div>
+    <nav class="frchips" id="frChips" aria-label="부별 바로 가기">
+      <button type="button" data-frjump="fr-p-P1" class="on" aria-current="true">🏺 제1부</button>
+      <button type="button" data-frjump="fr-p-P2" aria-current="false">⚖️ 제2부</button>
+      <button type="button" data-frjump="fr-p-P3" aria-current="false">🌿 제3부</button>
+    </nav>
+  </div>
+  <div class="frbody" id="frBody"></div>
+  <!-- 🔗 무료 공개 원문 전체 읽기 (실제 확인된 HTTP 200 · 무료 원문 주소만) -->
+  <section class="frsrc" id="frSrc" aria-labelledby="frSrcT">
+    <h3 id="frSrcT">🔗 무료 원문 전체 읽기 <small>외부 사이트 · 새 창</small></h3>
+    <p>《에픽테토스 어록》의 바탕이 된 《엔케이리디온》 53장과 《담화록》 4권은 2세기에 쓰인 책이라 저작권 보호기간이 끝나 누구나 원문 전체를 무료로 읽을 수 있어요. 아래 주소는 한국어 번역과 그리스어 원문, 영어 완역이 무료로 공개된 곳이에요.</p>
+    <a class="frsrc-a" href="https://otteok.com/enchiridion/1/" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 전체 읽기 · 오떡닷컴</b><small>《엥케이리디온》 53장 한국어 전문 — CC BY 4.0 (가입·결제 없이 무료)</small></a>
+    <a class="frsrc-a" href="https://el.wikisource.org/wiki/%CE%95%CE%B3%CF%87%CE%B5%CE%B9%CF%81%CE%AF%CE%B4%CE%B9%CE%BF%CE%BD" target="_blank" rel="noopener noreferrer"><b>🔗 그리스어 원문 전체 읽기 · 위키문헌</b><small>Βικιθήκη · Ἐγχειρίδιον — αʹ~νγʹ 전 53장 원문</small></a>
+    <a class="frsrc-a" href="https://en.wikisource.org/wiki/Epictetus,_the_Discourses_as_reported_by_Arrian,_the_Manual,_and_Fragments" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 전체 읽기 · 위키문헌 (Oldfather)</b><small>Epictetus, the Discourses as reported by Arrian, the Manual, and Fragments — 《담화록》 4권 + 《Manual》 53장</small></a>
+    <a class="frsrc-a" href="https://www.gutenberg.org/ebooks/45109" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 전체 읽기 · Project Gutenberg #45109</b><small>Thomas Wentworth Higginson 번역 · The Enchiridion — 무료 전문</small></a>
+    <p class="fr-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+  </section>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
