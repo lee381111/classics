@@ -17,6 +17,8 @@
 @media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
 /* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
 body:has(#play:not([hidden])) .phead{padding-right:96px}
+/* 전체 한눈에 보기 화면에서는 머리줄 위에 버튼 자리를 비워 겹치지 않게 한다 (sticky bar 위 38px) */
+body:has(#fullread:not([hidden])) .frbar{padding-top:38px}
 </style>
 </head>
 <body>
@@ -40,6 +42,16 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
       <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
     </div>
+    <!-- 📖 전체 한눈에 보기 + 🔗 무료 원문 전체 읽기 (허브 위쪽 · 고정 링크) -->
+    <div class="hub-read" id="hubRead">
+      <button class="read-big" id="btnFullRead" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread"><span class="rb-t">📖 전체 한눈에 보기</span><small>전 3권 36문 요약을 한 번에 스크롤로</small></button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/%E4%B8%96%E8%AA%AA%E6%96%B0%E8%AA%9E" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 위키문헌</b><small>한문 世說新語 36문</small></a>
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/24047" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 전문판</b><small>Project Gutenberg #24047 · 한문</small></a>
+        <a class="srcpill" href="https://nansenet.kr/shishuoxinyu/" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 완역 · 전 3권</b><small>난세넷 · 원문과 번역 나란히</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="seg" role="tablist" aria-label="권 선택" id="partSeg">
       <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🟢 품격과 식견</b><small>상권 · 4문</small></button>
       <button type="button" data-part="P2" role="tab" aria-selected="false"><b>🔵 기지와 인간미</b><small>중권 · 9문</small></button>
@@ -52,6 +64,17 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <button type="button" data-chapmode="core" role="tab" aria-selected="false">대표 4편</button>
     </div>
     <div id="missionList" class="mlist"></div>
+
+    <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (허브 아래쪽 진입) -->
+    <div class="hub-read hub-read-b" id="hubReadBottom">
+      <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 36문 요약</button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/%E4%B8%96%E8%AA%AA%E6%96%B0%E8%AA%9E" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 위키문헌</b><small>한문 世說新語 36문</small></a>
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/24047" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 전문판</b><small>Project Gutenberg #24047 · 한문</small></a>
+        <a class="srcpill" href="https://nansenet.kr/shishuoxinyu/" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 완역 · 전 3권</b><small>난세넷 · 원문과 번역 나란히</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
   </section>
 
@@ -171,6 +194,16 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="tocTitle">📚 세설신어 전 36문 목차</h2>
       <p class="tocsum" id="tocSummary"></p>
       <div id="tocList"></div>
+      <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (목차에서 바로) -->
+      <div class="toc-read" id="tocRead">
+        <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 36문 요약</button>
+        <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/%E4%B8%96%E8%AA%AA%E6%96%B0%E8%AA%9E" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 위키문헌</b><small>한문 世說新語 36문</small></a>
+          <a class="srcpill" href="https://www.gutenberg.org/ebooks/24047" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 전문판</b><small>Project Gutenberg #24047 · 한문</small></a>
+          <a class="srcpill" href="https://nansenet.kr/shishuoxinyu/" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 완역 · 전 3권</b><small>난세넷 · 원문과 번역 나란히</small></a>
+        </div>
+        <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+      </div>
       <p class="tocnote">맨 위 상자에서 <b>상권 4문 · 중권 9문 · 하권 23문 = 36문</b>의 짜임을 먼저 볼 수 있어요. 이제 <b>36문 모두</b>에 초록색 <b>✓ 수록</b> 표시와 <b>S01 덕행 ▶ ~ S36 구극 ▶</b> 버튼이 있어 누르면 목차가 닫히고 그 편이 바로 열려요. <b>★ 음성·전용화</b> 표시가 있는 대표 18편은 전용 수묵화와 음성을 갖추었고, 나머지 18문은 주제가 닮은 <b>대표 수묵화</b>와 함께 열려요.</p>
     </div>
     <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
@@ -216,6 +249,33 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
   </header>
   <div class="pbody" id="pBody"></div>
+</section>
+
+
+<!-- 📖 전체 한눈에 보기 (전 3권 36문 스크롤 읽기 · 읽기 전용) -->
+<section id="fullread" hidden aria-label="세설신어 전체 한눈에 보기">
+  <div class="frbar" id="frBar">
+    <div class="frhead">
+      <button class="frbtn" id="frClose" type="button" aria-label="전체 한눈에 보기 닫기">← 닫기</button>
+      <div class="frttl">📖 전체 한눈에 보기</div>
+      <button class="frbtn" id="frTop" type="button" aria-label="맨 위로 올라가기">↑ 맨 위</button>
+    </div>
+    <nav class="frchips" id="frChips" aria-label="권별 바로 가기">
+      <button type="button" data-frjump="fr-p-P1" class="on" aria-current="true">🟢 상권 4문</button>
+      <button type="button" data-frjump="fr-p-P2" aria-current="false">🔵 중권 9문</button>
+      <button type="button" data-frjump="fr-p-P3" aria-current="false">🟠 하권 23문</button>
+    </nav>
+  </div>
+  <div class="frbody" id="frBody"></div>
+  <!-- 🔗 무료 공개 원문 전체 읽기 (실제 확인된 HTTP 200 · 무료 원문 주소만) -->
+  <section class="frsrc" id="frSrc" aria-labelledby="frSrcT">
+    <h3 id="frSrcT">🔗 무료 원문 전체 읽기 <small>외부 사이트 · 새 창</small></h3>
+    <p>《세설신어》는 5세기에 나온 책이라 저작권 보호기간이 끝나 누구나 원문 전체를 무료로 읽을 수 있어요. 아래 주소는 한문 원문과 한국어 완역이 무료로 공개된 곳이에요.</p>
+    <a class="frsrc-a" href="https://zh.wikisource.org/wiki/%E4%B8%96%E8%AA%AA%E6%96%B0%E8%AA%9E" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 전체 읽기 · 위키문헌</b><small>Wikisource · 世說新語 36문 목차 (덕행 ~ 구극)</small></a>
+    <a class="frsrc-a" href="https://www.gutenberg.org/ebooks/24047" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 전문 · Project Gutenberg</b><small>Project Gutenberg #24047 · 世說新語</small></a>
+    <a class="frsrc-a" href="https://nansenet.kr/shishuoxinyu/" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 완역 전체 읽기 · 난세넷</b><small>nansenet.kr · 《세설신어》 한글 완역 3권 (원문과 번역 나란히)</small></a>
+    <p class="fr-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+  </section>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
