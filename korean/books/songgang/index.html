@@ -17,6 +17,8 @@
 @media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
 /* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
 body:has(#play:not([hidden])) .phead{padding-right:96px}
+/* 전체 한눈에 보기 화면에서는 머리줄 위에 버튼 자리를 비워 겹치지 않게 한다 (sticky bar 위 38px) */
+body:has(#fullread:not([hidden])) .frbar{padding-top:38px}
 </style>
 </head>
 <body>
@@ -40,6 +42,22 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
       <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
     </div>
+    <!-- 📖 전체 한눈에 보기 + 🔗 무료 원문 전체 읽기 (허브 위쪽 · 고정 링크) -->
+    <div class="hub-read" id="hubRead">
+      <button class="read-big" id="btnFullRead" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread"><span class="rb-t">📖 전체 한눈에 보기</span><small>전 16편 · 3부 16편 요약을 한 번에 스크롤로</small></button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC" target="_blank" rel="noopener noreferrer"><b>🔗 위키문헌 《송강가사》</b><small>황주본(이선본) 전체 목차·원문</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC/%EA%B4%80%EB%8F%99%EB%B3%84%EA%B3%A1" target="_blank" rel="noopener noreferrer"><b>🔗 관동별곡 전문</b><small>위키문헌 · 관동별곡</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC/%EC%82%AC%EB%AF%B8%EC%9D%B8%EA%B3%A1" target="_blank" rel="noopener noreferrer"><b>🔗 사미인곡 전문</b><small>위키문헌 · 사미인곡</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC/%EC%87%BD%EB%AF%B8%EC%9D%B8%EA%B3%A1" target="_blank" rel="noopener noreferrer"><b>🔗 속미인곡 전문</b><small>위키문헌 · 쇽미인곡</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC/%EC%85%A9%EC%82%B0%EB%B3%84%EA%B3%A1" target="_blank" rel="noopener noreferrer"><b>🔗 성산별곡 전문</b><small>위키문헌 · 셩산별곡</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC/%EC%9F%9D%EC%A7%84%EC%A5%AC%EC%82%AC" target="_blank" rel="noopener noreferrer"><b>🔗 장진주사 전문</b><small>위키문헌 · 쟝진쥬사</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%ED%9B%88%EB%AF%BC%EA%B0%80" target="_blank" rel="noopener noreferrer"><b>🔗 훈민가 16수</b><small>위키문헌 · 열여섯 수 전문</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00109936199_%E6%9D%BE%E6%B1%9F%E6%AD%8C%E8%BE%AD.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 《송강가사》 영인본</b><small>국립중앙도서관 · 122쪽 PDF</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:Songganggasa.djvu" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 《송강가사》 1768년본</b><small>50쪽 스캔 · Songganggasa.djvu</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
       <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🏔 관동별곡 — 강호를 떠나 금강산·동해로</b><small>제1부 · 5편 (U01~U05)</small></button>
       <button type="button" data-part="P2" role="tab" aria-selected="false"><b>🌙 사미인곡·속미인곡 — 임을 그리는 두 노래</b><small>제2부 · 6편 (U06~U11)</small></button>
@@ -48,6 +66,23 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
     <p class="camp-one" id="partOne"></p>
     <div id="missionList" class="mlist"></div>
+
+    <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (허브 아래쪽 진입) -->
+    <div class="hub-read hub-read-b" id="hubReadBottom">
+      <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 16편 요약</button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC" target="_blank" rel="noopener noreferrer"><b>🔗 위키문헌 《송강가사》</b><small>황주본(이선본) 전체 목차·원문</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC/%EA%B4%80%EB%8F%99%EB%B3%84%EA%B3%A1" target="_blank" rel="noopener noreferrer"><b>🔗 관동별곡 전문</b><small>위키문헌 · 관동별곡</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC/%EC%82%AC%EB%AF%B8%EC%9D%B8%EA%B3%A1" target="_blank" rel="noopener noreferrer"><b>🔗 사미인곡 전문</b><small>위키문헌 · 사미인곡</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC/%EC%87%BD%EB%AF%B8%EC%9D%B8%EA%B3%A1" target="_blank" rel="noopener noreferrer"><b>🔗 속미인곡 전문</b><small>위키문헌 · 쇽미인곡</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC/%EC%85%A9%EC%82%B0%EB%B3%84%EA%B3%A1" target="_blank" rel="noopener noreferrer"><b>🔗 성산별곡 전문</b><small>위키문헌 · 셩산별곡</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC/%EC%9F%9D%EC%A7%84%EC%A5%AC%EC%82%AC" target="_blank" rel="noopener noreferrer"><b>🔗 장진주사 전문</b><small>위키문헌 · 쟝진쥬사</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%ED%9B%88%EB%AF%BC%EA%B0%80" target="_blank" rel="noopener noreferrer"><b>🔗 훈민가 16수</b><small>위키문헌 · 열여섯 수 전문</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00109936199_%E6%9D%BE%E6%B1%9F%E6%AD%8C%E8%BE%AD.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 《송강가사》 영인본</b><small>국립중앙도서관 · 122쪽 PDF</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:Songganggasa.djvu" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 《송강가사》 1768년본</b><small>50쪽 스캔 · Songganggasa.djvu</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
   </section>
 
@@ -168,6 +203,22 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="tocTitle">📚 송강가사 전 16편 완판 목차</h2>
       <p class="tocsum" id="tocSummary"></p>
       <div id="tocList"></div>
+      <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (목차에서 바로) -->
+      <div class="toc-read" id="tocRead">
+        <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 16편 요약</button>
+        <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC" target="_blank" rel="noopener noreferrer"><b>🔗 위키문헌 《송강가사》</b><small>황주본(이선본) 전체 목차·원문</small></a>
+          <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC/%EA%B4%80%EB%8F%99%EB%B3%84%EA%B3%A1" target="_blank" rel="noopener noreferrer"><b>🔗 관동별곡 전문</b><small>위키문헌 · 관동별곡</small></a>
+          <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC/%EC%82%AC%EB%AF%B8%EC%9D%B8%EA%B3%A1" target="_blank" rel="noopener noreferrer"><b>🔗 사미인곡 전문</b><small>위키문헌 · 사미인곡</small></a>
+          <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC/%EC%87%BD%EB%AF%B8%EC%9D%B8%EA%B3%A1" target="_blank" rel="noopener noreferrer"><b>🔗 속미인곡 전문</b><small>위키문헌 · 쇽미인곡</small></a>
+          <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC/%EC%85%A9%EC%82%B0%EB%B3%84%EA%B3%A1" target="_blank" rel="noopener noreferrer"><b>🔗 성산별곡 전문</b><small>위키문헌 · 셩산별곡</small></a>
+          <a class="srcpill" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC/%EC%9F%9D%EC%A7%84%EC%A5%AC%EC%82%AC" target="_blank" rel="noopener noreferrer"><b>🔗 장진주사 전문</b><small>위키문헌 · 쟝진쥬사</small></a>
+          <a class="srcpill" href="https://ko.wikisource.org/wiki/%ED%9B%88%EB%AF%BC%EA%B0%80" target="_blank" rel="noopener noreferrer"><b>🔗 훈민가 16수</b><small>위키문헌 · 열여섯 수 전문</small></a>
+          <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00109936199_%E6%9D%BE%E6%B1%9F%E6%AD%8C%E8%BE%AD.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 《송강가사》 영인본</b><small>국립중앙도서관 · 122쪽 PDF</small></a>
+          <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:Songganggasa.djvu" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 《송강가사》 1768년본</b><small>50쪽 스캔 · Songganggasa.djvu</small></a>
+        </div>
+        <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+      </div>
       <p class="tocnote">맨 위 <b>16편 구조 상자</b>에서 <b>제1부 5편 · 제2부 6편 · 제3부 5편</b>을 먼저 볼 수 있어요. 이어 제1편부터 제16편까지 16편 전부를 작품 한자명·편차 칩·<b>뜻:</b> 줄과 편별 요약 줄로 실었고, 16편 모두에 초록색 <b>✓ 수록</b> 표시가 붙어 <b>16/16 완판</b>이에요. 각 편은 <b>U01 강호의 병, 관동팔백 리 ▶ ~ U16 장진주사, 한 잔 먹새 그려 ▶</b> 버튼으로 바로 열려요. 제1부는 《관동별곡》, 제2부는 《사미인곡》과 《속미인곡》, 제3부는 《성산별곡》·《훈민가》·《장진주사》를 담았어요.</p>
     </div>
     <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
@@ -213,6 +264,39 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
   </header>
   <div class="pbody" id="pBody"></div>
+</section>
+
+
+<!-- 📖 전체 한눈에 보기 (전 16편 스크롤 읽기 · 읽기 전용) -->
+<section id="fullread" hidden aria-label="송강가사 전체 한눈에 보기">
+  <div class="frbar" id="frBar">
+    <div class="frhead">
+      <button class="frbtn" id="frClose" type="button" aria-label="전체 한눈에 보기 닫기">← 닫기</button>
+      <div class="frttl">📖 전체 한눈에 보기</div>
+      <button class="frbtn" id="frTop" type="button" aria-label="맨 위로 올라가기">↑ 맨 위</button>
+    </div>
+    <nav class="frchips" id="frChips" aria-label="부별 바로 가기">
+      <button type="button" data-frjump="fr-p-P1" class="on" aria-current="true">🏔 1부 5편</button>
+      <button type="button" data-frjump="fr-p-P2" aria-current="false">🌙 2부 6편</button>
+      <button type="button" data-frjump="fr-p-P3" aria-current="false">🎋 3부 5편</button>
+    </nav>
+  </div>
+  <div class="frbody" id="frBody"></div>
+  <!-- 🔗 무료 공개 원문 전체 읽기 (실제 확인된 HTTP 200 · 무료 원문 주소만) -->
+  <section class="frsrc" id="frSrc" aria-labelledby="frSrcT">
+    <h3 id="frSrcT">🔗 무료 원문 전체 읽기 <small>외부 사이트 · 새 창</small></h3>
+    <p>《송강가사》는 정철이 지은 가사와 시조를 한데 모은 시가집으로, 지은이가 1593년에 세상을 떠난 지 오래되어 저작권 보호기간이 끝났으니 누구나 원문을 무료로 읽을 수 있어요. 아래 주소는 한국어 위키문헌에 공개된 《송강가사》 전체 목차와 가사 5편(관동별곡·사미인곡·속미인곡·성산별곡·장진주사) 및 《훈민가》 전문, 그리고 위키미디어 공용에 공개된 국립중앙도서관 소장 통문관 영인본(122쪽)과 1768년 간본 스캔(50쪽)을 담았어요.</p>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC" target="_blank" rel="noopener noreferrer"><b>🔗 《송강가사》 전체 원문 · 한국어 위키문헌</b><small>가사 5편(관동별곡·사미인곡·속미인곡·성산별곡·장진주사) + 시조·발문 — 황주본(이선본) 대본 (퍼블릭 도메인)</small></a>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC/%EA%B4%80%EB%8F%99%EB%B3%84%EA%B3%A1" target="_blank" rel="noopener noreferrer"><b>🔗 《관동별곡》 전문 · 한국어 위키문헌</b><small>강호애 병이 깁퍼… 철령·만폭동·비로봉·총석정·경포대·망양정까지 — 관동별곡 전문 (한자음 병기)</small></a>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC/%EC%82%AC%EB%AF%B8%EC%9D%B8%EA%B3%A1" target="_blank" rel="noopener noreferrer"><b>🔗 《사미인곡》 전문 · 한국어 위키문헌</b><small>이 몸 삼기실 제 님을 조차… 임을 그리는 봄·여름·가을·겨울의 노래 전문</small></a>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC/%EC%87%BD%EB%AF%B8%EC%9D%B8%EA%B3%A1" target="_blank" rel="noopener noreferrer"><b>🔗 《속미인곡》 전문 · 한국어 위키문헌</b><small>뎨가ᄂᆞᆫ 뎌 각시… 두 여인의 대화로 이은 그리움 — 속미인곡(쇽미인곡) 전문</small></a>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC/%EC%85%A9%EC%82%B0%EB%B3%84%EA%B3%A1" target="_blank" rel="noopener noreferrer"><b>🔗 《성산별곡》 전문 · 한국어 위키문헌</b><small>서하당·식영정 주인과 산중의 사계절 — 성산별곡(셩산별곡) 전문</small></a>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%EC%86%A1%EA%B0%95%EA%B0%80%EC%82%AC/%EC%9F%9D%EC%A7%84%EC%A5%AC%EC%82%AC" target="_blank" rel="noopener noreferrer"><b>🔗 《장진주사》 전문 · 한국어 위키문헌</b><small>한 잔 먹새 그려… 인생의 덧없음과 한 잔의 넉넉함 — 장진주사(쟝진쥬사) 전문</small></a>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%ED%9B%88%EB%AF%BC%EA%B0%80" target="_blank" rel="noopener noreferrer"><b>🔗 《훈민가》 열여섯 수 · 한국어 위키문헌</b><small>아바님 날 나흐시고… 부모·형제·이웃·스승을 권하는 열여섯 수 전문</small></a>
+    <a class="frsrc-a" href="https://commons.wikimedia.org/wiki/File:CNTS-00109936199_%E6%9D%BE%E6%B1%9F%E6%AD%8C%E8%BE%AD.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 《송강가사》 통문관 영인본 · 위키미디어 공용</b><small>국립중앙도서관 소장 《松江歌辭》 통문관 영인본 122쪽 PDF (퍼블릭 도메인)</small></a>
+    <a class="frsrc-a" href="https://commons.wikimedia.org/wiki/File:Songganggasa.djvu" target="_blank" rel="noopener noreferrer"><b>🔗 《송강가사》 1768년 간본 스캔 · 위키미디어 공용</b><small>정철의 가사와 시조를 모은 1768년 간본 50쪽 스캔 (Songganggasa.djvu · 퍼블릭 도메인)</small></a>
+    <p class="fr-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+  </section>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
