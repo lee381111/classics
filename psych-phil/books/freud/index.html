@@ -17,6 +17,8 @@
 @media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
 /* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
 body:has(#play:not([hidden])) .phead{padding-right:96px}
+/* 전체 한눈에 보기 화면에서는 머리줄 위에 버튼 자리를 비워 겹치지 않게 한다 (sticky bar 위 38px) */
+body:has(#fullread:not([hidden])) .frbar{padding-top:38px}
 </style>
 </head>
 <body>
@@ -40,6 +42,15 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
       <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
     </div>
+    <!-- 📖 전체 한눈에 보기 + 🔗 무료 원문 전체 읽기 (허브 위쪽 · 고정 링크) -->
+    <div class="hub-read" id="hubRead">
+      <button class="read-big" id="btnFullRead" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread"><span class="rb-t">📖 전체 한눈에 보기</span><small>전 7장 · 16편 요약을 한 번에 스크롤로</small></button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/66048" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 영어</b><small>Project Gutenberg #66048</small></a>
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/40739" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 독일어</b><small>Project Gutenberg #40739</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
       <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🗝️ 꿈의 문을 여는 열쇠</b><small>제1부 · 5편</small></button>
       <button type="button" data-part="P2" role="tab" aria-selected="false"><b>🎭 왜곡과 꿈의 작업</b><small>제2부 · 6편</small></button>
@@ -48,6 +59,15 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
     <p class="camp-one" id="partOne"></p>
     <div id="missionList" class="mlist"></div>
+    <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (허브 아래쪽 진입) -->
+    <div class="hub-read hub-read-b" id="hubReadBottom">
+      <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 16편 요약</button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/66048" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 영어</b><small>Project Gutenberg #66048</small></a>
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/40739" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 독일어</b><small>Project Gutenberg #40739</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
   </section>
 
@@ -168,6 +188,15 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="tocTitle">📚 꿈의 해석 전 7장 목차</h2>
       <p class="tocsum" id="tocSummary"></p>
       <div id="tocList"></div>
+      <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (목차에서 바로) -->
+      <div class="toc-read" id="tocRead">
+        <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 16편 요약</button>
+        <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+          <a class="srcpill" href="https://www.gutenberg.org/ebooks/66048" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 영어</b><small>Project Gutenberg #66048</small></a>
+          <a class="srcpill" href="https://www.gutenberg.org/ebooks/40739" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 독일어</b><small>Project Gutenberg #40739</small></a>
+        </div>
+        <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+      </div>
       <p class="tocnote">맨 위 <b>전 7장 구조 상자</b>에서 <b>제1부 꿈의 수수께끼와 해석의 길(제1~3장) · 제2부 꿈의 왜곡과 재료·출처(제4~5장) · 제3부 꿈의 작업과 꿈 과정의 심리학(제6~7장)</b>을 먼저 볼 수 있어요. 이어 전 7장의 목차를 독일어 원제·한글 제목·장 칩·<b>뜻:</b> 줄과 함께 실었고, 16편이 다루는 장에는 초록색 <b>✓ 수록</b> 표시와 <b>D01 ~ D16</b> 버튼이 있어 누르면 목차가 닫히고 바로 그 편이 열려요.</p>
     </div>
     <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
@@ -213,6 +242,31 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
   </header>
   <div class="pbody" id="pBody"></div>
+</section>
+
+<!-- 📖 전체 한눈에 보기 (전 7장 · 16편 스크롤 읽기 · 읽기 전용) -->
+<section id="fullread" hidden aria-label="꿈의 해석 전체 한눈에 보기">
+  <div class="frbar" id="frBar">
+    <div class="frhead">
+      <button class="frbtn" id="frClose" type="button" aria-label="전체 한눈에 보기 닫기">← 닫기</button>
+      <div class="frttl">📖 전체 한눈에 보기</div>
+      <button class="frbtn" id="frTop" type="button" aria-label="맨 위로 올라가기">↑ 맨 위</button>
+    </div>
+    <nav class="frchips" id="frChips" aria-label="부별 바로 가기">
+      <button type="button" data-frjump="fr-p-P1" class="on" aria-current="true">🗝️ 제1부</button>
+      <button type="button" data-frjump="fr-p-P2" aria-current="false">🎭 제2부</button>
+      <button type="button" data-frjump="fr-p-P3" aria-current="false">🌌 제3부</button>
+    </nav>
+  </div>
+  <div class="frbody" id="frBody"></div>
+  <!-- 🔗 무료 공개 원문 전체 읽기 (실제 확인된 HTTP 200 · 퍼블릭 도메인 주소만) -->
+  <section class="frsrc" id="frSrc" aria-labelledby="frSrcT">
+    <h3 id="frSrcT">🔗 무료 원문 전체 읽기 <small>외부 사이트 · 새 창</small></h3>
+    <p>《꿈의 해석》은 1899년에 나온 책으로 저작권 보호기간이 끝나 누구나 원문 전체를 무료로 읽을 수 있어요. 아래 주소는 원문 전체가 무료로 공개된 곳이에요.</p>
+    <a class="frsrc-a" href="https://www.gutenberg.org/ebooks/66048" target="_blank" rel="noopener noreferrer"><b>🔗 영어 원문 전체 읽기</b><small>Project Gutenberg #66048 · The Interpretation of Dreams (A. A. Brill 옮김, 1913)</small></a>
+    <a class="frsrc-a" href="https://www.gutenberg.org/ebooks/40739" target="_blank" rel="noopener noreferrer"><b>🔗 독일어 원문 전체 읽기</b><small>Project Gutenberg #40739 · Die Traumdeutung</small></a>
+    <p class="fr-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+  </section>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
