@@ -19,6 +19,8 @@
 @media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
 /* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
 body:has(#play:not([hidden])) .phead{padding-right:96px}
+/* 전체 한눈에 보기 화면에서는 머리줄 위에 버튼 자리를 비워 겹치지 않게 한다 (sticky bar 위 38px) */
+body:has(#fullread:not([hidden])) .frbar{padding-top:38px}
 </style>
 </head>
 <body>
@@ -42,6 +44,15 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
       <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
     </div>
+    <!-- 📖 전체 한눈에 보기 + 🔗 무료 원문 전체 읽기 (허브 위쪽 · 고정 링크) -->
+    <div class="hub-read" id="hubRead">
+      <button class="read-big" id="btnFullRead" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread"><span class="rb-t">📖 전체 한눈에 보기</span><small>두 대화편 12편 요약을 한 번에 스크롤로</small></button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/13726" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 영어</b><small>Project Gutenberg #13726 · Cary</small></a>
+        <a class="srcpill" href="https://otteok.com/apology/1/" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 한국어</b><small>오떡닷컴 번역 · CC BY 4.0</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
       <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>⚖️ 소크라테스의 변명</b><small>제1부 · 7편 (A01~A07)</small></button>
       <button type="button" data-part="P2" role="tab" aria-selected="false"><b>🕊️ 크리톤 — 마지막 새벽</b><small>제2부 · 5편 (A08~A12)</small></button>
@@ -49,6 +60,15 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
     <p class="camp-one" id="partOne"></p>
     <div id="missionList" class="mlist"></div>
+    <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (허브 아래쪽 진입) -->
+    <div class="hub-read hub-read-b" id="hubReadBottom">
+      <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 12편 요약</button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/13726" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 영어</b><small>Project Gutenberg #13726 · Cary</small></a>
+        <a class="srcpill" href="https://otteok.com/apology/1/" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 한국어</b><small>오떡닷컴 번역 · CC BY 4.0</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
   </section>
 
@@ -167,6 +187,15 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="tocTitle">📚 두 대화편 완판 목차</h2>
       <p class="tocsum" id="tocSummary"></p>
       <div id="tocList"></div>
+      <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (목차에서 바로) -->
+      <div class="toc-read" id="tocRead">
+        <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 12편 요약</button>
+        <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+          <a class="srcpill" href="https://www.gutenberg.org/ebooks/13726" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 영어</b><small>Project Gutenberg #13726 · Cary</small></a>
+          <a class="srcpill" href="https://otteok.com/apology/1/" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 한국어</b><small>오떡닷컴 번역 · CC BY 4.0</small></a>
+        </div>
+        <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+      </div>
       <p class="tocnote">맨 위 <b>두 대화편 구조 상자</b>에서 <b>변명 1 고발과 진실의 시작 · 변명 2 델포이 신탁 · 변명 3 아테네의 등에 · 변명 4 성찰하지 않는 삶 · 변명 5 형량을 제안하다 · 변명 6 죽음은 두려운 것인가 · 변명 7 떠나는 자와 남는 자 · 크리톤 1 새벽의 방문자 크리톤 · 크리톤 2 다수의 의견보다 진실의 무게 · 크리톤 3 나쁘게 사는 것보다 잘 사는 것 · 크리톤 4 불의를 불의로 갚지 말라 · 크리톤 5 양심과 공동체 사이의 마지막 선택</b> 열두 편을 먼저 볼 수 있어요. 이어 12항목 전부를 그리스어 원제·장면 칩·<b>뜻:</b> 줄과 함께 실었고, 12편 모두에 초록색 <b>✓ 수록</b> 표시와 <b>A01 고발과 진실의 시작 ▶ ~ A12 양심과 공동체 사이의 마지막 선택 ▶</b> 버튼이 있어 누르면 목차가 닫히고 바로 그 편이 열려요.</p>
     </div>
     <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
@@ -212,6 +241,34 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
   </header>
   <div class="pbody" id="pBody"></div>
+</section>
+
+<!-- 📖 전체 한눈에 보기 (두 대화편 12편 스크롤 읽기 · 읽기 전용) -->
+<section id="fullread" hidden aria-label="소크라테스의 변명 · 크리톤 전체 한눈에 보기">
+  <div class="frbar" id="frBar">
+    <div class="frhead">
+      <button class="frbtn" id="frClose" type="button" aria-label="전체 한눈에 보기 닫기">← 닫기</button>
+      <div class="frttl">📖 전체 한눈에 보기</div>
+      <button class="frbtn" id="frTop" type="button" aria-label="맨 위로 올라가기">↑ 맨 위</button>
+    </div>
+    <nav class="frchips" id="frChips" aria-label="부별 바로 가기">
+      <button type="button" data-frjump="fr-p-P1" class="on" aria-current="true">⚖️ 제1부 변명</button>
+      <button type="button" data-frjump="fr-p-P2" aria-current="false">🕊️ 제2부 크리톤</button>
+    </nav>
+  </div>
+  <div class="frbody" id="frBody"></div>
+  <!-- 🔗 무료 공개 원문 전체 읽기 (2026-12-31 curl HTTP 200 · 제목 일치 확인한 주소만) -->
+  <section class="frsrc" id="frSrc" aria-labelledby="frSrcT">
+    <h3 id="frSrcT">🔗 무료 원문 전체 읽기 <small>외부 사이트 · 새 창</small></h3>
+    <p>《소크라테스의 변명》과 《크리톤》은 기원전 4세기 플라톤이 쓴 글로 저작권 보호기간이 끝나 누구나 원문 전체를 무료로 읽을 수 있어요. 아래 주소는 두 대화편의 원문 전체가 무료로 공개된 곳이에요.</p>
+    <a class="frsrc-a" href="https://www.gutenberg.org/ebooks/13726" target="_blank" rel="noopener noreferrer"><b>🔗 영어 원문 전체 읽기 · 변명과 크리톤</b><small>Project Gutenberg #13726 · Apology, Crito, and Phaedo of Socrates (Henry Cary)</small></a>
+    <a class="frsrc-a" href="https://www.gutenberg.org/ebooks/1656" target="_blank" rel="noopener noreferrer"><b>🔗 영어 원문 전체 읽기 · 변명</b><small>Project Gutenberg #1656 · Apology (Benjamin Jowett)</small></a>
+    <a class="frsrc-a" href="https://www.gutenberg.org/ebooks/1657" target="_blank" rel="noopener noreferrer"><b>🔗 영어 원문 전체 읽기 · 크리톤</b><small>Project Gutenberg #1657 · Crito (Benjamin Jowett)</small></a>
+    <a class="frsrc-a" href="https://otteok.com/apology/1/" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 전체 읽기 · 변명과 크리톤</b><small>오떡닷컴 · 《소크라테스의 변명·크리톤·파이돈》 한국어 번역 전문 (CC BY 4.0)</small></a>
+    <a class="frsrc-a" href="https://el.wikisource.org/wiki/%CE%91%CF%80%CE%BF%CE%BB%CE%BF%CE%B3%CE%AF%CE%B1_%CE%A3%CF%89%CE%BA%CF%81%CE%AC%CF%84%CE%BF%CF%85%CF%82_(%CE%A0%CE%BB%CE%AC%CF%84%CF%89%CE%BD)" target="_blank" rel="noopener noreferrer"><b>🔗 그리스어 원문 전체 읽기 · 변명</b><small>Wikisource (Βικιθήκη) · Ἀπολογία Σωκράτους (Πλάτων) · Burnet 1903</small></a>
+    <a class="frsrc-a" href="https://el.wikisource.org/wiki/%CE%9A%CF%81%CE%AF%CF%84%CF%89%CE%BD" target="_blank" rel="noopener noreferrer"><b>🔗 그리스어 원문 전체 읽기 · 크리톤</b><small>Wikisource (Βικιθήκη) · Κρίτων · Burnet 1903</small></a>
+    <p class="fr-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+  </section>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>

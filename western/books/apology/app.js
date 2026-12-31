@@ -12,6 +12,7 @@
   var TOC_SECS = SC.TOC_SECS || [];
   var STRUCT = SC.STRUCT || null;
   var STATS = SC.STATS || { jin: '진리', yang: '양심', yong: '용기', seong: '성찰' };
+  var FULL = SC.FULLREAD || {};
   var STAT_KEYS = ['jin', 'yang', 'yong', 'seong'];
 
   var CH_BY = {}, CARD_BY = {}, QUIZ_BY = {}, BADGE_BY = {};
@@ -661,6 +662,130 @@
     var sc = ov.querySelector('.ovscroll'); if (sc) sc.scrollTop = 0;
   }
 
+  /* ── 📖 전체 한눈에 보기 (전 12편 스크롤 읽기, 읽기 전용 뷰 · 저장 키 없음) ─────────────── */
+  var PART_BOOK = { P1: '제1부', P2: '제2부' };
+  var FR_KEYS = ['P1', 'P2'];
+  function frChapLabel(c) {
+    var seg = String(c.era || '').split(' · ');
+    return seg[0] || (c.era || '');
+  }
+  function frPartShort(p) {
+    return String((p && p.name) || '').split(' — ')[0];
+  }
+  function frFlowHtml() {
+    var secs = TOC_SECS.length ? TOC_SECS : [];
+    var lead = FULL.flowLead || (STRUCT && STRUCT.lead) || '';
+    var h = '<section class="frflow" aria-labelledby="frFlowT">' +
+      '<b id="frFlowT">' + esc(FULL.flowTitle || ('두 대화편 ' + TOC.length + '편 한눈에 흐름')) + '</b>' +
+      (lead ? '<p class="frflow-lead">' + esc(lead) + '</p>' : '');
+    if (secs.length) {
+      for (var i = 0; i < secs.length; i++) {
+        var sec = secs[i], pk = 'P' + (i + 1), p = PARTS[pk] || {};
+        var list = TOC.filter(function (t) { return t.sec === sec.key; });
+        h += '<div class="frfp c' + pk + '">' +
+          '<div class="frfp-h"><b>' + PART_ICON[pk] + ' ' + esc(sec.name) + '</b><small>' + esc(sec.hanja || '') + '</small></div>' +
+          (p.one ? '<p class="frfp-one">' + esc(p.one) + '</p>' : '') +
+          '<ol>';
+        list.forEach(function (t) {
+          var ids = (t.stories || []).filter(function (id) { return !!CH_BY[id]; });
+          h += '<li><span class="frfp-n">' + esc(t.pal || (t.n + '편')) + '</span>' +
+            '<span class="frfp-t"><b>' + esc(t.ko) + '</b> — ' + esc(t.mean || '') + '</span>' +
+            (ids.length ? '<span class="frfp-ids">' + ids.map(function (id) { return '<i>' + esc(id) + '</i>'; }).join('') + '</span>' : '') +
+            '</li>';
+        });
+        h += '</ol></div>';
+      }
+    }
+    h += '</section>';
+    return h;
+  }
+  function frChapterHtml(c) {
+    var p = PARTS[c.part] || {};
+    var h = '<article class="frch c' + esc(c.part) + '" id="fr-ch-' + esc(c.id) + '" data-frch="' + esc(c.id) + '">' +
+      '<div class="frch-top"><div class="frch-emb">' + emblem(c.seal, c.part) + '</div><div class="frch-tt">' +
+      '<div class="frbadges"><span class="frbadge bk">' + PART_ICON[c.part] + ' ' + esc((PART_BOOK[c.part] || '') + ' · ' + frPartShort(p)) + '</span>' +
+      '<span class="frbadge ch">' + esc(frChapLabel(c)) + '</span><span class="frbadge id">' + esc(c.id) + '</span></div>' +
+      '<h3>' + esc(c.title) + '</h3><p class="fren">' + esc(c.hanja || '') + '</p></div></div>' +
+      '<p class="frsub">' + esc(c.sub || '') + '</p>';
+    var qs = (c.steps || []).map(function (st) {
+      return st.quote ? '<blockquote>“' + esc(st.quote) + '”<cite>— ' + esc(st.who || '') + '</cite></blockquote>' : '';
+    }).join('');
+    if (qs) h += '<div class="frq"><b>핵심 원문 인용</b>' + qs + '</div>';
+    var ss = (c.steps || []).map(function (st, si) {
+      return '<div class="frstep"><div class="frstep-t"><span>' + (si + 1) + '단계</span><b>' + esc(st.title || '') + '</b></div>' +
+        '<p>' + esc(st.scene || '') + '</p>' + (st.key ? '<p class="frkey">💡 ' + esc(st.key) + '</p>' : '') + '</div>';
+    }).join('');
+    if (ss) h += '<div class="frsum"><b>상황과 핵심 내용</b>' + ss + '</div>';
+    if (c.lesson || c.apply) {
+      h += '<div class="frlesson"><b>오늘의 교훈</b>' +
+        (c.lesson ? '<p class="frl-main">' + esc(c.lesson) + '</p>' : '') +
+        (c.apply ? '<p class="frl-apply"><span>🌿 오늘의 실천</span>' + esc(c.apply) + '</p>' : '') + '</div>';
+    }
+    h += '<div class="frch-foot"><button class="frgo" type="button" data-opensc="' + esc(c.id) + '">이 편 자세히 열기 →</button></div></article>';
+    return h;
+  }
+  function renderFullRead() {
+    var box = $('frBody'); if (!box) return;
+    var h = '<section class="frhero" aria-labelledby="frTitle">' +
+      '<span class="frkick">' + esc(FULL.kicker || ('📖 전체 한눈에 보기 · ' + CH.length + '편')) + '</span>' +
+      '<h2 id="frTitle">' + esc(FULL.title || '한눈에 읽기') + '</h2>' +
+      (FULL.oneLine ? '<div class="frone"><b>한 줄 핵심</b><p>' + esc(FULL.oneLine) + '</p></div>' : '') +
+      (FULL.about ? '<div class="frabout"><b>저자와 배경</b><p>' + esc(FULL.about) + '</p></div>' : '') +
+      '</section>';
+    h += frFlowHtml();
+    FR_KEYS.forEach(function (pk, pi) {
+      var p = PARTS[pk]; if (!p) return;
+      var list = CH.filter(function (c) { return c.part === pk; });
+      if (!list.length) return;
+      h += '<section class="frpart c' + pk + '" id="fr-p-' + pk + '" aria-labelledby="fr-p-h-' + pk + '">' +
+        '<header class="frpart-h"><span class="frpart-k">' + PART_ICON[pk] + ' ' + esc(p.theme || '') + '</span>' +
+        '<h2 id="fr-p-h-' + pk + '">' + esc((PART_BOOK[pk] || '') + ' · ' + p.name) + '</h2>' +
+        '<p>이야기 ' + list.length + '편 · ' + esc(list[0].id) + ' ~ ' + esc(list[list.length - 1].id) + '</p></header>';
+      list.forEach(function (c) { h += frChapterHtml(c); });
+      h += '</section>';
+    });
+    box.innerHTML = h;
+  }
+  function syncFrChips() {
+    var sc = $('fullread'); if (!sc || sc.hidden) return;
+    var bar = sc.querySelector('.frbar');
+    var top = sc.getBoundingClientRect().top + (bar ? bar.offsetHeight : 0) + 24;
+    var cur = FR_KEYS[0];
+    FR_KEYS.forEach(function (pk) {
+      var el = document.getElementById('fr-p-' + pk);
+      if (el && el.getBoundingClientRect().top <= top) cur = pk;
+    });
+    var bs = sc.querySelectorAll('[data-frjump]');
+    for (var i = 0; i < bs.length; i++) {
+      var on = bs[i].getAttribute('data-frjump') === 'fr-p-' + cur;
+      bs[i].classList.toggle('on', on);
+      bs[i].setAttribute('aria-current', on ? 'true' : 'false');
+    }
+  }
+  var frTick = false;
+  function onFullScroll() {
+    if (frTick) return; frTick = true;
+    (window.requestAnimationFrame || function (fn) { setTimeout(fn, 16); })(function () { frTick = false; syncFrChips(); });
+  }
+  function frJump(id) {
+    var sc = $('fullread'), el = document.getElementById(id); if (!sc || !el) return;
+    var bar = sc.querySelector('.frbar');
+    var off = (bar ? bar.offsetHeight : 0) + 8;
+    var y = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - off;
+    sc.scrollTop = y < 0 ? 0 : y;
+    syncFrChips();
+  }
+  function openFullRead() {
+    var el = $('fullread'); if (!el) return;
+    if (!el.getAttribute('data-built')) { renderFullRead(); el.setAttribute('data-built', '1'); }
+    el.hidden = false;
+    el.scrollTop = 0;
+    syncFrChips();
+  }
+  function closeFullRead() {
+    var el = $('fullread'); if (el) el.hidden = true;
+  }
+
   /* ── quiz ────────────────────────────────── */
   /* ── quiz ────────────────────────────────── */
   function renderQuiz() {
@@ -1100,6 +1225,9 @@
     $('resetOv').addEventListener('click', function (e) { if (e.target === $('resetOv')) closeReset(); });
 
     $('pBack').addEventListener('click', function () { closePlay(); });
+    $('frClose').addEventListener('click', closeFullRead);
+    $('frTop').addEventListener('click', function () { var sc = $('fullread'); if (sc) sc.scrollTop = 0; syncFrChips(); });
+    $('fullread').addEventListener('scroll', onFullScroll, { passive: true });
 
     $('btnQuizStart').addEventListener('click', function () { startQuiz('all'); });
     $('btnQuizWrong').addEventListener('click', function () { startQuiz('wrong'); });
@@ -1115,14 +1243,17 @@
       if (!$('certOv').hidden) { closeCert(); return; }
       if (!$('tocOv').hidden) { hideModal('tocOv'); return; }
       if (!$('helpOv').hidden) { hideModal('helpOv'); return; }
+      if (!$('fullread').hidden) { closeFullRead(); return; }
       if (!$('resetOv').hidden) { closeReset(); return; }
       if (play && !$('play').hidden) closePlay();
     });
   }
 
   function onDelegated(e) {
-    var t = e.target && e.target.closest ? e.target.closest('[data-tab],[data-part],[data-chapmode],[data-open],[data-filter],[data-card-toggle],[data-opensc],[data-gocard],[data-replay],[data-back],[data-playnext],[data-choice],[data-ans],[data-qnext],[data-qagain],[data-qhome],[data-opencert],[data-sound-toggle],[data-audio-btn]') : null;
+    var t = e.target && e.target.closest ? e.target.closest('[data-tab],[data-part],[data-chapmode],[data-open],[data-filter],[data-card-toggle],[data-opensc],[data-gocard],[data-replay],[data-back],[data-playnext],[data-choice],[data-ans],[data-qnext],[data-qagain],[data-qhome],[data-opencert],[data-sound-toggle],[data-audio-btn],[data-openfr],[data-frjump]') : null;
     if (!t) return;
+    if (t.hasAttribute('data-openfr')) { hideModal('tocOv'); openFullRead(); return; }
+    if (t.hasAttribute('data-frjump')) { frJump(t.getAttribute('data-frjump')); return; }
     if (t.hasAttribute('data-sound-toggle')) { toggleSound(); return; }
     if (t.hasAttribute('data-audio-btn')) {
       var asid = t.getAttribute('data-audio-btn');
@@ -1144,6 +1275,7 @@
     if (t.hasAttribute('data-opensc')) {
       var sid = t.getAttribute('data-opensc');
       hideModal('tocOv');
+      closeFullRead();
       setTab('hub');
       if (CH_BY[sid]) ui.part = CH_BY[sid].part;
       renderHub();
