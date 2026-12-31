@@ -17,8 +17,9 @@
 @media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
 /* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
 body:has(#play:not([hidden])) .phead{padding-right:96px}
-</style>
-</head>
+/* 전체 한눈에 보기 화면에서는 머리줄 위에 버튼 자리를 비워 겹치지 않게 한다 (sticky bar 위 38px) */
+body:has(#fullread:not([hidden])) .frbar{padding-top:38px}
+</style></head>
 <body>
 <a href="../../index.html" class="back-shelf-btn" aria-label="동양 고전 서재 책장으로 돌아가기" title="동양 고전 서재 책장으로"><span class="bsb-ico" aria-hidden="true">📚</span>서재로</a>
 <div id="app">
@@ -40,6 +41,16 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
       <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
     </div>
+
+    <!-- 📖 전체 한눈에 보기 + 🔗 무료 원문 전체 읽기 (허브 위쪽 · 고정 링크) -->
+    <div class="hub-read" id="hubRead">
+      <button class="read-big" id="btnFullRead" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread"><span class="rb-t">📖 전체 한눈에 보기</span><small>전 33편 38이야기 요약을 한 번에 스크롤로</small></button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/59709" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 영어</b><small>Project Gutenberg #59709</small></a>
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/莊子" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 한문</b><small>위키문헌 莊子</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
       <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🟢 틀을 깨다</b><small>관점의 전환</small></button>
       <button type="button" data-part="P2" role="tab" aria-selected="false"><b>🔵 힘을 빼다</b><small>무위와 몰입</small></button>
@@ -48,6 +59,16 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
     <p class="camp-one" id="partOne"></p>
     <div id="missionList" class="mlist"></div>
+
+    <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (허브 아래쪽 진입) -->
+    <div class="hub-read hub-read-b" id="hubReadBottom">
+      <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 33편 38이야기</button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/59709" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 영어</b><small>Project Gutenberg #59709</small></a>
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/莊子" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 한문</b><small>위키문헌 莊子</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
   </section>
 
@@ -145,6 +166,7 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
         <h3>📜 원문·우화 백과 · 퀴즈 · 배지</h3>
         <p>원문·우화 백과 <b>50장</b>(우화 깊이 읽기 38 + 핵심 개념 12)을 분류별로 골라 읽을 수 있어요. 퀴즈는 <b>50문항</b>이며, 틀린 문제만 골라 다시 풀 수 있어요. 배지 <b>18개</b>가 우화·백과·퀴즈를 하며 하나씩 모여요. 내편 전 7편을 모두 완료하면 <b>내편 전 7편 완주</b>, 외편 15편을 모두 완료하면 <b>외편 15편 완주</b>, 잡편 11편을 모두 완료하면 <b>잡편 11편 완주</b> 배지가 열리고, 별 30개를 모으면 <b>별 서른 개</b>, 별 114개를 모두 모으면 <b>114★ 완벽</b> 배지가 열려요.</p>
         <p>허브 위쪽 <b>📚 33편 목차</b>를 누르면 《장자》 전 <b>33편</b>(내편 7 · 외편 15 · 잡편 11)을 한눈에 볼 수 있어요. 이제 <b>33편 모두에 ✓ 수록</b> 표시와 바로가기 버튼이 붙어, 33편 38개 이야기를 목차에서 곧바로 열 수 있어요.</p>
+        <p>허브의 <b>📖 전체 한눈에 보기</b>에서 전 33편 38개 이야기의 요약과 원문 인용·오늘의 교훈을 한 번에 스크롤로 읽을 수 있어요. <b>🔗 원문 전체 읽기</b>로 무료 원문(영어 완역·한문 원문)을 새 창에서 열면, 브라우저 메뉴의 번역 기능으로 한글로도 읽을 수 있어요.</p>
       </section>
       <section class="hsec">
         <h3>🔄 기록 초기화 &amp; 안심 안내</h3>
@@ -164,6 +186,16 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="tocTitle">📚 장자 전 33편 목차</h2>
       <p class="tocsum" id="tocSummary"></p>
       <div id="tocList"></div>
+
+      <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (목차에서 바로) -->
+      <div class="toc-read" id="tocRead">
+        <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 33편 38이야기</button>
+        <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+          <a class="srcpill" href="https://www.gutenberg.org/ebooks/59709" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 영어</b><small>Project Gutenberg #59709</small></a>
+          <a class="srcpill" href="https://zh.wikisource.org/wiki/莊子" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 한문</b><small>위키문헌 莊子</small></a>
+        </div>
+        <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+      </div>
       <p class="tocnote">초록색 <b>✓ 수록</b> 표시가 있는 편은 이 앱에서 우화로 직접 체험할 수 있어요. 이야기 버튼을 누르면 목차가 닫히고 바로 그 이야기가 열려요.</p>
     </div>
     <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
@@ -209,6 +241,32 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
   </header>
   <div class="pbody" id="pBody"></div>
+</section>
+
+
+<!-- 📖 전체 한눈에 보기 (전 33편 38이야기 스크롤 읽기 · 읽기 전용) -->
+<section id="fullread" hidden aria-label="장자 전체 한눈에 보기">
+  <div class="frbar" id="frBar">
+    <div class="frhead">
+      <button class="frbtn" id="frClose" type="button" aria-label="전체 한눈에 보기 닫기">← 닫기</button>
+      <div class="frttl">📖 전체 한눈에 보기</div>
+      <button class="frbtn" id="frTop" type="button" aria-label="맨 위로 올라가기">↑ 맨 위</button>
+    </div>
+    <nav class="frchips" id="frChips" aria-label="내편·외편·잡편 바로 가기">
+      <button type="button" data-frjump="fr-p-N" class="on" aria-current="true">📜 내편</button>
+      <button type="button" data-frjump="fr-p-W" aria-current="false">🌿 외편</button>
+      <button type="button" data-frjump="fr-p-J" aria-current="false">🧩 잡편</button>
+    </nav>
+  </div>
+  <div class="frbody" id="frBody"></div>
+  <!-- 🔗 무료 공개 원문 전체 읽기 (실제 확인된 HTTP 200 · 퍼블릭 도메인 주소만) -->
+  <section class="frsrc" id="frSrc" aria-labelledby="frSrcT">
+    <h3 id="frSrcT">🔗 무료 원문 전체 읽기 <small>외부 사이트 · 새 창</small></h3>
+    <p>《장자》는 기원전 4~3세기 전국시대에 쓰인 책으로 저작권 보호기간이 끝나 누구나 원문 전체를 무료로 읽을 수 있어요. 아래 주소는 원문 전체가 무료로 공개된 곳이에요.</p>
+    <a class="frsrc-a" href="https://www.gutenberg.org/ebooks/59709" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 읽기 · 전 33편</b><small>Project Gutenberg #59709 · Chuang Tzu: Mystic, Moralist, and Social Reformer (Giles, 1889)</small></a>
+    <a class="frsrc-a" href="https://zh.wikisource.org/wiki/莊子" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 전체 읽기 · 전 33편</b><small>위키문헌 · 莊子 (逍遙遊 ~ 天下)</small></a>
+    <p class="fr-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+  </section>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
