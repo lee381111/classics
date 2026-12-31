@@ -17,6 +17,8 @@
 @media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
 /* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
 body:has(#play:not([hidden])) .phead{padding-right:96px}
+/* 전체 한눈에 보기 화면에서는 머리줄 위에 버튼 자리를 비워 겹치지 않게 한다 (sticky bar 위 38px) */
+body:has(#fullread:not([hidden])) .frbar{padding-top:38px}
 </style>
 </head>
 <body>
@@ -40,6 +42,20 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
       <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
     </div>
+    <!-- 📖 전체 한눈에 보기 + 🔗 무료 원문 전체 읽기 (허브 위쪽 · 고정 링크) -->
+    <div class="hub-read" id="hubRead">
+      <button class="read-big" id="btnFullRead" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread"><span class="rb-t">📖 전체 한눈에 보기</span><small>내편·외편 83항목 · 3부 16편 요약을 한 번에 스크롤로</small></button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/%E5%8C%97%E5%AD%B8%E8%AD%B0" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 위키문헌 北學議</b><small>83항목 활자 원문 · 서문~진북학의</small></a>
+        <a class="srcpill" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=GK01401_00" target="_blank" rel="noopener noreferrer"><b>🔗 규장각 필사본 · 奎1401</b><small>1책 76장 · 원문 이미지</small></a>
+        <a class="srcpill" href="https://jsg.aks.ac.kr/dir/view?dataId=JSG_K2-2081" target="_blank" rel="noopener noreferrer"><b>🔗 디지털장서각 · K2-2081</b><small>필사본 2책 · 해제와 원문 이미지</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00047778787_%E5%8C%97%E5%AD%B8%E8%AD%B0._%E5%8D%B71-2-_%E6%9C%B4%E9%BD%8A%E5%AE%B6(%E6%9C%9D%E9%AE%AE)_%E8%91%97.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 공용 PDF · 卷1-2 (182쪽)</b><small>하버드옌칭본 · 내편·외편·진북학의</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00047988270_1_%E5%8C%97%E5%AD%B8%E8%AD%B0_-_%E9%80%B2%E4%B8%8A%E6%9C%AC._%E5%85%A7%E7%AF%87.%E5%A4%96%E7%AF%87-_%E6%9C%B4%E9%BD%8A%E5%AE%B6_%E8%91%97.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 공용 PDF · 進上本 1책 (118쪽)</b><small>국립중앙도서관 필사본</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00047988270_2_%E5%8C%97%E5%AD%B8%E8%AD%B0_-_%E9%80%B2%E4%B8%8A%E6%9C%AC._%E5%85%A7%E7%AF%87.%E5%A4%96%E7%AF%87-_%E6%9C%B4%E9%BD%8A%E5%AE%B6_%E8%91%97.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 공용 PDF · 進上本 2책 (77쪽)</b><small>국립중앙도서관 필사본</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00047988270_3_%E5%8C%97%E5%AD%B8%E8%AD%B0_-_%E9%80%B2%E4%B8%8A%E6%9C%AC._%E5%85%A7%E7%AF%87.%E5%A4%96%E7%AF%87-_%E6%9C%B4%E9%BD%8A%E5%AE%B6_%E8%91%97.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 공용 PDF · 進上本 3책 (68쪽)</b><small>국립중앙도서관 필사본</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
       <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🟢 길과 만드는 손</b><small>제1부 6편 · 내편</small></button>
       <button type="button" data-part="P2" role="tab" aria-selected="false"><b>🔵 먹고살고 일하는 이치</b><small>제2부 5편 · 내편·외편</small></button>
@@ -48,6 +64,21 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
     <p class="camp-one" id="partOne"></p>
     <div id="missionList" class="mlist"></div>
+
+    <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (허브 아래쪽 진입) -->
+    <div class="hub-read hub-read-b" id="hubReadBottom">
+      <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 83항목 요약</button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/%E5%8C%97%E5%AD%B8%E8%AD%B0" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 위키문헌 北學議</b><small>83항목 활자 원문 · 서문~진북학의</small></a>
+        <a class="srcpill" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=GK01401_00" target="_blank" rel="noopener noreferrer"><b>🔗 규장각 필사본 · 奎1401</b><small>1책 76장 · 원문 이미지</small></a>
+        <a class="srcpill" href="https://jsg.aks.ac.kr/dir/view?dataId=JSG_K2-2081" target="_blank" rel="noopener noreferrer"><b>🔗 디지털장서각 · K2-2081</b><small>필사본 2책 · 해제와 원문 이미지</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00047778787_%E5%8C%97%E5%AD%B8%E8%AD%B0._%E5%8D%B71-2-_%E6%9C%B4%E9%BD%8A%E5%AE%B6(%E6%9C%9D%E9%AE%AE)_%E8%91%97.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 공용 PDF · 卷1-2 (182쪽)</b><small>하버드옌칭본 · 내편·외편·진북학의</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00047988270_1_%E5%8C%97%E5%AD%B8%E8%AD%B0_-_%E9%80%B2%E4%B8%8A%E6%9C%AC._%E5%85%A7%E7%AF%87.%E5%A4%96%E7%AF%87-_%E6%9C%B4%E9%BD%8A%E5%AE%B6_%E8%91%97.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 공용 PDF · 進上本 1책 (118쪽)</b><small>국립중앙도서관 필사본</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00047988270_2_%E5%8C%97%E5%AD%B8%E8%AD%B0_-_%E9%80%B2%E4%B8%8A%E6%9C%AC._%E5%85%A7%E7%AF%87.%E5%A4%96%E7%AF%87-_%E6%9C%B4%E9%BD%8A%E5%AE%B6_%E8%91%97.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 공용 PDF · 進上本 2책 (77쪽)</b><small>국립중앙도서관 필사본</small></a>
+        <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00047988270_3_%E5%8C%97%E5%AD%B8%E8%AD%B0_-_%E9%80%B2%E4%B8%8A%E6%9C%AC._%E5%85%A7%E7%AF%87.%E5%A4%96%E7%AF%87-_%E6%9C%B4%E9%BD%8A%E5%AE%B6_%E8%91%97.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 공용 PDF · 進上本 3책 (68쪽)</b><small>국립중앙도서관 필사본</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
   </section>
 
@@ -168,6 +199,20 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="tocTitle">📚 북학의 내편·외편 전체 구조 목차</h2>
       <p class="tocsum" id="tocSummary"></p>
       <div id="tocList"></div>
+      <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (목차에서 바로) -->
+      <div class="toc-read" id="tocRead">
+        <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 83항목 요약</button>
+        <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/%E5%8C%97%E5%AD%B8%E8%AD%B0" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 위키문헌 北學議</b><small>83항목 활자 원문 · 서문~진북학의</small></a>
+          <a class="srcpill" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=GK01401_00" target="_blank" rel="noopener noreferrer"><b>🔗 규장각 필사본 · 奎1401</b><small>1책 76장 · 원문 이미지</small></a>
+          <a class="srcpill" href="https://jsg.aks.ac.kr/dir/view?dataId=JSG_K2-2081" target="_blank" rel="noopener noreferrer"><b>🔗 디지털장서각 · K2-2081</b><small>필사본 2책 · 해제와 원문 이미지</small></a>
+          <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00047778787_%E5%8C%97%E5%AD%B8%E8%AD%B0._%E5%8D%B71-2-_%E6%9C%B4%E9%BD%8A%E5%AE%B6(%E6%9C%9D%E9%AE%AE)_%E8%91%97.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 공용 PDF · 卷1-2 (182쪽)</b><small>하버드옌칭본 · 내편·외편·진북학의</small></a>
+          <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00047988270_1_%E5%8C%97%E5%AD%B8%E8%AD%B0_-_%E9%80%B2%E4%B8%8A%E6%9C%AC._%E5%85%A7%E7%AF%87.%E5%A4%96%E7%AF%87-_%E6%9C%B4%E9%BD%8A%E5%AE%B6_%E8%91%97.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 공용 PDF · 進上本 1책 (118쪽)</b><small>국립중앙도서관 필사본</small></a>
+          <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00047988270_2_%E5%8C%97%E5%AD%B8%E8%AD%B0_-_%E9%80%B2%E4%B8%8A%E6%9C%AC._%E5%85%A7%E7%AF%87.%E5%A4%96%E7%AF%87-_%E6%9C%B4%E9%BD%8A%E5%AE%B6_%E8%91%97.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 공용 PDF · 進上本 2책 (77쪽)</b><small>국립중앙도서관 필사본</small></a>
+          <a class="srcpill" href="https://commons.wikimedia.org/wiki/File:CNTS-00047988270_3_%E5%8C%97%E5%AD%B8%E8%AD%B0_-_%E9%80%B2%E4%B8%8A%E6%9C%AC._%E5%85%A7%E7%AF%87.%E5%A4%96%E7%AF%87-_%E6%9C%B4%E9%BD%8A%E5%AE%B6_%E8%91%97.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 공용 PDF · 進上本 3책 (68쪽)</b><small>국립중앙도서관 필사본</small></a>
+        </div>
+        <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+      </div>
       <p class="tocnote">맨 위 <b>구조 상자</b>에서 <b>서문 3편 · 내편 40항목 · 외편 17항목 · 진북학의 23항목</b>을 먼저 볼 수 있어요. 이어 83항목 전부를 한자·독음·구획 칩·<b>뜻:</b> 줄과 함께 실었고, 모든 항목에 초록색 <b>✓ 수록</b> 또는 회색 <b>미수록</b> 표시가 붙어요. 핵심 16편이 실린 항목에는 <b>B01 수레 ▶ ~ B16 진북학의 ▶</b> 버튼이 있어 누르면 목차가 닫히고 바로 그 편이 열려요.</p>
     </div>
     <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
@@ -213,6 +258,37 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
   </header>
   <div class="pbody" id="pBody"></div>
+</section>
+
+
+<!-- 📖 전체 한눈에 보기 (내편·외편 83항목 흐름 + 3부 16편 스크롤 읽기 · 읽기 전용) -->
+<section id="fullread" hidden aria-label="북학의 전체 한눈에 보기">
+  <div class="frbar" id="frBar">
+    <div class="frhead">
+      <button class="frbtn" id="frClose" type="button" aria-label="전체 한눈에 보기 닫기">← 닫기</button>
+      <div class="frttl">📖 전체 한눈에 보기</div>
+      <button class="frbtn" id="frTop" type="button" aria-label="맨 위로 올라가기">↑ 맨 위</button>
+    </div>
+    <nav class="frchips" id="frChips" aria-label="부별 바로 가기">
+      <button type="button" data-frjump="fr-p-P1" class="on" aria-current="true">🟢 길과 만드는 손</button>
+      <button type="button" data-frjump="fr-p-P2" aria-current="false">🔵 먹고살고 일하는 이치</button>
+      <button type="button" data-frjump="fr-p-P3" aria-current="false">🟠 열린 나라와 제도</button>
+    </nav>
+  </div>
+  <div class="frbody" id="frBody"></div>
+  <!-- 🔗 무료 공개 원문 전체 읽기 (실제 확인된 HTTP 200 · 무료 원문 주소만) -->
+  <section class="frsrc" id="frSrc" aria-labelledby="frSrcT">
+    <h3 id="frSrcT">🔗 무료 원문 전체 읽기 <small>외부 사이트 · 새 창</small></h3>
+    <p>《북학의》는 초정 박제가(1750~1805)가 1778년(정조 2) 청나라 연경에 다녀와 지은 책으로, 1781년 박지원 서·1782년 서명응 서·1778년 자서 세 편의 서문과 내편 40항목, 외편 17항목, 1798년 정조의 윤음에 답해 올린 「응지진북학의소」와 49칙의 진소본(진북학의 23항목)까지 83항목으로 엮여 있어요. 저작권 보호기간이 끝나 누구나 무료로 읽을 수 있고, 아래 주소는 한문 활자 원문(中文 위키문헌)과 규장각·장서각 필사본 원문 이미지, 국립중앙도서관·하버드옌칭도서관 소장본 영인 PDF예요. 위키문헌 활자 원문은 아직 다듬는 중인 전사본이라 杵(방아공이) 항목 본문이 비어 있고 진소본 田은 “見上”으로만 표시되어 있으니, 빠진 곳은 아래 필사본 영인으로 확인해 보세요. 한문 원문은 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 옮겨 읽을 수 있어요.</p>
+    <a class="frsrc-a" href="https://zh.wikisource.org/wiki/%E5%8C%97%E5%AD%B8%E8%AD%B0" target="_blank" rel="noopener noreferrer"><b>🔗 한문 활자 원문 전체 · 中文 위키문헌 《北學議》</b><small>朴齊家 《北學議》 — 序(서명응·박지원·자서)와 內編 40항목·外編 17항목·進北學議 23항목까지 83항목의 활자 원문 (무료 · 다듬는 중인 전사본이라 杵 항목 본문이 비어 있고 진소본 田은 “見上”으로만 적혀 있어요)</small></a>
+    <a class="frsrc-a" href="https://kyudb.snu.ac.kr/book/view.do?book_cd=GK01401_00" target="_blank" rel="noopener noreferrer"><b>🔗 규장각 소장 필사본 奎1401 · 원문 이미지</b><small>규장각한국학연구원 소장 《北學議》 필사본 1책 76장(1782년 서명응 서 등 세 서문·내편·외편) — 규장각 원문검색서비스에서 원문 이미지 열람 (무료)</small></a>
+    <a class="frsrc-a" href="https://jsg.aks.ac.kr/dir/view?dataId=JSG_K2-2081" target="_blank" rel="noopener noreferrer"><b>🔗 장서각 소장 필사본 K2-2081 · 디지털장서각</b><small>한국학중앙연구원 장서각 소장 《北學議》 필사본 2권 2책(內篇·外篇) — 정호훈의 해제와 1·2책 원문 이미지·PDF 열람 (무료)</small></a>
+    <a class="frsrc-a" href="https://commons.wikimedia.org/wiki/File:CNTS-00047778787_%E5%8C%97%E5%AD%B8%E8%AD%B0._%E5%8D%B71-2-_%E6%9C%B4%E9%BD%8A%E5%AE%B6(%E6%9C%9D%E9%AE%AE)_%E8%91%97.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 공용 PDF · 《北學議》 卷1-2 (182쪽)</b><small>하버드옌칭도서관 소장본 — 內篇·外篇·附進上北學議를 담은 182쪽 영인 PDF (퍼블릭 도메인)</small></a>
+    <a class="frsrc-a" href="https://commons.wikimedia.org/wiki/File:CNTS-00047988270_1_%E5%8C%97%E5%AD%B8%E8%AD%B0_-_%E9%80%B2%E4%B8%8A%E6%9C%AC._%E5%85%A7%E7%AF%87.%E5%A4%96%E7%AF%87-_%E6%9C%B4%E9%BD%8A%E5%AE%B6_%E8%91%97.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 공용 PDF · 進上本 1책 (118쪽)</b><small>국립중앙도서관 소장 《北學議》 進上本(內篇·外篇) 필사본 3책 가운데 1책 — 118쪽 영인 PDF (퍼블릭 도메인)</small></a>
+    <a class="frsrc-a" href="https://commons.wikimedia.org/wiki/File:CNTS-00047988270_2_%E5%8C%97%E5%AD%B8%E8%AD%B0_-_%E9%80%B2%E4%B8%8A%E6%9C%AC._%E5%85%A7%E7%AF%87.%E5%A4%96%E7%AF%87-_%E6%9C%B4%E9%BD%8A%E5%AE%B6_%E8%91%97.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 공용 PDF · 進上本 2책 (77쪽)</b><small>국립중앙도서관 소장 《北學議》 進上本 필사본 3책 가운데 2책 — 77쪽 영인 PDF (퍼블릭 도메인)</small></a>
+    <a class="frsrc-a" href="https://commons.wikimedia.org/wiki/File:CNTS-00047988270_3_%E5%8C%97%E5%AD%B8%E8%AD%B0_-_%E9%80%B2%E4%B8%8A%E6%9C%AC._%E5%85%A7%E7%AF%87.%E5%A4%96%E7%AF%87-_%E6%9C%B4%E9%BD%8A%E5%AE%B6_%E8%91%97.pdf" target="_blank" rel="noopener noreferrer"><b>🔗 위키미디어 공용 PDF · 進上本 3책 (68쪽)</b><small>국립중앙도서관 소장 《北學議》 進上本 필사본 3책 가운데 3책 — 68쪽 영인 PDF (퍼블릭 도메인)</small></a>
+    <p class="fr-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+  </section>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
