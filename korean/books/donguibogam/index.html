@@ -17,6 +17,8 @@
 @media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
 /* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
 body:has(#play:not([hidden])) .phead{padding-right:96px}
+/* 전체 한눈에 보기 화면에서는 머리줄 위에 버튼 자리를 비워 겹치지 않게 한다 (sticky bar 위 38px) */
+body:has(#fullread:not([hidden])) .frbar{padding-top:38px}
 </style>
 </head>
 <body>
@@ -40,6 +42,21 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
       <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
     </div>
+    <!-- 📖 전체 한눈에 보기 + 🔗 무료 원문 전체 읽기 (허브 위쪽 · 고정 링크) -->
+    <div class="hub-read" id="hubRead">
+      <button class="read-big" id="btnFullRead" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread"><span class="rb-t">📖 전체 한눈에 보기</span><small>5편 25권 · 3부 25편 요약을 한 번에 스크롤로</small></button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90" target="_blank" rel="noopener noreferrer"><b>🔗 전체 차례 · 위키문헌</b><small>동의보감 — 서문·집례·5편 입구</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EB%82%B4%EA%B2%BD%ED%8E%B8" target="_blank" rel="noopener noreferrer"><b>🔗 내경편 · 위키문헌</b><small>內景篇 4권 — 신형·정·기·신…</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EC%99%B8%ED%98%95%ED%8E%B8" target="_blank" rel="noopener noreferrer"><b>🔗 외형편 · 위키문헌</b><small>外形篇 4권 — 두·면·안…</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EC%9E%A1%EB%B3%91%ED%8E%B8" target="_blank" rel="noopener noreferrer"><b>🔗 잡병편 · 위키문헌</b><small>雜病篇 11권 — 심병·변증…</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%ED%83%95%EC%95%A1%ED%8E%B8" target="_blank" rel="noopener noreferrer"><b>🔗 탕액편 · 위키문헌</b><small>湯液篇 3권 — 약재 목차</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EC%B9%A8%EA%B5%AC%ED%8E%B8" target="_blank" rel="noopener noreferrer"><b>🔗 침구편 · 위키문헌</b><small>鍼灸篇 1권 — 침과 뜸</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EC%A7%91%EB%A1%80" target="_blank" rel="noopener noreferrer"><b>🔗 집례 · 위키문헌</b><small>許浚이 밝힌 편찬의 뜻</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EC%9D%B8%EC%9A%A9%EB%8F%84%EC%84%9C%EB%AA%A9%EB%A1%9D" target="_blank" rel="noopener noreferrer"><b>🔗 인용도서목록 · 위키문헌</b><small>허준이 참고한 옛 의서 목록</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
       <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🌿 내경편</b><small>제1부 · 7편</small></button>
       <button type="button" data-part="P2" role="tab" aria-selected="false"><b>🌤️ 외형·잡병편</b><small>제2부 · 13편</small></button>
@@ -48,6 +65,22 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
     <p class="camp-one" id="partOne"></p>
     <div id="missionList" class="mlist"></div>
+
+    <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (허브 아래쪽 진입) -->
+    <div class="hub-read hub-read-b" id="hubReadBottom">
+      <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 25편 요약</button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90" target="_blank" rel="noopener noreferrer"><b>🔗 전체 차례 · 위키문헌</b><small>동의보감 — 서문·집례·5편 입구</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EB%82%B4%EA%B2%BD%ED%8E%B8" target="_blank" rel="noopener noreferrer"><b>🔗 내경편 · 위키문헌</b><small>內景篇 4권 — 신형·정·기·신…</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EC%99%B8%ED%98%95%ED%8E%B8" target="_blank" rel="noopener noreferrer"><b>🔗 외형편 · 위키문헌</b><small>外形篇 4권 — 두·면·안…</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EC%9E%A1%EB%B3%91%ED%8E%B8" target="_blank" rel="noopener noreferrer"><b>🔗 잡병편 · 위키문헌</b><small>雜病篇 11권 — 심병·변증…</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%ED%83%95%EC%95%A1%ED%8E%B8" target="_blank" rel="noopener noreferrer"><b>🔗 탕액편 · 위키문헌</b><small>湯液篇 3권 — 약재 목차</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EC%B9%A8%EA%B5%AC%ED%8E%B8" target="_blank" rel="noopener noreferrer"><b>🔗 침구편 · 위키문헌</b><small>鍼灸篇 1권 — 침과 뜸</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EC%A7%91%EB%A1%80" target="_blank" rel="noopener noreferrer"><b>🔗 집례 · 위키문헌</b><small>許浚이 밝힌 편찬의 뜻</small></a>
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EC%9D%B8%EC%9A%A9%EB%8F%84%EC%84%9C%EB%AA%A9%EB%A1%9D" target="_blank" rel="noopener noreferrer"><b>🔗 인용도서목록 · 위키문헌</b><small>허준이 참고한 옛 의서 목록</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
   </section>
 
@@ -169,6 +202,21 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="tocTitle">📚 동의보감 5편 25권 구조 &amp; 목차</h2>
       <p class="tocsum" id="tocSummary"></p>
       <div id="tocList"></div>
+      <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (목차에서 바로) -->
+      <div class="toc-read" id="tocRead">
+        <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 25편 요약</button>
+        <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90" target="_blank" rel="noopener noreferrer"><b>🔗 전체 차례 · 위키문헌</b><small>동의보감 — 서문·집례·5편 입구</small></a>
+          <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EB%82%B4%EA%B2%BD%ED%8E%B8" target="_blank" rel="noopener noreferrer"><b>🔗 내경편 · 위키문헌</b><small>內景篇 4권 — 신형·정·기·신…</small></a>
+          <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EC%99%B8%ED%98%95%ED%8E%B8" target="_blank" rel="noopener noreferrer"><b>🔗 외형편 · 위키문헌</b><small>外形篇 4권 — 두·면·안…</small></a>
+          <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EC%9E%A1%EB%B3%91%ED%8E%B8" target="_blank" rel="noopener noreferrer"><b>🔗 잡병편 · 위키문헌</b><small>雜病篇 11권 — 심병·변증…</small></a>
+          <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%ED%83%95%EC%95%A1%ED%8E%B8" target="_blank" rel="noopener noreferrer"><b>🔗 탕액편 · 위키문헌</b><small>湯液篇 3권 — 약재 목차</small></a>
+          <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EC%B9%A8%EA%B5%AC%ED%8E%B8" target="_blank" rel="noopener noreferrer"><b>🔗 침구편 · 위키문헌</b><small>鍼灸篇 1권 — 침과 뜸</small></a>
+          <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EC%A7%91%EB%A1%80" target="_blank" rel="noopener noreferrer"><b>🔗 집례 · 위키문헌</b><small>許浚이 밝힌 편찬의 뜻</small></a>
+          <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EC%9D%B8%EC%9A%A9%EB%8F%84%EC%84%9C%EB%AA%A9%EB%A1%9D" target="_blank" rel="noopener noreferrer"><b>🔗 인용도서목록 · 위키문헌</b><small>허준이 참고한 옛 의서 목록</small></a>
+        </div>
+        <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+      </div>
       <p class="tocnote">맨 위 <b>5편 25권 구조 상자</b>에서 <b>내경편 4권 · 외형편 4권 · 잡병편 11권 · 탕액편 3권 · 침구편 1권 · 목록 2권</b>을 먼저 볼 수 있어요. 이어 25권 전체를 한자·권 표시·<b>뜻:</b> 줄과 요약 줄로 실었고, 25권 모두에 초록색 <b>✓ 수록</b> 표시가 있어요. 스물다섯 권 각각에 <b>D01~D16·W01~W09</b> 편이 하나씩 이어져, 바로가기 버튼으로 어느 권에서든 그 편이 곧바로 열려요. 《동의보감》은 목록 2권과 본문 23권(내경 4 · 외형 4 · 잡병 11 · 탕액 3 · 침구 1)으로 모두 25권 25책 108조목이며, 2009년 유네스코 세계기록유산에 등재되었어요. 이 앱은 옛 의학을 인문학 교양으로 읽는 학습용이며, 아플 때는 전문의의 진료를 받으세요.</p>
     </div>
     <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
@@ -214,6 +262,38 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
   </header>
   <div class="pbody" id="pBody"></div>
+</section>
+
+
+<!-- 📖 전체 한눈에 보기 (전 25편 스크롤 읽기 · 읽기 전용) -->
+<section id="fullread" hidden aria-label="동의보감 전체 한눈에 보기">
+  <div class="frbar" id="frBar">
+    <div class="frhead">
+      <button class="frbtn" id="frClose" type="button" aria-label="전체 한눈에 보기 닫기">← 닫기</button>
+      <div class="frttl">📖 전체 한눈에 보기</div>
+      <button class="frbtn" id="frTop" type="button" aria-label="맨 위로 올라가기">↑ 맨 위</button>
+    </div>
+    <nav class="frchips" id="frChips" aria-label="부별 바로 가기">
+      <button type="button" data-frjump="fr-p-P1" class="on" aria-current="true">🌿 내경편</button>
+      <button type="button" data-frjump="fr-p-P2" aria-current="false">🌤️ 외형·잡병편</button>
+      <button type="button" data-frjump="fr-p-P3" aria-current="false">🌾 탕액·침구편</button>
+    </nav>
+  </div>
+  <div class="frbody" id="frBody"></div>
+  <!-- 🔗 무료 공개 원문 전체 읽기 (실제 확인된 HTTP 200 · 무료 원문 주소만) -->
+  <section class="frsrc" id="frSrc" aria-labelledby="frSrcT">
+    <h3 id="frSrcT">🔗 무료 원문 전체 읽기 <small>외부 사이트 · 새 창</small></h3>
+    <p>《동의보감》은 허준(許浚)이 1596년 선조의 명을 받아 엮기 시작해 1610년(광해군 2)에 완성하고 1613년(광해군 5) 내의원에서 간행한 의서로, 저작권 보호기간이 끝나 누구나 원문을 무료로 읽을 수 있어요. 아래 주소는 한국어 위키문헌에 실린 《동의보감》 한문 원문 전체(5편 25권)예요. 원문은 한문으로 실려 있고, 탕액편은 권1~3 목차를 거쳐 각 부(部)의 글로 이어져요.</p>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 전체 차례 · 위키문헌 《동의보감》</b><small>동의보감 — 서문·집례·역대의서·인용도서목록과 내경·외형·잡병·탕액·침구 다섯 편으로 가는 전체 차례 (한국어 위키문헌 · 무료)</small></a>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EB%82%B4%EA%B2%BD%ED%8E%B8" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 내경편 4권 (內景篇)</b><small>동의보감/내경편 — 신형·정·기·신, 혈·몽·성음·진액·담음, 오장육부·포·충, 소변·대변 4권 전문 (무료)</small></a>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EC%99%B8%ED%98%95%ED%8E%B8" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 외형편 4권 (外形篇)</b><small>동의보감/외형편 — 두·면·안에서 수·족·모발·전음·후음까지 몸 겉 4권 전문 (무료)</small></a>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EC%9E%A1%EB%B3%91%ED%8E%B8" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 잡병편 11권 (雜病篇)</b><small>동의보감/잡병편 — 심병·변증·진맥에서 풍한서습조화, 옹저·부인·소아까지 11권 전문 (무료)</small></a>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%ED%83%95%EC%95%A1%ED%8E%B8" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 탕액편 3권 (湯液篇)</b><small>동의보감/탕액편 — 탕액서례와 수·토·곡·인·금·수·어·충·과·채·초·목·옥·석·금부, 권1~3 목차 (무료)</small></a>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EC%B9%A8%EA%B5%AC%ED%8E%B8" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 침구편 1권 (鍼灸篇)</b><small>동의보감/침구편 — 구침·취혈·경맥과 경혈, 침과 뜸 1권 전문 (무료)</small></a>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EC%A7%91%EB%A1%80" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 집례 (集例)</b><small>동의보감/집례 — 허준이 밝힌 편찬의 뜻과 다섯 편의 차례 (무료)</small></a>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90/%EC%9D%B8%EC%9A%A9%EB%8F%84%EC%84%9C%EB%AA%A9%EB%A1%9D" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 · 인용도서목록 (引用圖書目錄)</b><small>동의보감/인용도서목록 — 허준이 참고한 옛 의서의 이름과 한글 이름 (무료)</small></a>
+    <p class="fr-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+  </section>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
