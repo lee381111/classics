@@ -17,6 +17,8 @@
 @media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
 /* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
 body:has(#play:not([hidden])) .phead{padding-right:96px}
+/* 전체 한눈에 보기 화면에서는 머리줄 위에 버튼 자리를 비워 겹치지 않게 한다 (sticky bar 위 38px) */
+body:has(#fullread:not([hidden])) .frbar{padding-top:38px}
 </style>
 </head>
 <body>
@@ -40,6 +42,15 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
       <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
     </div>
+    <!-- 📖 전체 한눈에 보기 + 🔗 무료 원문 전체 읽기 (허브 위쪽 · 고정 링크) -->
+    <div class="hub-read" id="hubRead">
+      <button class="read-big" id="btnFullRead" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread"><span class="rb-t">📖 전체 한눈에 보기</span><small>5권 9편 · 4부 19편 요약을 한 번에 스크롤로</small></button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EC%82%BC%EA%B5%AD%EC%9C%A0%EC%82%AC" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 전체 · 위키문헌</b><small>번역:삼국유사 · 5권 9편</small></a>
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E9%81%BA%E4%BA%8B" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 전체 · 위키문헌</b><small>三國遺事 · 5권 9편</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
       <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🟢 나라를 여는 신화</b><small>제1부 · 6편</small></button>
       <button type="button" data-part="P2" role="tab" aria-selected="false"><b>🔵 믿음과 예술의 숨결</b><small>제2부 · 5편</small></button>
@@ -49,6 +60,16 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
     <p class="camp-one" id="partOne"></p>
     <div id="missionList" class="mlist"></div>
+
+    <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (허브 아래쪽 진입) -->
+    <div class="hub-read hub-read-b" id="hubReadBottom">
+      <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 19편 요약</button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EC%82%BC%EA%B5%AD%EC%9C%A0%EC%82%AC" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 전체 · 위키문헌</b><small>번역:삼국유사 · 5권 9편</small></a>
+        <a class="srcpill" href="https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E9%81%BA%E4%BA%8B" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 전체 · 위키문헌</b><small>三國遺事 · 5권 9편</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
   </section>
 
@@ -170,6 +191,15 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="tocTitle">📚 삼국유사 5권 9편 구조 &amp; 목차</h2>
       <p class="tocsum" id="tocSummary"></p>
       <div id="tocList"></div>
+      <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (목차에서 바로) -->
+      <div class="toc-read" id="tocRead">
+        <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 19편 요약</button>
+        <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EC%82%BC%EA%B5%AD%EC%9C%A0%EC%82%AC" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 전체 · 위키문헌</b><small>번역:삼국유사 · 5권 9편</small></a>
+          <a class="srcpill" href="https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E9%81%BA%E4%BA%8B" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 전체 · 위키문헌</b><small>三國遺事 · 5권 9편</small></a>
+        </div>
+        <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+      </div>
       <p class="tocnote">맨 위 <b>5권 9편 구조 상자</b>에서 <b>권1 왕력·기이 제1 · 권2 기이 제2 · 권3 흥법·탑상 · 권4 의해 · 권5 신주·감통·피은·효선</b>을 먼저 볼 수 있어요. 이어 아홉 편의 목차 19항목 전부를 한자·독음·권 칩·<b>뜻:</b> 줄과 함께 실었고, 19편 모두에 초록색 <b>✓ 수록</b> 표시와 <b>U01 단군왕검 ▶ ~ U19 피은 ▶</b> 버튼이 있어 누르면 목차가 닫히고 바로 그 편이 열려요.</p>
     </div>
     <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
@@ -215,6 +245,45 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
   </header>
   <div class="pbody" id="pBody"></div>
+</section>
+
+
+<!-- 📖 전체 한눈에 보기 (5권 9편 · 4부 19편 스크롤 읽기 · 읽기 전용) -->
+<section id="fullread" hidden aria-label="삼국유사 전체 한눈에 보기">
+  <div class="frbar" id="frBar">
+    <div class="frhead">
+      <button class="frbtn" id="frClose" type="button" aria-label="전체 한눈에 보기 닫기">← 닫기</button>
+      <div class="frttl">📖 전체 한눈에 보기</div>
+      <button class="frbtn" id="frTop" type="button" aria-label="맨 위로 올라가기">↑ 맨 위</button>
+    </div>
+    <nav class="frchips" id="frChips" aria-label="부별 바로 가기">
+      <button type="button" data-frjump="fr-p-P1" class="on" aria-current="true">🟢 1부 6편</button>
+      <button type="button" data-frjump="fr-p-P2" aria-current="false">🔵 2부 5편</button>
+      <button type="button" data-frjump="fr-p-P3" aria-current="false">🟠 3부 5편</button>
+      <button type="button" data-frjump="fr-p-P4" aria-current="false">🟣 4부 3편</button>
+    </nav>
+  </div>
+  <div class="frbody" id="frBody"></div>
+  <!-- 🔗 무료 공개 원문 전체 읽기 (실제 확인된 HTTP 200 · 무료 원문 주소만) -->
+  <section class="frsrc" id="frSrc" aria-labelledby="frSrcT">
+    <h3 id="frSrcT">🔗 무료 원문 전체 읽기 <small>외부 사이트 · 새 창</small></h3>
+    <p>《삼국유사》는 고려 충렬왕 때 일연 스님이 지은 책으로, 저작권 보호기간이 끝나 누구나 원문 전체를 무료로 읽을 수 있어요. 아래 주소는 한국어 번역과 한문 원문이 무료로 공개된 위키문헌 페이지예요.</p>
+    <a class="frsrc-a" href="https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EC%82%BC%EA%B5%AD%EC%9C%A0%EC%82%AC" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 전체 읽기 · 위키문헌</b><small>번역:삼국유사 — 권1~5 · 9편 (CC BY-SA, 무료)</small></a>
+    <a class="frsrc-a" href="https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E9%81%BA%E4%BA%8B" target="_blank" rel="noopener noreferrer"><b>🔗 한문 원문 전체 읽기 · 위키문헌</b><small>三國遺事 — 권1~5 · 9편 한문 원문 (퍼블릭 도메인)</small></a>
+    <p class="frsrc-vt">📖 권별로 바로 펼치기 — 한국어 번역</p>
+    <a class="frsrc-a frsrc-v" href="https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EC%82%BC%EA%B5%AD%EC%9C%A0%EC%82%AC/%EA%B6%8C%EC%A0%9C1" target="_blank" rel="noopener noreferrer"><b>📖 제1권 · 왕력 · 기이 제1</b><small>번역:삼국유사/권제1 — 고조선·고구려·신라 건국부터</small></a>
+    <a class="frsrc-a frsrc-v" href="https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EC%82%BC%EA%B5%AD%EC%9C%A0%EC%82%AC/%EA%B6%8C%EC%A0%9C2" target="_blank" rel="noopener noreferrer"><b>📖 제2권 · 기이 제2</b><small>번역:삼국유사/권제2 — 신라·가야·백제·후삼국 이야기</small></a>
+    <a class="frsrc-a frsrc-v" href="https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EC%82%BC%EA%B5%AD%EC%9C%A0%EC%82%AC/%EA%B6%8C%EC%A0%9C3" target="_blank" rel="noopener noreferrer"><b>📖 제3권 · 흥법 · 탑상</b><small>번역:삼국유사/권제3 — 불교 전래와 절·탑의 내력</small></a>
+    <a class="frsrc-a frsrc-v" href="https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EC%82%BC%EA%B5%AD%EC%9C%A0%EC%82%AC/%EA%B6%8C%EC%A0%9C4" target="_blank" rel="noopener noreferrer"><b>📖 제4권 · 의해</b><small>번역:삼국유사/권제4 — 원효·의상 등 큰 스님들의 전기</small></a>
+    <a class="frsrc-a frsrc-v" href="https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EC%82%BC%EA%B5%AD%EC%9C%A0%EC%82%AC/%EA%B6%8C%EC%A0%9C5" target="_blank" rel="noopener noreferrer"><b>📖 제5권 · 신주 · 감통 · 피은 · 효선</b><small>번역:삼국유사/권제5 — 신통·감응·은둔·효행</small></a>
+    <p class="frsrc-vt">📖 권별로 바로 펼치기 — 한문 원문 (三國遺事)</p>
+    <a class="frsrc-a frsrc-v" href="https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E9%81%BA%E4%BA%8B/%E5%8D%B7%E7%AC%AC%E4%B8%80" target="_blank" rel="noopener noreferrer"><b>📖 제1권 · 王曆 · 紀異 第一</b><small>三國遺事/卷第一 — 한문 원문</small></a>
+    <a class="frsrc-a frsrc-v" href="https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E9%81%BA%E4%BA%8B/%E5%8D%B7%E7%AC%AC%E4%BA%8C" target="_blank" rel="noopener noreferrer"><b>📖 제2권 · 紀異 第二</b><small>三國遺事/卷第二 — 한문 원문</small></a>
+    <a class="frsrc-a frsrc-v" href="https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E9%81%BA%E4%BA%8B/%E5%8D%B7%E7%AC%AC%E4%B8%89" target="_blank" rel="noopener noreferrer"><b>📖 제3권 · 興法 · 塔像</b><small>三國遺事/卷第三 — 한문 원문</small></a>
+    <a class="frsrc-a frsrc-v" href="https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E9%81%BA%E4%BA%8B/%E5%8D%B7%E7%AC%AC%E5%9B%9B" target="_blank" rel="noopener noreferrer"><b>📖 제4권 · 義解</b><small>三國遺事/卷第四 — 한문 원문</small></a>
+    <a class="frsrc-a frsrc-v" href="https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E9%81%BA%E4%BA%8B/%E5%8D%B7%E7%AC%AC%E4%BA%94" target="_blank" rel="noopener noreferrer"><b>📖 제5권 · 神呪 · 感通 · 避隱 · 孝善</b><small>三國遺事/卷第五 — 한문 원문</small></a>
+    <p class="fr-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+  </section>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
