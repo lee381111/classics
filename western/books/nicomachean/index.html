@@ -17,6 +17,8 @@
 @media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
 /* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
 body:has(#play:not([hidden])) .phead{padding-right:96px}
+/* 전체 한눈에 보기 화면에서는 머리줄 위에 버튼 자리를 비워 겹치지 않게 한다 (sticky bar 위 38px) */
+body:has(#fullread:not([hidden])) .frbar{padding-top:38px}
 </style>
 </head>
 <body>
@@ -40,6 +42,18 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
       <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
     </div>
+    <!-- 📖 전체 한눈에 보기 + 🔗 무료 원문 전체 읽기 (허브 위쪽 · 고정 링크) -->
+    <div class="hub-read" id="hubRead">
+      <button class="read-big" id="btnFullRead" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread"><span class="rb-t">📖 전체 한눈에 보기</span><small>전 10권 · 3부 18편 요약을 한 번에 스크롤로</small></button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://otteok.com/ethics/1/" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 한국어 1~5권</b><small>오떡닷컴 새 번역 · CC BY 4.0</small></a>
+        <a class="srcpill" href="https://otteok.com/ethics/2/" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 한국어 6~10권</b><small>오떡닷컴 새 번역 · CC BY 4.0</small></a>
+        <a class="srcpill" href="https://el.wikisource.org/wiki/%CE%97%CE%B8%CE%B9%CE%BA%CE%AC_%CE%9D%CE%B9%CE%BA%CE%BF%CE%BC%CE%AC%CF%87%CE%B5%CE%B9%CE%B1" target="_blank" rel="noopener noreferrer"><b>🔗 그리스어 원문 · 위키문헌</b><small>Ηθικά Νικομάχεια · Βιβλίο 1~10</small></a>
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/8438" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 · Gutenberg #8438</b><small>The Nicomachean Ethics of Aristotle</small></a>
+        <a class="srcpill" href="https://classics.mit.edu/Aristotle/nicomachaen.html" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 · MIT Classics</b><small>Nicomachean Ethics · W. D. Ross</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
       <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>🌿 행복과 성품의 탁월함·중용</b><small>제1부 · 7편</small></button>
       <button type="button" data-part="P2" role="tab" aria-selected="false"><b>⚖️ 정의와 지혜·자제력</b><small>제2부 · 6편</small></button>
@@ -48,6 +62,19 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
     <p class="camp-one" id="partOne"></p>
     <div id="missionList" class="mlist"></div>
+
+    <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (허브 아래쪽 진입) -->
+    <div class="hub-read hub-read-b" id="hubReadBottom">
+      <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 18편 요약</button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://otteok.com/ethics/1/" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 한국어 1~5권</b><small>오떡닷컴 새 번역 · CC BY 4.0</small></a>
+        <a class="srcpill" href="https://otteok.com/ethics/2/" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 한국어 6~10권</b><small>오떡닷컴 새 번역 · CC BY 4.0</small></a>
+        <a class="srcpill" href="https://el.wikisource.org/wiki/%CE%97%CE%B8%CE%B9%CE%BA%CE%AC_%CE%9D%CE%B9%CE%BA%CE%BF%CE%BC%CE%AC%CF%87%CE%B5%CE%B9%CE%B1" target="_blank" rel="noopener noreferrer"><b>🔗 그리스어 원문 · 위키문헌</b><small>Ηθικά Νικομάχεια · Βιβλίο 1~10</small></a>
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/8438" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 · Gutenberg #8438</b><small>The Nicomachean Ethics of Aristotle</small></a>
+        <a class="srcpill" href="https://classics.mit.edu/Aristotle/nicomachaen.html" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 · MIT Classics</b><small>Nicomachean Ethics · W. D. Ross</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
   </section>
 
@@ -168,6 +195,18 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="tocTitle">📚 니코마코스 윤리학 전 10권 목차</h2>
       <p class="tocsum" id="tocSummary"></p>
       <div id="tocList"></div>
+      <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (목차에서 바로) -->
+      <div class="toc-read" id="tocRead">
+        <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 18편 요약</button>
+        <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://otteok.com/ethics/1/" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 한국어 1~5권</b><small>오떡닷컴 새 번역 · CC BY 4.0</small></a>
+          <a class="srcpill" href="https://otteok.com/ethics/2/" target="_blank" rel="noopener noreferrer"><b>🔗 원문 전체 읽기 · 한국어 6~10권</b><small>오떡닷컴 새 번역 · CC BY 4.0</small></a>
+          <a class="srcpill" href="https://el.wikisource.org/wiki/%CE%97%CE%B8%CE%B9%CE%BA%CE%AC_%CE%9D%CE%B9%CE%BA%CE%BF%CE%BC%CE%AC%CF%87%CE%B5%CE%B9%CE%B1" target="_blank" rel="noopener noreferrer"><b>🔗 그리스어 원문 · 위키문헌</b><small>Ηθικά Νικομάχεια · Βιβλίο 1~10</small></a>
+          <a class="srcpill" href="https://www.gutenberg.org/ebooks/8438" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 · Gutenberg #8438</b><small>The Nicomachean Ethics of Aristotle</small></a>
+          <a class="srcpill" href="https://classics.mit.edu/Aristotle/nicomachaen.html" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 · MIT Classics</b><small>Nicomachean Ethics · W. D. Ross</small></a>
+        </div>
+        <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+      </div>
       <p class="tocnote">맨 위 <b>전 10권 구조 상자</b>에서 <b>제1부 행복과 성품의 탁월함·중용(제1~4권) · 제2부 정의와 지혜·자제력(제5~7권) · 제3부 우정과 관조적 삶(제8~10권)</b>을 먼저 볼 수 있어요. 이어 전 10권의 목차를 그리스어 원제·한글 제목·권 칩·<b>뜻:</b> 줄과 함께 실었고, 완판이 된 지금은 10개 권 모두에 초록색 <b>✓ 수록</b> 표시와 <b>N01 ~ N18</b> 버튼이 있어 누르면 목차가 닫히고 바로 그 편이 열려요.</p>
     </div>
     <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
@@ -213,6 +252,35 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
   </header>
   <div class="pbody" id="pBody"></div>
+</section>
+
+
+<!-- 📖 전체 한눈에 보기 (전 18편 스크롤 읽기 · 읽기 전용) -->
+<section id="fullread" hidden aria-label="니코마코스 윤리학 전체 한눈에 보기">
+  <div class="frbar" id="frBar">
+    <div class="frhead">
+      <button class="frbtn" id="frClose" type="button" aria-label="전체 한눈에 보기 닫기">← 닫기</button>
+      <div class="frttl">📖 전체 한눈에 보기</div>
+      <button class="frbtn" id="frTop" type="button" aria-label="맨 위로 올라가기">↑ 맨 위</button>
+    </div>
+    <nav class="frchips" id="frChips" aria-label="부별 바로 가기">
+      <button type="button" data-frjump="fr-p-P1" class="on" aria-current="true">🌿 제1부 7편</button>
+      <button type="button" data-frjump="fr-p-P2" aria-current="false">⚖️ 제2부 6편</button>
+      <button type="button" data-frjump="fr-p-P3" aria-current="false">🌌 제3부 5편</button>
+    </nav>
+  </div>
+  <div class="frbody" id="frBody"></div>
+  <!-- 🔗 무료 공개 원문 전체 읽기 (실제 확인된 HTTP 200 · 무료 원문 주소만) -->
+  <section class="frsrc" id="frSrc" aria-labelledby="frSrcT">
+    <h3 id="frSrcT">🔗 무료 원문 전체 읽기 <small>외부 사이트 · 새 창</small></h3>
+    <p>《니코마코스 윤리학》은 아리스토텔레스(기원전 384~322)가 기원전 340년경에 강의한 책으로 저작권 보호기간이 끝나 누구나 원문 전체를 무료로 읽을 수 있어요. 아래 주소는 한국어 번역과 그리스어 원문, 영어 완역이 무료로 공개된 곳이에요.</p>
+    <a class="frsrc-a" href="https://otteok.com/ethics/1/" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 전체 읽기 · 오떡닷컴 제1~5권</b><small>니코마코스 윤리학 1~5권 — 오떡닷컴 새 번역, CC BY 4.0 (가입·결제 없이 무료)</small></a>
+    <a class="frsrc-a" href="https://otteok.com/ethics/2/" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 전체 읽기 · 오떡닷컴 제6~10권</b><small>니코마코스 윤리학 6~10권 — 오떡닷컴 새 번역, CC BY 4.0 (가입·결제 없이 무료)</small></a>
+    <a class="frsrc-a" href="https://el.wikisource.org/wiki/%CE%97%CE%B8%CE%B9%CE%BA%CE%AC_%CE%9D%CE%B9%CE%BA%CE%BF%CE%BC%CE%AC%CF%87%CE%B5%CE%B9%CE%B1" target="_blank" rel="noopener noreferrer"><b>🔗 그리스어 원문 전체 읽기 · 위키문헌</b><small>Βικιθήκη · Ηθικά Νικομάχεια — Βιβλίο 1~10 그리스어 원문</small></a>
+    <a class="frsrc-a" href="https://www.gutenberg.org/ebooks/8438" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 전체 읽기 · Project Gutenberg #8438</b><small>The Nicomachean Ethics of Aristotle — Introduction과 BOOK I~X 무료 전문</small></a>
+    <a class="frsrc-a" href="https://classics.mit.edu/Aristotle/nicomachaen.html" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 전체 읽기 · MIT Classics (W. D. Ross)</b><small>Nicomachean Ethics — Book I~X, W. D. Ross 번역 무료 전문</small></a>
+    <p class="fr-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+  </section>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
