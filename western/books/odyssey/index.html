@@ -17,6 +17,8 @@
 @media (prefers-color-scheme:dark){.back-shelf-btn{color:var(--gold);background:rgba(30,24,14,.88);border-color:var(--gold-bd);box-shadow:0 3px 12px rgba(0,0,0,.45)}}
 /* 이야기 화면에서는 머리줄 오른쪽에 버튼 자리를 비워 겹치지 않게 한다 */
 body:has(#play:not([hidden])) .phead{padding-right:96px}
+/* 전체 한눈에 보기 화면에서는 머리줄 위에 버튼 자리를 비워 겹치지 않게 한다 (sticky bar 위 38px) */
+body:has(#fullread:not([hidden])) .frbar{padding-top:38px}
 </style>
 </head>
 <body>
@@ -40,6 +42,19 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <button class="help-pill" id="btnHelp" type="button" aria-label="사용설명서 열기" aria-haspopup="dialog" aria-controls="helpOv"><span class="help-q" aria-hidden="true">?</span> 사용설명서</button>
       <button class="cert-pill" id="btnCert" type="button" hidden aria-haspopup="dialog" aria-controls="certOv">🏆 완주 수료증</button>
     </div>
+    <!-- 📖 전체 한눈에 보기 + 🔗 무료 원문 전체 읽기 (허브 위쪽 · 고정 링크) -->
+    <div class="hub-read" id="hubRead">
+      <button class="read-big" id="btnFullRead" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread"><span class="rb-t">📖 전체 한눈에 보기</span><small>전 24권 · 32편 요약을 한 번에 스크롤로</small></button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://otteok.com/odyssey/1/" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 · 1권 (1~8권)</b><small>오떡닷컴 새 번역 · CC BY 4.0</small></a>
+        <a class="srcpill" href="https://otteok.com/odyssey/2/" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 · 2권 (9~16권)</b><small>오떡닷컴 새 번역 · CC BY 4.0</small></a>
+        <a class="srcpill" href="https://otteok.com/odyssey/3/" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 · 3권 (17~24권)</b><small>오떡닷컴 새 번역 · CC BY 4.0</small></a>
+        <a class="srcpill" href="https://el.wikisource.org/wiki/Οδύσσεια" target="_blank" rel="noopener noreferrer"><b>🔗 그리스어 원문 · 위키문헌</b><small>Οδύσσεια · Ραψωδία α~ω</small></a>
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/1727" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 · Gutenberg #1727</b><small>Samuel Butler · Books I~XXIV</small></a>
+        <a class="srcpill" href="https://en.wikisource.org/wiki/The_Odyssey_(Butler)" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 · 영어 위키문헌</b><small>The Odyssey (Butler) · Book 1~24</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="seg" role="tablist" aria-label="부 선택" id="partSeg">
       <button type="button" data-part="P1" class="on" role="tab" aria-selected="true"><b>⛵ 아버지를 찾는 길과 바다의 시련</b><small>제1부 · 11편</small></button>
       <button type="button" data-part="P2" role="tab" aria-selected="false"><b>🌊 키르케·저승·세이렌의 노래</b><small>제2부 · 6편</small></button>
@@ -48,6 +63,20 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <div class="camp-head"><h2 id="partTitle"></h2><span id="partProg"></span></div>
     <p class="camp-one" id="partOne"></p>
     <div id="missionList" class="mlist"></div>
+
+    <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (허브 아래쪽 진입) -->
+    <div class="hub-read hub-read-b" id="hubReadBottom">
+      <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 32편 요약</button>
+      <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://otteok.com/odyssey/1/" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 · 1권 (1~8권)</b><small>오떡닷컴 새 번역 · CC BY 4.0</small></a>
+        <a class="srcpill" href="https://otteok.com/odyssey/2/" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 · 2권 (9~16권)</b><small>오떡닷컴 새 번역 · CC BY 4.0</small></a>
+        <a class="srcpill" href="https://otteok.com/odyssey/3/" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 · 3권 (17~24권)</b><small>오떡닷컴 새 번역 · CC BY 4.0</small></a>
+        <a class="srcpill" href="https://el.wikisource.org/wiki/Οδύσσεια" target="_blank" rel="noopener noreferrer"><b>🔗 그리스어 원문 · 위키문헌</b><small>Οδύσσεια · Ραψωδία α~ω</small></a>
+        <a class="srcpill" href="https://www.gutenberg.org/ebooks/1727" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 · Gutenberg #1727</b><small>Samuel Butler · Books I~XXIV</small></a>
+        <a class="srcpill" href="https://en.wikisource.org/wiki/The_Odyssey_(Butler)" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 · 영어 위키문헌</b><small>The Odyssey (Butler) · Book 1~24</small></a>
+      </div>
+      <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+    </div>
     <div class="reset-row"><button class="reset-pill" id="btnReset" type="button" aria-label="모든 기록을 0으로 초기화">↻ 기록 초기화</button></div>
   </section>
 
@@ -168,6 +197,19 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
       <h2 id="tocTitle">📚 오디세이아 전 24권 목차</h2>
       <p class="tocsum" id="tocSummary"></p>
       <div id="tocList"></div>
+      <!-- 📖 전체 한눈에 보기 + 🔗 원문 전체 읽기 (목차에서 바로) -->
+      <div class="toc-read" id="tocRead">
+        <button class="read-mid" type="button" data-openfr="1" aria-haspopup="dialog" aria-controls="fullread">📖 전체 한눈에 보기 · 32편 요약</button>
+        <div class="hub-src" role="group" aria-label="무료 원문 전체 읽기 (외부 사이트 · 새 창)">
+        <a class="srcpill" href="https://otteok.com/odyssey/1/" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 · 1권 (1~8권)</b><small>오떡닷컴 새 번역 · CC BY 4.0</small></a>
+          <a class="srcpill" href="https://otteok.com/odyssey/2/" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 · 2권 (9~16권)</b><small>오떡닷컴 새 번역 · CC BY 4.0</small></a>
+          <a class="srcpill" href="https://otteok.com/odyssey/3/" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 · 3권 (17~24권)</b><small>오떡닷컴 새 번역 · CC BY 4.0</small></a>
+          <a class="srcpill" href="https://el.wikisource.org/wiki/Οδύσσεια" target="_blank" rel="noopener noreferrer"><b>🔗 그리스어 원문 · 위키문헌</b><small>Οδύσσεια · Ραψωδία α~ω</small></a>
+          <a class="srcpill" href="https://www.gutenberg.org/ebooks/1727" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 · Gutenberg #1727</b><small>Samuel Butler · Books I~XXIV</small></a>
+          <a class="srcpill" href="https://en.wikisource.org/wiki/The_Odyssey_(Butler)" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 · 영어 위키문헌</b><small>The Odyssey (Butler) · Book 1~24</small></a>
+        </div>
+        <p class="read-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+      </div>
       <p class="tocnote">맨 위 <b>《오디세이아》 6막 구조 상자</b>에서 제1~4권(텔레마코스의 항해) · 제5~8권(칼립소와 파이아케스) · 제9~12권(방랑의 노래) · 제13~16권(이타카의 해변과 돼지막) · 제17~20권(궁전의 거지) · 제21~24권(활시위와 평화)의 뼈대와 각 막에 수록된 편의 바로가기 버튼을 먼저 볼 수 있어요. 이어 전 24권의 목차를 그리스어 원문 첫 구절·한글 제목·그리스어 권 문자(Α ~ Ω)·<b>뜻:</b> 줄과 함께 실었고, 완판이 된 지금은 24개 권 모두에 초록색 <b>✓ 수록</b> 표시와 <b>O01 ~ O32</b> 버튼이 있어 누르면 목차가 닫히고 바로 그 편이 열려요.</p>
     </div>
     <div class="ovbtns"><button class="bigbtn acc" id="tocClose" type="button">확인</button></div>
@@ -213,6 +255,36 @@ body:has(#play:not([hidden])) .phead{padding-right:96px}
     <button class="sndbtn" id="pSound" type="button" data-sound-toggle="1" aria-pressed="true" aria-label="명대사 소리 자동 재생 켜기 또는 끄기">🔊</button>
   </header>
   <div class="pbody" id="pBody"></div>
+</section>
+
+
+<!-- 📖 전체 한눈에 보기 (전 32편 스크롤 읽기 · 읽기 전용) -->
+<section id="fullread" hidden aria-label="오디세이아 전체 한눈에 보기">
+  <div class="frbar" id="frBar">
+    <div class="frhead">
+      <button class="frbtn" id="frClose" type="button" aria-label="전체 한눈에 보기 닫기">← 닫기</button>
+      <div class="frttl">📖 전체 한눈에 보기</div>
+      <button class="frbtn" id="frTop" type="button" aria-label="맨 위로 올라가기">↑ 맨 위</button>
+    </div>
+    <nav class="frchips" id="frChips" aria-label="부별 바로 가기">
+      <button type="button" data-frjump="fr-p-P1" class="on" aria-current="true">⛵ 아버지 찾기</button>
+      <button type="button" data-frjump="fr-p-P2" aria-current="false">🌊 유혹의 노래</button>
+      <button type="button" data-frjump="fr-p-P3" aria-current="false">🏹 활과 귀향</button>
+    </nav>
+  </div>
+  <div class="frbody" id="frBody"></div>
+  <!-- 🔗 무료 공개 원문 전체 읽기 (실제 확인된 HTTP 200 · 무료 원문 주소만) -->
+  <section class="frsrc" id="frSrc" aria-labelledby="frSrcT">
+    <h3 id="frSrcT">🔗 무료 원문 전체 읽기 <small>외부 사이트 · 새 창</small></h3>
+    <p>《오디세이아》는 고대 그리스 시인 호메로스(기원전 8세기 무렵)의 서사시로, 저작권 보호기간이 끝나 누구나 원문 전체를 무료로 읽을 수 있어요. 아래 주소는 한국어 번역과 그리스어 원문, 영어 완역이 무료로 공개된 곳이에요.</p>
+    <a class="frsrc-a" href="https://otteok.com/odyssey/1/" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 전체 읽기 · 오떡닷컴 1권(제1~8권)</b><small>오디세이아 1권(1~8장) — 오떡닷컴 새 번역, CC BY 4.0 (가입·결제 없이 무료)</small></a>
+    <a class="frsrc-a" href="https://otteok.com/odyssey/2/" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 전체 읽기 · 오떡닷컴 2권(제9~16권)</b><small>오디세이아 2권(9~16장) — 오떡닷컴 새 번역, CC BY 4.0 (가입·결제 없이 무료)</small></a>
+    <a class="frsrc-a" href="https://otteok.com/odyssey/3/" target="_blank" rel="noopener noreferrer"><b>🔗 한국어 번역 전체 읽기 · 오떡닷컴 3권(제17~24권)</b><small>오디세이아 3권(17~24장) — 오떡닷컴 새 번역, CC BY 4.0 (가입·결제 없이 무료)</small></a>
+    <a class="frsrc-a" href="https://el.wikisource.org/wiki/Οδύσσεια" target="_blank" rel="noopener noreferrer"><b>🔗 그리스어 원문 전체 읽기 · 위키문헌</b><small>Βικιθήκη · Οδύσσεια — Ραψωδία α~ω 그리스어 원문 (24권)</small></a>
+    <a class="frsrc-a" href="https://www.gutenberg.org/ebooks/1727" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 전체 읽기 · Project Gutenberg #1727</b><small>The Odyssey by Homer — Samuel Butler 산문 번역, Books I~XXIV 무료 전문</small></a>
+    <a class="frsrc-a" href="https://en.wikisource.org/wiki/The_Odyssey_(Butler)" target="_blank" rel="noopener noreferrer"><b>🔗 영어 완역 전체 읽기 · 영어 위키문헌</b><small>The Odyssey (Butler) — Samuel Butler 번역, Book 1~24 무료 전문</small></a>
+    <p class="fr-tip">💡 원문 페이지가 열리면 브라우저 메뉴(⋮) → ‘번역’으로 한글로 읽을 수 있어요.</p>
+  </section>
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
