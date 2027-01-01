@@ -1,4 +1,4 @@
-/* 심리학 서재 · 4권 책장 (4관) — app.js (100% 오프라인, 외부 요청 없음) */
+/* 심리학 서재 · 10권 책장 (4관) — app.js (100% 오프라인, 외부 요청 없음) */
 (function () {
   'use strict';
 
@@ -47,7 +47,7 @@
     if (sv === 'shelf' || sv === 'list') state.view = sv;
   } catch (e) {}
 
-  // 오늘 날짜(한국 시간 기준)로 시작하는 오늘의 한 문장 — 32개 중 하루에 하나씩 새로 연다
+  // 오늘 날짜(한국 시간 기준)로 시작하는 오늘의 한 문장 — 80개 중 하루에 하나씩 새로 연다
   var KST_OFFSET = 9 * 3600000;
   state.qi = Math.floor((Date.now() + KST_OFFSET) / 86400000) % (QUOTES.length || 1);
 

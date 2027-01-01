@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#E4EBE7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1514" media="(prefers-color-scheme: dark)">
-<title>심리학 서재 · 4권 책장</title>
+<title>심리학 서재 · 10권 책장</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,9 +16,9 @@
   <header class="hero">
     <img class="hero-img" src="img/hero.jpg" width="800" height="533" alt="심리학 서재 — 황혼이 깃든 아치 창 너머로 낡은 도시가 보이는 딥 틸 서재, 버건디와 금빛 책등이 꽂힌 서가, 책상 위에 켜진 호롱불과 펼친 책, 책 위로 금빛 빛줄기로 떠오르는 사람의 마음" decoding="async">
     <div class="hero-txt">
-      <span class="hero-kicker">꿈의 해석 · 삶의 의미 · 심리학의 원리 · 군중심리</span>
+      <span class="hero-kicker">꿈의 해석 · 삶의 의미 · 심리학의 원리 · 군중심리 · 기억에 관하여 · 인간과 동물의 감정 표현 · 조건반사 · 심리학 개론 · 동물의 지능 · 지능의 발달</span>
       <h1>심리학 서재</h1>
-      <p>책장에 꽂힌 4권의 심리학 고전 — 책등을 눌러 펼치고, 읽은 책을 기록하세요</p>
+      <p>책장에 꽂힌 10권의 심리학 고전 — 책등을 눌러 펼치고, 읽은 책을 기록하세요</p>
     </div>
     <button class="hero-help" id="btnHelp" type="button" aria-haspopup="dialog" aria-controls="helpOv"><span aria-hidden="true">?</span> 사용설명서</button>
   </header>
@@ -44,22 +44,22 @@
   </nav>
 
   <!-- ══════════ 컬렉션 요약 배너 ══════════ -->
-  <section class="stats-banner" aria-label="서재 컬렉션: 4권 · 총 192★ 분량 · 100% 오프라인">
-    <div class="stat"><b>4권</b><span>책장 전체</span></div>
-    <div class="stat"><b>192★</b><span>총 분량</span></div>
+  <section class="stats-banner" aria-label="서재 컬렉션: 10권 · 총 480★ 분량 · 100% 오프라인">
+    <div class="stat"><b>10권</b><span>책장 전체</span></div>
+    <div class="stat"><b>480★</b><span>총 분량</span></div>
     <div class="stat"><b>100%</b><span>오프라인</span></div>
   </section>
 
   <!-- ══════════ 나의 독서 현황 ══════════ -->
   <section class="progress-card" aria-label="나의 독서 현황">
-    <p class="prog-text" id="progText">총 4권 · 완독 0권 · 읽는 중 0권 · 즐겨찾기 0권</p>
-    <div class="prog-track" id="progTrack" role="progressbar" aria-label="완독 진행률" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><i id="progFill"></i></div>
+    <p class="prog-text" id="progText">총 10권 · 완독 0권 · 읽는 중 0권 · 즐겨찾기 0권</p>
+    <div class="prog-track" id="progTrack" role="progressbar" aria-label="완독 진행률" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="progFill"></i></div>
   </section>
 
   <!-- ══════════ 오늘의 한 문장 ══════════ -->
   <section class="quote-card" aria-labelledby="quoteTag">
     <span class="quote-mark" aria-hidden="true">“</span>
-    <div class="quote-top"><span class="quote-tag" id="quoteTag">오늘의 한 문장</span><span class="quote-count" id="quoteCount" aria-label="32개 명구 중 현재 순번">1 / 32</span></div>
+    <div class="quote-top"><span class="quote-tag" id="quoteTag">오늘의 한 문장</span><span class="quote-count" id="quoteCount" aria-label="80개 명구 중 현재 순번">1 / 80</span></div>
     <p class="quote-orig" id="quoteOrig"></p>
     <blockquote class="quote-text" id="quoteText"></blockquote>
     <p class="quote-src" id="quoteSrc"></p>
@@ -82,8 +82,10 @@
       <button id="searchClear" type="button" class="search-clear" aria-label="검색어 지우기" hidden>✕</button>
     </div>
     <div class="pills" id="filterPills" role="tablist" aria-label="책 갈래 필터">
-      <button type="button" role="tab" data-filter="all" class="on" aria-selected="true">전체 4</button>
+      <button type="button" role="tab" data-filter="all" class="on" aria-selected="true">전체 10</button>
       <button type="button" role="tab" data-filter="psych" aria-selected="false">마음의 작동 4</button>
+      <button type="button" role="tab" data-filter="lab" aria-selected="false">기억·감정·학습 3</button>
+      <button type="button" role="tab" data-filter="grow" aria-selected="false">실험심리학과 지능 3</button>
       <button type="button" role="tab" data-filter="reading" aria-selected="false">읽는 중</button>
       <button type="button" role="tab" data-filter="done" aria-selected="false">완독</button>
       <button type="button" role="tab" data-filter="fav" aria-selected="false">★ 즐겨찾기</button>
@@ -92,7 +94,7 @@
 
   <p class="result-note" id="resultNote" aria-live="polite" hidden></p>
 
-  <!-- ══════════ 책장 보기: 한 단 틸빛 책장 (4권) ══════════ -->
+  <!-- ══════════ 책장 보기: 3단 틸빛 책장 (4 + 3 + 3) ══════════ -->
   <section id="shelfView" class="shelf-view" aria-label="서재 책장">
     <section class="tier" data-shelf="1" aria-labelledby="tier1Title">
       <div class="tier-plaque">
@@ -142,10 +144,88 @@
         <div class="plank" aria-hidden="true"></div>
       </div>
     </section>
+    <section class="tier" data-shelf="2" aria-labelledby="tier2Title">
+      <div class="tier-plaque">
+        <span class="tier-no">제2단</span>
+        <h2 id="tier2Title">기억·감정·학습의 실험</h2>
+        <span class="tier-count">3권</span>
+      </div>
+      <div class="shelf-wood">
+        <div class="spines" role="group" aria-label="기억·감정·학습의 실험">
+        <button type="button" class="spine sp-ebbinghaus  sp-long" data-book="ebbinghaus" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="기억에 관하여 · 망각곡선과 기억의 과학 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🧠</span>
+          <span class="sp-name">기억에 관하여</span>
+          <span class="sp-orig">Gedächtnis</span>
+          <span class="sp-star" aria-hidden="true">48★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">✓</span>
+        </button>
+        <button type="button" class="spine sp-darwin  sp-long sp-xlong" data-book="darwin" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="동물의 감정 표현 · 표정이 들려주는 마음 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🙂</span>
+          <span class="sp-name">동물의 감정 표현</span>
+          <span class="sp-orig">Expression</span>
+          <span class="sp-star" aria-hidden="true">48★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">✓</span>
+        </button>
+        <button type="button" class="spine sp-pavlov" data-book="pavlov" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="조건반사 · 습관과 학습의 뇌 과학 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🔔</span>
+          <span class="sp-name">조건반사</span>
+          <span class="sp-orig">Reflexes</span>
+          <span class="sp-star" aria-hidden="true">48★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">✓</span>
+        </button>
+        </div>
+        <div class="plank" aria-hidden="true"></div>
+      </div>
+    </section>
+    <section class="tier" data-shelf="3" aria-labelledby="tier3Title">
+      <div class="tier-plaque">
+        <span class="tier-no">제3단</span>
+        <h2 id="tier3Title">실험심리학과 지능의 발달</h2>
+        <span class="tier-count">3권</span>
+      </div>
+      <div class="shelf-wood">
+        <div class="spines" role="group" aria-label="실험심리학과 지능의 발달">
+        <button type="button" class="spine sp-wundt  sp-long" data-book="wundt" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="심리학 개론 · 근대 실험심리학의 출발 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🔬</span>
+          <span class="sp-name">심리학 개론</span>
+          <span class="sp-orig">Grundriss</span>
+          <span class="sp-star" aria-hidden="true">48★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">✓</span>
+        </button>
+        <button type="button" class="spine sp-thorndike  sp-long" data-book="thorndike" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="동물의 지능 · 시행착오와 보상의 학습 심리학 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🐱</span>
+          <span class="sp-name">동물의 지능</span>
+          <span class="sp-orig">Intelligence</span>
+          <span class="sp-star" aria-hidden="true">48★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">✓</span>
+        </button>
+        <button type="button" class="spine sp-binet  sp-long" data-book="binet" data-status="todo" data-fav="0" aria-haspopup="dialog" aria-controls="bookModal" aria-label="지능의 발달 · 아이의 생각과 배움을 이해하는 법 — 책 정보 열기">
+          <span class="sp-emoji" aria-hidden="true">🧩</span>
+          <span class="sp-name">지능의 발달</span>
+          <span class="sp-orig">Développement</span>
+          <span class="sp-star" aria-hidden="true">48★</span>
+          <span class="sp-fav" aria-hidden="true">★</span>
+          <span class="sp-ribbon" aria-hidden="true"></span>
+          <span class="sp-seal" aria-hidden="true">✓</span>
+        </button>
+        </div>
+        <div class="plank" aria-hidden="true"></div>
+      </div>
+    </section>
   </section>
 
-  <!-- ══════════ 목록 보기: 4권 카드 ══════════ -->
-  <section id="listView" class="list-view" aria-label="심리학 4권 목록" hidden>
+  <!-- ══════════ 목록 보기: 10권 카드 ══════════ -->
+  <section id="listView" class="list-view" aria-label="심리학 10권 목록" hidden>
       <article class="book-card" data-book="freud" data-cat="psych">
         <div class="bc-cover cov-freud" aria-hidden="true"><span class="bc-em">🌙</span><span class="bc-hj hj-m">Traumdeutung</span></div>
         <div class="bc-main">
@@ -202,6 +282,90 @@
           <a class="bc-open" href="./books/lebon/index.html">📖 펼치기</a>
         </div>
       </article>
+      <article class="book-card" data-book="ebbinghaus" data-cat="lab">
+        <div class="bc-cover cov-ebbinghaus" aria-hidden="true"><span class="bc-em">🧠</span><span class="bc-hj hj-m">Gedächtnis</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">기억에 관하여 <span>· 망각곡선과 기억의 과학</span></h3>
+          <p class="bc-meta">헤르만 에빙하우스 · 1885년 · 라이프치히</p>
+          <p class="bc-quote">“잊힘은 처음에 빠르고, 반복은 흩을수록 오래 남으며, 뜻은 기억을 열 배로 돕는다.”</p>
+          <p class="bc-scope">전 9장 구조 · 16편 · 48★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="ebbinghaus">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/ebbinghaus/index.html">📖 펼치기</a>
+        </div>
+      </article>
+      <article class="book-card" data-book="darwin" data-cat="lab">
+        <div class="bc-cover cov-darwin" aria-hidden="true"><span class="bc-em">🙂</span><span class="bc-hj hj-m">Expression</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">인간과 동물의 감정 표현 <span>· 표정이 들려주는 마음</span></h3>
+          <p class="bc-meta">찰스 다윈 · 1872년 · 런던</p>
+          <p class="bc-quote">“표정은 서로의 마음을 알아보고 어울려 사는 데 꼭 필요한, 가장 오래된 언어다.”</p>
+          <p class="bc-scope">전 14장 구조 · 16편 · 48★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="darwin">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/darwin/index.html">📖 펼치기</a>
+        </div>
+      </article>
+      <article class="book-card" data-book="pavlov" data-cat="lab">
+        <div class="bc-cover cov-pavlov" aria-hidden="true"><span class="bc-em">🔔</span><span class="bc-hj">Reflexes</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">조건반사 <span>· 습관과 학습의 뇌 과학</span></h3>
+          <p class="bc-meta">이반 파블로프 · 1927년 · 레닌그라드</p>
+          <p class="bc-quote">“교육과 훈련으로 길러진 모든 습관은 조건반사의 긴 사슬이다.”</p>
+          <p class="bc-scope">전 23강 구조 · 16편 · 48★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="pavlov">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/pavlov/index.html">📖 펼치기</a>
+        </div>
+      </article>
+      <article class="book-card" data-book="wundt" data-cat="grow">
+        <div class="bc-cover cov-wundt" aria-hidden="true"><span class="bc-em">🔬</span><span class="bc-hj hj-m">Grundriss</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">심리학 개론 <span>· 근대 실험심리학의 출발</span></h3>
+          <p class="bc-meta">빌헬름 분트 · 1896년 · 라이프치히</p>
+          <p class="bc-quote">“심리학은 바로 주어진 경험을 읽는 과학이다.”</p>
+          <p class="bc-scope">전 24절 · 3부 16편 · 48★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="wundt">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/wundt/index.html">📖 펼치기</a>
+        </div>
+      </article>
+      <article class="book-card" data-book="thorndike" data-cat="grow">
+        <div class="bc-cover cov-thorndike" aria-hidden="true"><span class="bc-em">🐱</span><span class="bc-hj hj-m">Intelligence</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">동물의 지능 <span>· 시행착오와 보상의 학습 심리학</span></h3>
+          <p class="bc-meta">에드워드 손다이크 · 1911년 · 뉴욕</p>
+          <p class="bc-quote">“만족이 따르는 반응은 상황과 더 굳게 연결된다.”</p>
+          <p class="bc-scope">전 3부 16편 · 48★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="thorndike">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/thorndike/index.html">📖 펼치기</a>
+        </div>
+      </article>
+      <article class="book-card" data-book="binet" data-cat="grow">
+        <div class="bc-cover cov-binet" aria-hidden="true"><span class="bc-em">🧩</span><span class="bc-hj hj-s">Développement</span></div>
+        <div class="bc-main">
+          <h3 class="bc-title">지능의 발달 <span>· 아이의 생각과 배움을 이해하는 법</span></h3>
+          <p class="bc-meta">알프레드 비네 · 1905년 · 파리</p>
+          <p class="bc-quote">“잘 판단하고, 잘 이해하고, 잘 추리하는 것 — 이것이 지능의 본질적인 활동이다.”</p>
+          <p class="bc-scope">전 5장 구조 · 16편 · 48★</p>
+          <div class="bc-tags"><span class="bc-status" data-status-tag hidden></span><span class="bc-fav" data-fav-tag hidden>★ 즐겨찾기</span></div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="bc-detail" data-act="detail" data-book="binet">책 정보 · 감상</button>
+          <a class="bc-open" href="./books/binet/index.html">📖 펼치기</a>
+        </div>
+      </article>
   </section>
 
   <!-- ══════════ 검색 결과 없음 ══════════ -->
@@ -242,7 +406,7 @@
       <p class="bm-subhead">왜 읽을 만할까요</p>
       <p class="bm-desc" id="bmDesc"></p>
 
-      <!-- 이 책 열기: 4권 모두 HTML 원본에 정적으로 적어 둔 링크 (동적 링크는 앱 WebView에서 동작하지 않음) -->
+      <!-- 이 책 열기: 10권 모두 HTML 원본에 정적으로 적어 둔 링크 (동적 링크는 앱 WebView에서 동작하지 않음) -->
       <div class="open-slots">
         <div class="open-slot" data-book="freud" hidden>
           <a class="open-main" href="./books/freud/index.html">📖 이 책 열기</a>
@@ -266,6 +430,42 @@
           <a class="open-main" href="./books/lebon/index.html">📖 이 책 열기</a>
           <div class="open-alt-row">
             <button type="button" class="copy-btn" data-copy="./books/lebon/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
+        <div class="open-slot" data-book="ebbinghaus" hidden>
+          <a class="open-main" href="./books/ebbinghaus/index.html">📖 이 책 열기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/ebbinghaus/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
+        <div class="open-slot" data-book="darwin" hidden>
+          <a class="open-main" href="./books/darwin/index.html">📖 이 책 열기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/darwin/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
+        <div class="open-slot" data-book="pavlov" hidden>
+          <a class="open-main" href="./books/pavlov/index.html">📖 이 책 열기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/pavlov/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
+        <div class="open-slot" data-book="wundt" hidden>
+          <a class="open-main" href="./books/wundt/index.html">📖 이 책 열기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/wundt/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
+        <div class="open-slot" data-book="thorndike" hidden>
+          <a class="open-main" href="./books/thorndike/index.html">📖 이 책 열기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/thorndike/index.html">🔗 주소 보기</button>
+          </div>
+        </div>
+        <div class="open-slot" data-book="binet" hidden>
+          <a class="open-main" href="./books/binet/index.html">📖 이 책 열기</a>
+          <div class="open-alt-row">
+            <button type="button" class="copy-btn" data-copy="./books/binet/index.html">🔗 주소 보기</button>
           </div>
         </div>
       </div>
@@ -306,20 +506,20 @@
       <h2 id="helpTitle">🧠 심리학 서재 사용설명서 <small>독립 웹판</small></h2>
       <section class="hsec">
         <h3>🌐 독립 웹판 — 100% 오프라인</h3>
-        <p>이 책장은 <b>독립 웹판</b>이에요. 인터넷 연결 없이 로컬 브라우저에서 <b>100% 오프라인</b>으로 열리고, 이 폴더를 그대로 GitHub Pages·Netlify·Vercel에 올리면 웹 주소로도 1관 21권, 2관 23권, 3관 16권, 4관 4권을 모두 펼쳐 볼 수 있어요. 외부 요청이나 추적은 전혀 없어요.</p>
+        <p>이 책장은 <b>독립 웹판</b>이에요. 인터넷 연결 없이 로컬 브라우저에서 <b>100% 오프라인</b>으로 열리고, 이 폴더를 그대로 GitHub Pages·Netlify·Vercel에 올리면 웹 주소로도 1관 21권, 2관 23권, 3관 16권, 4관 10권을 모두 펼쳐 볼 수 있어요. 외부 요청이나 추적은 전혀 없어요.</p>
       </section>
       <section class="hsec">
         <h3>📚 책장 보기 ↔ 📋 목록 보기</h3>
         <ul>
-          <li><b>책장 보기</b>: 딥 틸 한 단 책장에 꽂힌 4권(총 192★ 분량)의 책등을 눌러 책 정보를 열어요. 제1단은 마음의 작동(꿈의 해석·삶의 의미·심리학의 원리·군중심리)이에요.</li>
+          <li><b>책장 보기</b>: 딥 틸 3단 책장에 꽂힌 10권(총 480★ 분량)의 책등을 눌러 책 정보를 열어요. 제1단은 마음의 작동(꿈의 해석·삶의 의미·심리학의 원리·군중심리), 제2단은 기억·감정·학습의 실험(기억에 관하여·인간과 동물의 감정 표현·조건반사), 제3단은 실험심리학과 지능의 발달(심리학 개론·동물의 지능·지능의 발달)이에요.</li>
           <li><b>목록 보기</b>: 책 표지와 대표 문장, <b>📖 펼치기</b> 버튼을 카드로 모아 봐요.</li>
-          <li>4권 모두 완판(16편 · 48★씩 · 총 192★)이에요.</li>
+          <li>10권 모두 완판(16편 · 48★씩 · 총 480★)이에요.</li>
         </ul>
       </section>
       <section class="hsec">
         <h3>📖 이 책 열기</h3>
         <ul>
-          <li>책 정보 창의 <b>📖 이 책 열기</b>와 목록 카드의 <b>📖 펼치기</b>는 4권 모두 이 폴더 안의 책 페이지(<b>books/책이름/index.html</b>)로 바로 이어져요. 같은 탭에서 열려서 휴대폰·컴퓨터 어디서든 매끄러워요.</li>
+          <li>책 정보 창의 <b>📖 이 책 열기</b>와 목록 카드의 <b>📖 펼치기</b>는 10권 모두 이 폴더 안의 책 페이지(<b>books/책이름/index.html</b>)로 바로 이어져요. 같은 탭에서 열려서 휴대폰·컴퓨터 어디서든 매끄러워요.</li>
           <li>책 안에서는 오른쪽 위의 <b>📚 4관 서재로</b> 버튼을 누르면 언제든 이 심리학 서재로 돌아올 수 있어요.</li>
           <li><b>🔗 주소 보기</b>를 누르면 그 책의 상대 주소(<b>books/책이름/index.html</b>)가 나와요. 길게 눌러 복사할 수 있어요.</li>
         </ul>
@@ -328,7 +528,7 @@
         <h3>🚪 서재 이동 — 1관 ↔ 2관 ↔ 3관 ↔ 4관</h3>
         <ul>
           <li>히어로 아래의 <b>서재 이동 바</b>에서 <b>📚 1관 동양 고전 · 21권</b>을 누르면 1관 동양 고전 서재(<b>../index.html</b>)로, <b>🇰🇷 2관 한국 고전 · 23권</b>을 누르면 2관 한국 고전 서재(<b>../korean/index.html</b>)로, <b>🏛️ 3관 서양 고전 · 철학 · 16권</b>을 누르면 3관 서양 고전 · 철학 서재(<b>../western/index.html</b>)로 같은 탭에서 바로 넘어가요.</li>
-          <li>1관·2관·3관 서재 위쪽의 서재 이동 바에서 <b>🧠 4관 심리학 · 4권 서재로 →</b>를 누르면 이 책장(<b>psych-phil/index.html</b>)으로 돌아와요. 네 서재의 독서 기록은 서로 따로 저장돼요.</li>
+          <li>1관·2관·3관 서재 위쪽의 서재 이동 바에서 <b>🧠 4관 심리학 · 10권 서재로 →</b>를 누르면 이 책장(<b>psych-phil/index.html</b>)으로 돌아와요. 네 서재의 독서 기록은 서로 따로 저장돼요.</li>
         </ul>
       </section>
       <section class="hsec">
@@ -342,9 +542,9 @@
       <section class="hsec">
         <h3>🔍 검색 · 필터 · 오늘의 한 문장</h3>
         <ul>
-          <li>제목·지은이·핵심 질문·한 구절로 검색하고, <b>마음의 작동 · 읽는 중 · 완독 · ★ 즐겨찾기</b>로 걸러 봐요.</li>
-          <li><b>오늘의 한 문장</b>은 4권에서 고른 <b>명구 32개</b>(책마다 8개)를 날짜에 따라 매일 다른 문장으로 시작해요.</li>
-          <li><b>다음 문장 →</b>은 32개를 차례로 넘기고, <b>🎲 랜덤</b>은 아무 문장이나 새로 보여 주며, <b>📖 이 책 보기</b>는 그 문장이 나온 책의 정보를 열어요.</li>
+          <li>제목·지은이·핵심 질문·한 구절로 검색하고, <b>마음의 작동 · 기억·감정·학습 · 실험심리학과 지능 · 읽는 중 · 완독 · ★ 즐겨찾기</b>로 걸러 봐요.</li>
+          <li><b>오늘의 한 문장</b>은 10권에서 고른 <b>명구 80개</b>(책마다 8개)를 날짜에 따라 매일 다른 문장으로 시작해요.</li>
+          <li><b>다음 문장 →</b>은 80개를 차례로 넘기고, <b>🎲 랜덤</b>은 아무 문장이나 새로 보여 주며, <b>📖 이 책 보기</b>는 그 문장이 나온 책의 정보를 열어요.</li>
         </ul>
       </section>
       <p class="hnote"><b>100% 오프라인</b> — 인터넷 없이 언제나 열려요. 개인정보를 모으거나 밖으로 보내지 않아요.</p>

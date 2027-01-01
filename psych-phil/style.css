@@ -1,16 +1,17 @@
 /*
-  A look of its own — 심리학 서재 · 4권 책장 (독립 웹판 · standalone web · 4관)
+  A look of its own — 심리학 서재 · 10권 책장 (독립 웹판 · standalone web · 4관)
 
   The fourth hall of the same digital library: a quiet evening study in deep teal and slate —
   an arched window onto a dusk town, teal-painted shelves of burgundy, sage and gold leather
   volumes, a brass oil lamp on the desk and a luminous outline of a human mind rising from an
-  open book. Four books wait on one painted tier of the mind (프로이트 · 아들러 · 제임스 · 르 봉).
-  The philosophical six (데카르트 · 칸트 · 루소 · 쇼펜하우어 · 니체 · 키르케고르) moved to
-  3관 《서양 고전 · 철학 서재》.
-  All four are complete (16편 · 48★ each · 192★ in all), so every spine carries its 48★ mark
+  open book. Ten psychology classics wait on three painted tiers of the mind —
+  제1단 마음의 작동 (프로이트 · 아들러 · 제임스 · 르 봉),
+  제2단 기억·감정·학습의 실험 (에빙하우스 · 다윈 · 파블로프),
+  제3단 실험심리학과 지능의 발달 (분트 · 손다이크 · 비네).
+  All ten are complete (16편 · 48★ each · 480★ in all), so every spine carries its 48★ mark
   and the book sheet's '📖 이 책 열기' button opens the book's own mini-app.
   A four-hall doorway bar under the hero walks between 1관 동양 고전(21권), 2관 한국 고전(23권),
-  3관 서양 고전 · 철학(16권) and 4관 심리학(4권).
+  3관 서양 고전 · 철학(16권) and 4관 심리학(10권).
   Dark mode: the same study at night — near-black teal (#0B1514) with a soft lamplight glow.
 */
 
@@ -85,12 +86,12 @@
 .sp-adler, .cov-adler { --sa: #4F6B4A; --sb: #385038; --sc: #223424; --sac: #EFD99E; }
 .sp-james, .cov-james { --sa: #2C6462; --sb: #1E4847; --sc: #0F2B2B; --sac: #EFD99E; }
 .sp-lebon, .cov-lebon { --sa: #7A2E3E; --sb: #581F2C; --sc: #36111B; --sac: #F0D69C; }
-.sp-descartes, .cov-descartes { --sa: #3E5C76; --sb: #2B4358; --sc: #172838; --sac: #EBD29B; }
-.sp-kant, .cov-kant { --sa: #46545F; --sb: #303C45; --sc: #1C242B; --sac: #EBD29B; }
-.sp-rousseau, .cov-rousseau { --sa: #5B6C3C; --sb: #425028; --sc: #2A3418; --sac: #EFD99E; }
-.sp-schopenhauer, .cov-schopenhauer { --sa: #5C3E62; --sb: #412A47; --sc: #28182D; --sac: #EBD29B; }
-.sp-nietzsche, .cov-nietzsche { --sa: #7C5A22; --sb: #5A4014; --sc: #38270A; --sac: #F6E0A6; }
-.sp-kierkegaard, .cov-kierkegaard { --sa: #274B54; --sb: #18343C; --sc: #0C1E24; --sac: #EBD29B; }
+.sp-ebbinghaus, .cov-ebbinghaus { --sa: #4B4E7A; --sb: #33355A; --sc: #1E2038; --sac: #EBD29B; }
+.sp-darwin, .cov-darwin { --sa: #6E5F33; --sb: #4F4422; --sc: #2F2812; --sac: #F0D69C; }
+.sp-pavlov, .cov-pavlov { --sa: #7E3A2C; --sb: #59261C; --sc: #35150F; --sac: #F0D69C; }
+.sp-wundt, .cov-wundt { --sa: #2E5D74; --sb: #1F4254; --sc: #122733; --sac: #EBD29B; }
+.sp-thorndike, .cov-thorndike { --sa: #64416E; --sb: #462C4F; --sc: #291832; --sac: #EBD29B; }
+.sp-binet, .cov-binet { --sa: #3F6B52; --sb: #2B4C39; --sc: #182E21; --sac: #EFD99E; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -355,6 +356,9 @@ a.hall-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(6, 20, 
 .tier[data-shelf="2"] .spine { max-width: 112px; gap: 4px; }
 .tier[data-shelf="2"] .sp-name { font-size: 16.5px; letter-spacing: 0.06em; }
 .tier[data-shelf="2"] .sp-long .sp-name { font-size: 14.5px; letter-spacing: 0.02em; }
+.tier[data-shelf="2"] .sp-xlong .sp-name { font-size: 12px; letter-spacing: 0; }
+.tier[data-shelf="2"] .sp-xlong { gap: 3px; }
+.tier[data-shelf="2"] .sp-xlong .sp-orig { font-size: 8px; padding: 3px 2px; }
 .tier[data-shelf="3"] .spine { max-width: 116px; gap: 4px; }
 .tier[data-shelf="3"] .sp-name { font-size: 16.5px; letter-spacing: 0.06em; }
 .tier[data-shelf="3"] .sp-long .sp-name { font-size: 14.5px; letter-spacing: 0.02em; }
